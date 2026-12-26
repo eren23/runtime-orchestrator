@@ -1,0 +1,31 @@
+{
+  "ProgressVersion": 1,
+  "ID": "model-mid-a",
+  "Revision": "r1",
+  "Organizations": [
+    "REQUIRED_ORGANIZATION"
+  ],
+  "Maximum": {
+    "Tokens": 36000,
+    "Micros": 50000
+  },
+  "Reconcile": true,
+  "OpenRouter": {
+    "Model": "qwen/qwen3.8-27b",
+    "Revision": "prices-2026-11-13",
+    "Provider": "REQUIRED_PROVIDER",
+    "Reasoning": "none",
+    "Limits": {
+      "Calls": 8,
+      "Input": 24000,
+      "Output": 12000,
+      "Micros": 320000
+    },
+    "Prices": {
+      "Input": 150000,
+      "Output": 1880000
+    },
+    "MaxOutputTokens": 2048,
+    "UsefulSeconds": 60
+  }
+}

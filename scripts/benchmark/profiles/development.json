@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "scenario": "development-scripted-01",
+  "run_id": "replace-with-unique-run",
+  "source_revision": "0000000000000000000000000000000000000000",
+  "profile": "development-logical-program",
+  "artifact_profile": "db-development",
+  "logical_agents": 2,
+  "concurrency": 1,
+  "duration_seconds": 30,
+  "request_timeout_seconds": 1,
+  "max_operations": 128,
+  "status_probe_interval_seconds": 0.25,
+  "cleanup_deadline_seconds": 5,
+  "dependencies": {}
+}

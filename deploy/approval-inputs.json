@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "authorization": "not granted by these files",
+  "source_manifest_command": [
+    "python3",
+    "scripts/source_manifest.py"
+  ],
+  "build_inputs": [
+    "exact source commit and file SHA256 manifest",
+    "deploy/source.Dockerfile",
+    "deploy/pins.json",
+    "go.sum",
+    "console/package-lock.json",
+    "commit time of the source in seconds, in place of <source-commit-time>",
+    "BuildKit v0.34.1 archive verified after approved acquisition"
+  ],
+  "build_bounds": {
+    "cpu_cores": 2,
+    "memory_bytes": 3221225472,
+    "pids": 512,
+    "scratch_and_output_bytes": 21474836480,
+    "deadline_seconds": 3600,
+    "concurrent_steps": 1,
+    "must_observe_daemon_and_build_child_cgroups": true
+  },
+  "build_commands": [
+    [
+      "/opt/runtime-buildkit/bin/buildctl",
+      "--addr",
+      "unix:///run/runtime-buildkit/buildkitd.sock",
+      "build",
+      "--frontend",
+      "dockerfile.v0",
+      "--local",
+      "context=/approved/source",
+      "--local",
+      "dockerfile=/approved/source/deploy",
+      "--opt",
+      "filename=source.Dockerfile",
+      "--opt",
+      "target=control",
+      "--opt",
+      "platform=linux/amd64",
+      "--opt",
+      "build-arg:SOURCE_DATE_EPOCH=<source-commit-time>",
+      "--output",
+      "type=oci,name=runtime.local/control:reviewed,dest=/bounded-output/control.tar,rewrite-timestamp=true"
+    ],
+    [
+      "/opt/runtime-buildkit/bin/buildctl",
+      "--addr",
+      "unix:///run/runtime-buildkit/buildkitd.sock",
+      "build",
+      "--frontend",
+      "dockerfile.v0",
+      "--local",
+      "context=/approved/source",
+      "--local",
+      "dockerfile=/approved/source/deploy",
+      "--opt",
+      "filename=source.Dockerfile",
+      "--opt",
+      "target=smoke-runner",
+      "--opt",
+      "platform=linux/amd64",
+      "--opt",
+      "build-arg:SOURCE_DATE_EPOCH=<source-commit-time>",
+      "--output",
+      "type=oci,name=runtime.local/runner:reviewed,dest=/bounded-output/runner.tar,rewrite-timestamp=true"
+    ]
+  ],
+  "before_workload_admission": [
+    "source upload and host campaign explicitly authorized",
+    "verify exact acquired archives and every exported/imported OCI manifest digest",
+    "resource and cgroup placement witnesses",
+    "host kernel/AppArmor/overlay compatibility",
+    "root-only socket and bounded filesystem",
+    "CRD/controller pin rewrite and generated K3s image/Helm inventory",
+    "gVisor bundle helpers and RuntimeClass startup witness",
+    "bootstrap config read by intended UID with no group/other access",
+    "OIDC/CA/secrets/operator allowlists installed",
+    "positive and negative network/tenant/control-secret witnesses",
+    "explicit disposable-smoke admission flag only after campaign authorization"
+  ],
+  "independent_cleanup_inventory": [
+    "DigitalOcean droplet ID and campaign tag",
+    "Sandbox namespace/name/UID/resourceVersion",
+    "Pod UID/containerID/restartCount/node/finalizers and recorded termination",
+    "Secret and Service UID",
+    "any PVC/PV/volume/snapshot IDs (none requested by tiny adapter)",
+    "local imported image digests and containerd namespace",
+    "BuildKit daemon/socket/cgroup descendants/scratch/output/source paths",
+    "API/workflow/execution/DB/Temporal resources and private Secrets"
+  ],
+  "cleanup_rules": [
+    "do not force-delete Pods or remove foreign finalizers",
+    "UID/resourceVersion guards for Kubernetes deletion",
+    "Sandbox/Pod absence is not termination without saved exact-container evidence",
+    "cloud resource inventory independently verified after DO deletion",
+    "unresolved resources extend cost; six-hour plan is not an invoice ceiling",
+    "delete only recorded campaign IDs and private build paths after approved export/diagnostic retention"
+  ],
+  "phase_order": [
+    "bounded build and digest verification",
+    "stop build daemon and remove build scratch according to recorded inventory",
+    "install pinned single-node stack and explicit schemas",
+    "verify runtime/control/network boundaries",
+    "up to four tiny authorized workloads",
+    "guarded resource cleanup and independent cloud inventory"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "agent_sandbox": {
+    "commit": "a502928b6eff4a17013d24e9c5481d79e99bcdd5",
+    "controller_image": "registry.k8s.io/agent-sandbox/agent-sandbox-controller@sha256:8de7d2d45cb01799c5d32b71a9ff9425509ac9a19f7c18f0716facf7db201f4c",
+    "finalizer_propagation": false,
+    "manifest_sha256": "d70d4037f6576f961061faf0586ec446a294d65276821eec6861112c7416cbbc",
+    "manifest_url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.8/sandbox.yaml",
+    "version": "v1.0.8"
+  },
+  "barman": {
+    "commit": "6216b7dd552f389952d3de77712d9522a79d9548",
+    "crd_bytes": 37490,
+    "crd_sha256": "2d8be9265b99571a560e80f2a54dbbcc19cbfb2254575ff2e7bba9dc4429e99e",
+    "manifest_bytes": 45029,
+    "manifest_sha256": "8f377ff4a7d0d3f74fc64b0f7ac4f449fc38ca9e83a40107cca2f9315a9bd920",
+    "operator": "ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:e982a3b8813703e5c0e58c49aef7e15fe41bbe396c949c480627bda6a3a067b9",
+    "sidecar": "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar@sha256:eb61ec74fddfcadc956fa49d99306daf9d6ec84b59594b183614037e2b5a5785",
+    "version": "0.15.1"
+  },
+  "buildkit": {
+    "bytes": 92218962,
+    "commit": "f5b59a1f2fb25a0cb7072c398cab9aed7835da4e",
+    "export": "OCI archive; local containerd import; no registry push",
+    "frontend": "builtin dockerfile.v0",
+    "sha256": "a59539daf547fe0958efe2d07e41c0a6944e1112a66d7e519ec1cf5b673ef15b",
+    "url": "https://github.com/moby/buildkit/releases/download/v0.34.1/buildkit-v0.34.1.linux-amd64.tar.gz",
+    "version": "v0.34.1",
+    "worker": "standalone OCI with bundled buildkit-runc"
+  },
+  "cert_manager": {
+    "commit": "925c22283de556172d48d96a165dc2fa27f7a6ff",
+    "crds_bytes": 997536,
+    "crds_sha256": "29810b2a84c8ee0731a79679ee1dfd7e93cd750eb0244542eec47fa8700f2749",
+    "images": {
+      "cainjector": "quay.io/jetstack/cert-manager-cainjector@sha256:165691f631d61931a27e4fbbb82bbed8205431d0446b3c14d170081aeff75f0a",
+      "controller": "quay.io/jetstack/cert-manager-controller@sha256:9b262e9493ab3e0daebc2c9cfbddc6df68b9ac91afc036a759584f3d49d607e5",
+      "webhook": "quay.io/jetstack/cert-manager-webhook@sha256:fc2845cc042ab57c8b98c5ff62462d50dcd5d8d3302f9e6875cd05042ce1020b"
+    },
+    "installation": "static release manifest",
+    "manifest_bytes": 1034826,
+    "manifest_sha256": "c04a51295adda2b1a775146751f973e787190778c7f35180861d9678876e5c74",
+    "startupapicheck": false,
+    "version": "1.21.3"
+  },
+  "cnpg": {
+    "commit": "2a35abb4628f209d149825ef3c38011e0701ff2f",
+    "crds": {
+      "backups": {
+        "bytes": 19940,
+        "sha256": "c9c015781d32d12ec4d8dc31ce1c4fbe2574f640993d8587f77c079286f2c388"
+      },
+      "clusterimagecatalogs": {
+        "bytes": 11343,
+        "sha256": "ff377f51ac033e42672ac51f5f8093cfd46f425f9792289c3d0729cb92d5332a"
+      },
+      "clusters": {
+        "bytes": 469752,
+        "sha256": "d255176c368727b8ee84893bb2f37b5c5578a497e6ee7461a81fa6f3f80e552b"
+      },
+      "databaseroles": {
+        "bytes": 15325,
+        "sha256": "d12999000af48ac2f7725bfd45136232edc03ea39aad8476710ae51fa860280a"
+      },
+      "databases": {
+        "bytes": 27126,
+        "sha256": "156b490ec59453a8a3f90ba7da0a6e76f736f54ad3fa8a3c97bbb6d0862327a9"
+      },
+      "failoverquorums": {
+        "bytes": 2804,
+        "sha256": "813c50d918546acdb7393ca16806e954790ee238721576e63dc3261318a4aba7"
+      },
+      "imagecatalogs": {
+        "bytes": 11280,
+        "sha256": "6c8dd2c7b1e5cccce3e26cded328c9166d0881b600c2bff9cb48251dd167d14f"
+      },
+      "poolers": {
+        "bytes": 678656,
+        "sha256": "0232ac0b0390eb5886704d68bfb9fa1d1b3ebc15093b0f49bf278af09c4892c8"
+      },
+      "publications": {
+        "bytes": 8358,
+        "sha256": "91738fa706d1be192e4e25aedb37574ca415fff69bdae360cc0c24d8a1c36eb5"
+      },
+      "scheduledbackups": {
+        "bytes": 8842,
+        "sha256": "fcd133df3056601c1a306a4bf0cd2fac6413c99b88b459e0296321299f7e5062"
+      },
+      "subscriptions": {
+        "bytes": 5964,
+        "sha256": "dd808305884bae79a30190671350de4dcd30bd0eed67dd43cf7f06cfc12026c5"
+      }
+    },
+    "manifest_bytes": 1293413,
+    "manifest_sha256": "37237f145d8138256ea25ae830f87759255665ff08f8d552fdd8224a5ec032fb",
+    "operand": "ghcr.io/cloudnative-pg/postgresql:18.6-system-trixie@sha256:f69e4b3b56f3dc18f8004a9f55dcdc372f27eba93563e3180f803f8afaa3f332",
+    "operator": "ghcr.io/cloudnative-pg/cloudnative-pg@sha256:b0f9805bd5f98592e7320b5ea624dd10a7a6ef8e477df5650655c94f0b242497",
+    "postgres_major": 18,
+    "version": "1.30.1"
+  },
+  "gvisor": {
+    "bytes": 57737295,
+    "extract_all_adjacent_helpers": true,
+    "platform": "systrap",
+    "sha512": "bcbf431b2f9a039f6ab23bfe23986031130c0f149294978cedfd46910901deba0737d8642c848f597ed4b5c72324885db4d75ee86a1f6a90915fbe1f2f2eb915",
+    "url": "https://storage.googleapis.com/gvisor/releases/release/20261019.0/x86_64/gvisor.tar.zstd",
+    "version": "20261019.0"
+  },
+  "k3s": {
+    "airgap_bytes": 194444189,
+    "airgap_sha256": "7d939471907df2d4e537a9c308bf94173e453fff4a2e9e77e9ae92a64be3007f",
+    "binary_bytes": 79077538,
+    "binary_inventory_verified": false,
+    "binary_sha256": "d73847bcd3c5fccef0115b372e2f9a91f3032dc84bbf71518a4617565294d313",
+    "commit": "3dd98cc58ec34991e7e59b93663eee2e26fc1f65",
+    "containerd": "v2.3.4-k3s1.36",
+    "disabled": [
+      "coredns",
+      "local-storage",
+      "metrics-server",
+      "servicelb",
+      "traefik"
+    ],
+    "etcd_source": "v3.6.14-k3s3",
+    "flannel": "v0.28.4",
+    "image_list_bytes": 378,
+    "image_list_sha256": "377307d4039ccd04f0e27d2906595a8c7b7d49a79f7553c311f6f960ff3efb58",
+    "runc": "v1.4.2",
+    "system_image_provenance": "exact v1.36.5+k3s1 list and selected linux/amd64 metadata independently resolved; not inferred from smoke",
+    "system_images": {
+      "rancher/klipper-helm": "sha256:d9f439f4a5d7ca34e0ae65506142705d93e58e17d1aa45d0dc883baa04e13ace",
+      "rancher/klipper-lb": "sha256:d64ea02dfa3a29433a754fe59b56c6e1a05877528bdd6e20da587841ef22b0ac",
+      "rancher/local-path-provisioner": "sha256:c3f2c60ee2490eb83ac00101d7e239fd8c20a5b8b4038e2dfc36a7e66fe99c08",
+      "rancher/mirrored-coredns-coredns": "sha256:2329f5f0e7e79fbe56dcdf11ecc4337ee2476bb251095bc275fe9461cb88a55b",
+      "rancher/mirrored-library-busybox": "sha256:ad9fa4d07136a83e69a54ef00102f579d04eba431932de3b0f098cc5d5948f9f",
+      "rancher/mirrored-library-traefik": "sha256:96780238b1bbda5a9bb997f4307ce69e798ad1cf6eb7f2dcc0a440823467d199",
+      "rancher/mirrored-metrics-server": "sha256:25d291fde59974547bac6f07fa9d6cf6f5bedd1f19d60c893311c5e741e0a42f",
+      "rancher/mirrored-pause": "sha256:412c4a7219cb8a299a37337f3d87810c5340095322e15594a1637785adad0f17"
+    },
+    "version": "v1.36.5+k3s1",
+    "component_activation": "HA uses validated external object install; clean first-start disables all bundled workload manifests listed here"
+  },
+  "os": {
+    "content_hash_exposed_by_provider": false,
+    "expected_kernel": null,
+    "expected_package_inventory": null,
+    "expected_release": null,
+    "guest_observations": null,
+    "inspection_only_before_provenance_acceptance": true,
+    "provider_image_id": null
+  },
+  "platform": "linux/amd64",
+  "status": "public metadata only; acquisition and qualification pending",
+  "temporal": {
+    "admin": "docker.io/temporalio/admin-tools@sha256:8bb84e24db4336de48031a66dbda25a7477d300736fe825893e467042135da1f",
+    "chart_bytes": 31078,
+    "chart_commit": "ab89869a913207bd191e60a90193512bd9adcb80",
+    "chart_sha256": "f7b443f637b71fcbddd12900e5be9fe4c18cf741495d7b2cb247670681bf57d4",
+    "chart_version": "1.7.0",
+    "history_shards": 128,
+    "postgres_backend_qualified": false,
+    "server": "docker.io/temporalio/server@sha256:ca47d4de249b9cc28137628dba77ae5e75e8b313ebb5c801c64615c1c99cbb09",
+    "version": "1.32.0"
+  },
+  "version": 1
+}

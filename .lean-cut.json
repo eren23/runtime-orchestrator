@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-26",
+ "reason": "The first public commit",
+ "rules": "2552f7f687986f7d",
+ "groups": {
+  "tests [tests]": {
+   "files": 167,
+   "lines": 27999,
+   "branches": 7024,
+   "bytes": 1033041,
+   "suppressions": 0
+  },
+  "code": {
+   "files": 127,
+   "lines": 16018,
+   "branches": 4720,
+   "bytes": 536543,
+   "suppressions": 0
+  }
+ }
+}

@@ -1,0 +1,20 @@
+# Rootful disposable-host build only; private Unix socket, never TCP.
+root = "/var/lib/runtime-buildkit"
+[grpc]
+  address = ["unix:///run/runtime-buildkit/buildkitd.sock"]
+  uid = 0
+  gid = 0
+[worker.oci]
+  enabled = true
+  binary = "/opt/runtime-buildkit/bin/buildkit-runc"
+  max-parallelism = 1
+  defaultCgroupParent = "/buildkit-smoke"
+[worker.containerd]
+  enabled = false
+# Caller must place daemon AND buildkit-runc child cgroups under bounded parent.
+# max-parallelism and GC are not hard CPU/RAM/disk limits.
+# Set inside [worker.oci] in final operator config:
+# defaultCgroupParent = "/buildkit-smoke"
+# Parent hard limits proposal: memory.max=3221225472, cpu.max="200000 100000",
+# pids.max=512; daemon joins a child of same parent; verify /buildkit-smoke/buildkit/{id}.
+# Dedicated scratch/output filesystem <=20GiB, build deadline <=3600s.

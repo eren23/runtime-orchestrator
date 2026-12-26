@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "phase": "workload",
+  "provider": "digitalocean",
+  "region": "ams3",
+  "shape": "s-4vcpu-8gb",
+  "image_id": "247516813",
+  "max_hosts": 1,
+  "max_workloads": 4,
+  "hours": 6,
+  "hourly_usd": 0.07143,
+  "price_observed_at": "2026-10-26",
+  "budget_usd": 100,
+  "logical_agents": 2,
+  "server_max_agents": 1000,
+  "artifact_profile": "db-development",
+  "source_sha256": "",
+  "authorization": {},
+  "images": {},
+  "acquisitions": [],
+  "runtime_render_config": {},
+  "external_preconditions_verified": false
+}

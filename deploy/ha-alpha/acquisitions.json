@@ -1,0 +1,3639 @@
+[
+  {
+    "algorithm": "sha256",
+    "bytes": 92218962,
+    "dependencies": [],
+    "digest": "a59539daf547fe0958efe2d07e41c0a6944e1112a66d7e519ec1cf5b673ef15b",
+    "name": "buildkit",
+    "platform": "linux/amd64",
+    "url": "https://github.com/moby/buildkit/releases/download/v0.34.1/buildkit-v0.34.1.linux-amd64.tar.gz"
+  },
+  {
+    "algorithm": "sha512",
+    "bytes": 57737295,
+    "dependencies": [],
+    "digest": "bcbf431b2f9a039f6ab23bfe23986031130c0f149294978cedfd46910901deba0737d8642c848f597ed4b5c72324885db4d75ee86a1f6a90915fbe1f2f2eb915",
+    "name": "gvisor",
+    "platform": "linux/amd64",
+    "url": "https://storage.googleapis.com/gvisor/releases/release/20261019.0/x86_64/gvisor.tar.zstd"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 79077538,
+    "dependencies": [],
+    "digest": "d73847bcd3c5fccef0115b372e2f9a91f3032dc84bbf71518a4617565294d313",
+    "name": "k3s",
+    "platform": "linux/amd64",
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.5%2Bk3s1/k3s"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 194444189,
+    "dependencies": [],
+    "digest": "7d939471907df2d4e537a9c308bf94173e453fff4a2e9e77e9ae92a64be3007f",
+    "name": "k3s-airgap",
+    "platform": "linux/amd64",
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.5%2Bk3s1/k3s-airgap-images-amd64.tar.zst"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 206578,
+    "dependencies": [],
+    "digest": "d70d4037f6576f961061faf0586ec446a294d65276821eec6861112c7416cbbc",
+    "name": "agent-sandbox-manifest",
+    "platform": "source",
+    "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.8/sandbox.yaml"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1293413,
+    "dependencies": [],
+    "digest": "37237f145d8138256ea25ae830f87759255665ff08f8d552fdd8224a5ec032fb",
+    "name": "cnpg-manifest",
+    "platform": "source",
+    "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.1/cnpg-1.30.1.yaml"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 45029,
+    "dependencies": [],
+    "digest": "8f377ff4a7d0d3f74fc64b0f7ac4f449fc38ca9e83a40107cca2f9315a9bd920",
+    "name": "barman-manifest",
+    "platform": "source",
+    "url": "https://github.com/cloudnative-pg/plugin-barman-cloud/releases/download/v0.15.1/manifest.yaml"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1034826,
+    "dependencies": [],
+    "digest": "c04a51295adda2b1a775146751f973e787190778c7f35180861d9678876e5c74",
+    "name": "cert_manager-manifest",
+    "platform": "source",
+    "url": "https://github.com/cert-manager/cert-manager/releases/download/v1.21.3/cert-manager.yaml"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 31078,
+    "dependencies": [],
+    "digest": "f7b443f637b71fcbddd12900e5be9fe4c18cf741495d7b2cb247670681bf57d4",
+    "name": "temporal-chart",
+    "platform": "source",
+    "url": "https://github.com/temporalio/helm-charts/releases/download/temporal-1.7.0/temporal-1.7.0.tgz"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 17573,
+    "dependencies": [],
+    "digest": "145a26cdc7c49db566017b807c4989ee7f7ddeb569423e9cb99f995fac3621d3",
+    "name": "go:github.com/cespare/xxhash/v2@v2.3.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/cespare/xxhash/v2/@v/v2.3.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 190,
+    "dependencies": [],
+    "digest": "792cb948103ac737a87ad78d36f14e5a133bb1cb9c306d4a8d45f62ac9af9a12",
+    "name": "go:github.com/cespare/xxhash/v2@v2.3.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/cespare/xxhash/v2/@v/v2.3.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 45,
+    "dependencies": [],
+    "digest": "a090f8eaaf59cc2adf163299ebefe797e1dca3f6add2c8e88a6a3b90ba538b02",
+    "name": "go:github.com/cespare/xxhash/v2@v2.3.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/cespare/xxhash/v2/@v/v2.3.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 62796,
+    "dependencies": [],
+    "digest": "cb2ec6d0b1e492fe1090e181bac867dfb3ad32a9b8e51add807c1d29d42bbc16",
+    "name": "go:github.com/coreos/go-oidc/v3@v3.21.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/coreos/go-oidc/v3/@v/v3.21.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 192,
+    "dependencies": [],
+    "digest": "26e2c72d71208173b6e54389cf545b467882da071f1e4d20c9cf1f9341986031",
+    "name": "go:github.com/coreos/go-oidc/v3@v3.21.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/coreos/go-oidc/v3/@v/v3.21.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 127,
+    "dependencies": [],
+    "digest": "e3284f45197ed5f111a7ca3e090f344b6471ee20fe58f1b15299b75be77bc032",
+    "name": "go:github.com/coreos/go-oidc/v3@v3.21.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/coreos/go-oidc/v3/@v/v3.21.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 34,
+    "dependencies": [],
+    "digest": "bcb29393251237b79a17b6c19bf29134f43e8f438c3198988fcd461a1cdf05cc",
+    "name": "go:github.com/davecgh/go-spew@v1.1.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/davecgh/go-spew/@v/v1.1.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 60320,
+    "dependencies": [],
+    "digest": "6b44a843951f371b7010c754ecc3cabefe815d5ced1c5b9409fb2d697e8a890d",
+    "name": "go:github.com/davecgh/go-spew@v1.1.1.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/davecgh/go-spew/@v/v1.1.1.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "73de263267a4545708302d807be60fdb649c5c7b981d25302a638145fba0ec47",
+    "name": "go:github.com/davecgh/go-spew@v1.1.1.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/davecgh/go-spew/@v/v1.1.1.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 34,
+    "dependencies": [],
+    "digest": "bcb29393251237b79a17b6c19bf29134f43e8f438c3198988fcd461a1cdf05cc",
+    "name": "go:github.com/davecgh/go-spew@v1.1.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/davecgh/go-spew/@v/v1.1.1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 7383,
+    "dependencies": [],
+    "digest": "5d6b671bd5afef8459fb7561d19bcf7c7f378da9943722d36676735b3c6272fa",
+    "name": "go:github.com/facebookgo/clock@v0.0.0-20150410010913-600d898af40a.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/facebookgo/clock/@v/v0.0.0-20150410010913-600d898af40a.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 78,
+    "dependencies": [],
+    "digest": "3426042f7ce84f0d66649c7379abc325fadeddf9d8164e78e0b0b0a49d4e951c",
+    "name": "go:github.com/facebookgo/clock@v0.0.0-20150410010913-600d898af40a.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/facebookgo/clock/@v/v0.0.0-20150410010913-600d898af40a.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 35,
+    "dependencies": [],
+    "digest": "72fdeaba8129db0d7152a4d0b3624e0e27d1f95a8ac080ddaf7c3e5a0c9392a0",
+    "name": "go:github.com/facebookgo/clock@v0.0.0-20150410010913-600d898af40a.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/facebookgo/clock/@v/v0.0.0-20150410010913-600d898af40a.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 370134,
+    "dependencies": [],
+    "digest": "06a37b6668012a2dd109a5f71f6ae15387dc808b35d3cf73f5e406e78a17b027",
+    "name": "go:github.com/go-jose/go-jose/v4@v4.1.4.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.4.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 191,
+    "dependencies": [],
+    "digest": "f59ee3435959b9a02b8581417e0f9d41e7af42fe297a69cb5f4b62720204a2ec",
+    "name": "go:github.com/go-jose/go-jose/v4@v4.1.4.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.4.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 48,
+    "dependencies": [],
+    "digest": "e069e6002d29495b8c2dc6cf0d3b56a075ec5be7abb6c2eb1a1c0845cb66b8b3",
+    "name": "go:github.com/go-jose/go-jose/v4@v4.1.4.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.4.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 90797,
+    "dependencies": [],
+    "digest": "523d7a3587fe73f61ef41c8bc627f7d7f38de8104d46278154b307e60770ad70",
+    "name": "go:github.com/go-logr/logr@v1.4.3.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-logr/logr/@v/v1.4.3.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 188,
+    "dependencies": [],
+    "digest": "49e5a9cbaf5847edf504cc818dad527b6a7135fbc38622aa227df79b256cc0da",
+    "name": "go:github.com/go-logr/logr@v1.4.3.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-logr/logr/@v/v1.4.3.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 40,
+    "dependencies": [],
+    "digest": "c496f30d700f02b49a1b50bc2486a27c2f74df3dce75d9db6d2d43975b381727",
+    "name": "go:github.com/go-logr/logr@v1.4.3.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-logr/logr/@v/v1.4.3.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 12533,
+    "dependencies": [],
+    "digest": "9dd6893bf700198485ae699640b49bc1efbc6c73b37cb5792a0476e1fd8f7fef",
+    "name": "go:github.com/go-logr/stdr@v1.2.2.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-logr/stdr/@v/v1.2.2.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "feaeb4f7f13498ebd0af44d8a5c123ea0f82dee42c9b8f8a24e5dec57446f259",
+    "name": "go:github.com/go-logr/stdr@v1.2.2.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-logr/stdr/@v/v1.2.2.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 80,
+    "dependencies": [],
+    "digest": "0812160f77474d8dbf692b7caaee7fd5508448c705d9b54b5a3496ac44468c2c",
+    "name": "go:github.com/go-logr/stdr@v1.2.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/go-logr/stdr/@v/v1.2.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2700673,
+    "dependencies": [],
+    "digest": "dd2b73f163c8183941626360196c8f844addd95423d341a0412e1b22d0104ff7",
+    "name": "go:github.com/gogo/protobuf@v1.3.2.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/gogo/protobuf/@v/v1.3.2.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "f4f11444a6b265631d8f9be34d983bb0372c03443b49b5ba1dbc66eb77ad472b",
+    "name": "go:github.com/gogo/protobuf@v1.3.2.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/gogo/protobuf/@v/v1.3.2.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 215,
+    "dependencies": [],
+    "digest": "966ea4df61e985609676423eebcfbe5f08c86652d3aaddf6f78c28c72c81e9dc",
+    "name": "go:github.com/gogo/protobuf@v1.3.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/gogo/protobuf/@v/v1.3.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 124156,
+    "dependencies": [],
+    "digest": "fa25916b546f90da49418f436e3a61e4c5dae898cf3c82b0007b5a6fab74261b",
+    "name": "go:github.com/golang/mock@v1.6.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "41e35ce5187c363a7dc666e6fe3f89f0995dae76bf03e4d694f852f3f1f92d3b",
+    "name": "go:github.com/golang/mock@v1.6.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 104,
+    "dependencies": [],
+    "digest": "bfb6a97ee76c72a56da2e8ac5dfd926166f793dfeafbbfb80cb33e6a060301a8",
+    "name": "go:github.com/golang/mock@v1.6.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/golang/mock/@v/v1.6.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 208060,
+    "dependencies": [],
+    "digest": "9a2f43d3eac8ceda506ebbeb4f229254b87235ce90346692a0e233614182190b",
+    "name": "go:github.com/golang/protobuf@v1.5.4.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 191,
+    "dependencies": [],
+    "digest": "840270c813a1c9b8cfe1b66d534336c71dad9da2e1c57c9df3743aaa5eaca219",
+    "name": "go:github.com/golang/protobuf@v1.5.4.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 193,
+    "dependencies": [],
+    "digest": "c5f873c621cfaaf563f8b66a0501a5be14390cb0859e5187ce616d0312a6c8f8",
+    "name": "go:github.com/golang/protobuf@v1.5.4.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.5.4.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 130179,
+    "dependencies": [],
+    "digest": "64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539",
+    "name": "go:github.com/google/go-cmp@v0.7.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/google/go-cmp/@v/v0.7.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 189,
+    "dependencies": [],
+    "digest": "635bbe64cceaad0e5bbd897a78cac24ca184ea8c91394443cc30ee35be33f649",
+    "name": "go:github.com/google/go-cmp@v0.7.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/google/go-cmp/@v/v0.7.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 41,
+    "dependencies": [],
+    "digest": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+    "name": "go:github.com/google/go-cmp@v0.7.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/google/go-cmp/@v/v0.7.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 31981,
+    "dependencies": [],
+    "digest": "d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed",
+    "name": "go:github.com/google/uuid@v1.6.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 187,
+    "dependencies": [],
+    "digest": "d87bbbc4753d56dc51be553f939421d2da5cdfd3c733c888cddbafaef56d7060",
+    "name": "go:github.com/google/uuid@v1.6.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 30,
+    "dependencies": [],
+    "digest": "73da47b6338b00a082fd451aa35a3273d3adc09b8e9bba98dab01091e402af6e",
+    "name": "go:github.com/google/uuid@v1.6.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 139820,
+    "dependencies": [],
+    "digest": "0ab14d980c279af59bc1e5311484d9bcb6c08e2f05bd28ee8fafd87775ecfad6",
+    "name": "go:github.com/grpc-ecosystem/go-grpc-middleware/v2@v2.3.2.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/grpc-ecosystem/go-grpc-middleware/v2/@v/v2.3.2.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 209,
+    "dependencies": [],
+    "digest": "7da028c18af5659c51a11038ad287b882c259e8a4593bd1696d3b76c4a9e20df",
+    "name": "go:github.com/grpc-ecosystem/go-grpc-middleware/v2@v2.3.2.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/grpc-ecosystem/go-grpc-middleware/v2/@v/v2.3.2.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1080,
+    "dependencies": [],
+    "digest": "665cdc7649d246203d31aa2b8e9c1e9ace297731df4333b5f9b0eeee9e82d054",
+    "name": "go:github.com/grpc-ecosystem/go-grpc-middleware/v2@v2.3.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/grpc-ecosystem/go-grpc-middleware/v2/@v/v2.3.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1078593,
+    "dependencies": [],
+    "digest": "581338be4c0b795e5a9d415a458da342a8c1a41952f711e2cbb4b7fd1427ff54",
+    "name": "go:github.com/grpc-ecosystem/grpc-gateway/v2@v2.22.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/grpc-ecosystem/grpc-gateway/v2/@v/v2.22.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 205,
+    "dependencies": [],
+    "digest": "55542a6a0bb6f6984a9b3af3bcc8ae50db53fdf301bbfaea77eac3b4e272d37d",
+    "name": "go:github.com/grpc-ecosystem/grpc-gateway/v2@v2.22.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/grpc-ecosystem/grpc-gateway/v2/@v/v2.22.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 678,
+    "dependencies": [],
+    "digest": "33942f3b10b3401532feee17134f5c932f5425250e4676b0eb21bd17e4f9c31a",
+    "name": "go:github.com/grpc-ecosystem/grpc-gateway/v2@v2.22.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/grpc-ecosystem/grpc-gateway/v2/@v/v2.22.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4375,
+    "dependencies": [],
+    "digest": "1cc79fb0b80f54b568afd3f4648dd1c349f746ad7c379df8d7f9e0eb1cac938b",
+    "name": "go:github.com/jackc/pgpassfile@v1.0.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgpassfile/@v/v1.0.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "7f5536522658ebd12ee9d61ce69ebff420a3f6e45eb54f18654a2224a035bbbf",
+    "name": "go:github.com/jackc/pgpassfile@v1.0.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgpassfile/@v/v1.0.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 88,
+    "dependencies": [],
+    "digest": "8ea95fa2499f4c600f7fd1f0afe745ecc0ae25121a3c823408f4a2961a05ee48",
+    "name": "go:github.com/jackc/pgpassfile@v1.0.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgpassfile/@v/v1.0.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4880,
+    "dependencies": [],
+    "digest": "c9e31c91aebf96eb246bd410d1849cc7666d955a1e20ca2eba1c30b4eb89335f",
+    "name": "go:github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 198,
+    "dependencies": [],
+    "digest": "b5e138a345fa66472bc5ecaf38e7df56f94ece8d760bd20d0525a317609edfba",
+    "name": "go:github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 91,
+    "dependencies": [],
+    "digest": "5f70111b892c17eecec6f97e0cd961cc3922b5daece59c099c855e1062ed0277",
+    "name": "go:github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgservicefile/@v/v0.0.0-20240606120523-5a60cdf6a761.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 762523,
+    "dependencies": [],
+    "digest": "ada62e95244336484f86c274e04a6845f0c494c93b69d24f2ac4181b7c58b11d",
+    "name": "go:github.com/jackc/pgx/v5@v5.11.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgx/v5/@v/v5.11.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 187,
+    "dependencies": [],
+    "digest": "4c76a02e712c2801bb83ee49ed15acf432667e2f6365cb591e852adb59dee40f",
+    "name": "go:github.com/jackc/pgx/v5@v5.11.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgx/v5/@v/v5.11.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 538,
+    "dependencies": [],
+    "digest": "5bb85082d4aef07908c0ea914a1603ab40454968a95bf569cd89eb0c4df03d74",
+    "name": "go:github.com/jackc/pgx/v5@v5.11.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/pgx/v5/@v/v5.11.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 24095,
+    "dependencies": [],
+    "digest": "f1f0789098a0bcb5ff3c7024f9ee387a6748446e1bc6713b13a63d763a9fb11e",
+    "name": "go:github.com/jackc/puddle/v2@v2.2.2.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/puddle/v2/@v/v2.2.2.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 188,
+    "dependencies": [],
+    "digest": "06637095b1ce744cb5fbfad0a78246d209a30f730604b7654cc94439db277e71",
+    "name": "go:github.com/jackc/puddle/v2@v2.2.2.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/puddle/v2/@v/v2.2.2.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 265,
+    "dependencies": [],
+    "digest": "b2be8f437fdf5c550522c8bca62194c2c1afb221b29bbf984db0599d33c55224",
+    "name": "go:github.com/jackc/puddle/v2@v2.2.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/jackc/puddle/v2/@v/v2.2.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 107,
+    "dependencies": [],
+    "digest": "107d26460d41b5322b6911c9b5eb233117421943b3a1453ba99f01c4fdf2f8e8",
+    "name": "go:github.com/kisielk/errcheck@v1.5.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kisielk/errcheck/@v/v1.5.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 35,
+    "dependencies": [],
+    "digest": "77aca7bffc0ec29fc9f088d5962ab3128f405d7b10c7ceb9693ff7a08958955d",
+    "name": "go:github.com/kisielk/gotool@v1.0.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kisielk/gotool/@v/v1.0.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 13388,
+    "dependencies": [],
+    "digest": "ecf5a4af24826c3ad758ce06410ca08e2d58e4d95053be3b9dde2e14852c0cdc",
+    "name": "go:github.com/kr/pretty@v0.3.1.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kr/pretty/@v/v0.3.1.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 185,
+    "dependencies": [],
+    "digest": "8985c5adc09968b25ac3bc455e4dcd6fd9697f3bd4472b2b4d7a6d478ab39583",
+    "name": "go:github.com/kr/pretty@v0.3.1.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kr/pretty/@v/v0.3.1.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 117,
+    "dependencies": [],
+    "digest": "84f3e40803b1ebd4a802e55794b9997df0b173c4809e8572ff9042ec558ca1bc",
+    "name": "go:github.com/kr/pretty@v0.3.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kr/pretty/@v/v0.3.1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 12607,
+    "dependencies": [],
+    "digest": "368eb318f91a5b67be905c47032ab5c31a1d49a97848b1011a0d0a2122b30ba4",
+    "name": "go:github.com/kr/text@v0.2.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kr/text/@v/v0.2.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "08b7c0e616c83fc4f9a82cbb4fb22fc14e198ce67c28704a7ce297fbe89fab99",
+    "name": "go:github.com/kr/text@v0.2.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kr/text/@v/v0.2.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 68,
+    "dependencies": [],
+    "digest": "f63879b204f6ce895cea53594b814f5ac0af08486b33b1ca79c657384efbc726",
+    "name": "go:github.com/kr/text@v0.2.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/kr/text/@v/v0.2.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 5882,
+    "dependencies": [],
+    "digest": "45f1a64bce0a471698e72d577fd38edb997b44e10f1d99d0d11fb953d086ac69",
+    "name": "go:github.com/nexus-rpc/nexus-proto-annotations@v0.1.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/nexus-rpc/nexus-proto-annotations/@v/v0.1.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 209,
+    "dependencies": [],
+    "digest": "aacc8bbe4aac5b6d5731750ee2370c8e136ddcc7a08c8fac308384737decaa43",
+    "name": "go:github.com/nexus-rpc/nexus-proto-annotations@v0.1.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/nexus-rpc/nexus-proto-annotations/@v/v0.1.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 107,
+    "dependencies": [],
+    "digest": "f8b8599545cc8086441565b617759824e1ca62042e0afddf5616570b6ac08fe8",
+    "name": "go:github.com/nexus-rpc/nexus-proto-annotations@v0.1.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/nexus-rpc/nexus-proto-annotations/@v/v0.1.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 26864,
+    "dependencies": [],
+    "digest": "33d80e9245a80a8657ec84fd974c567b6dc57447464d9329b103aeb82a0f83db",
+    "name": "go:github.com/nexus-rpc/sdk-go@v0.7.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/nexus-rpc/sdk-go/@v/v0.7.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 192,
+    "dependencies": [],
+    "digest": "1e2331f2065de130d16f2b88354bb72690a9b671a108cbf0630a6daccd65bd34",
+    "name": "go:github.com/nexus-rpc/sdk-go@v0.7.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/nexus-rpc/sdk-go/@v/v0.7.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 235,
+    "dependencies": [],
+    "digest": "04a89fa6a2154e2054fa2c50c5d270ba0bc1aea9fa8cecd2e164158b54c31fdd",
+    "name": "go:github.com/nexus-rpc/sdk-go@v0.7.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/nexus-rpc/sdk-go/@v/v0.7.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 12433,
+    "dependencies": [],
+    "digest": "de04cecc1a4b8d53e4357051026794bcbc54f2e6a260cfac508ce69d5d6457a0",
+    "name": "go:github.com/pmezard/go-difflib@v1.0.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/pmezard/go-difflib/@v/v1.0.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "97cbb0239d80e5221efd1f0aa645d120272bd3ee7975bd654f07a8ed0c2c2adc",
+    "name": "go:github.com/pmezard/go-difflib@v1.0.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/pmezard/go-difflib/@v/v1.0.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37,
+    "dependencies": [],
+    "digest": "74b2e766eb215377864d587badf57e95521f692d2a7860b3c7759093f9c9bec2",
+    "name": "go:github.com/pmezard/go-difflib@v1.0.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/pmezard/go-difflib/@v/v1.0.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 18583,
+    "dependencies": [],
+    "digest": "0811a1a5a4e1f45824ac520deb2002326a659dbb4918cdfea47d80560a23211d",
+    "name": "go:github.com/robfig/cron@v1.2.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/robfig/cron/@v/v1.2.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "cfb29f7183367a1c190d530be7f0b39c10555ad3dd68fa35f9951a600507fc9a",
+    "name": "go:github.com/robfig/cron@v1.2.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/robfig/cron/@v/v1.2.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 30,
+    "dependencies": [],
+    "digest": "38c3512f0207856125c29e96d7919ed25e0c2c5aa18f09208e5bc227e580f584",
+    "name": "go:github.com/robfig/cron@v1.2.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/robfig/cron/@v/v1.2.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 183284,
+    "dependencies": [],
+    "digest": "3629d4b2e457fdba5e9d51a376e2bead9b28a20696fa905b701c79250188c4e3",
+    "name": "go:github.com/rogpeppe/go-internal@v1.11.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/rogpeppe/go-internal/@v/v1.11.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 198,
+    "dependencies": [],
+    "digest": "b413c609e0978cc1e429b44a040187b0499d79c61acfe1b374d280ce5f50ac72",
+    "name": "go:github.com/rogpeppe/go-internal@v1.11.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/rogpeppe/go-internal/@v/v1.11.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 167,
+    "dependencies": [],
+    "digest": "cd129432f693acdb4e912c63932cb1206d5459c8dba02dec1b418f807dcb78eb",
+    "name": "go:github.com/rogpeppe/go-internal@v1.11.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/rogpeppe/go-internal/@v/v1.11.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 32,
+    "dependencies": [],
+    "digest": "1350354d52d2287a62336ecc0d56232d4c47699af9bba49c67c2b48254da98f1",
+    "name": "go:github.com/stretchr/objx@v0.1.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/objx/@v/v0.1.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 43974,
+    "dependencies": [],
+    "digest": "3c22c1d1c4c4024eb16a12f0187775640bf35d51b0a06649febc7797119451c0",
+    "name": "go:github.com/stretchr/objx@v0.5.2.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/objx/@v/v0.5.2.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 189,
+    "dependencies": [],
+    "digest": "f42110f866bda5a125d228edaec5fe8c05eadf9a381947f40e94b0352498c52e",
+    "name": "go:github.com/stretchr/objx@v0.5.2.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/objx/@v/v0.5.2.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 276,
+    "dependencies": [],
+    "digest": "58eca54d26728427806f40908828e8762d352cc3b0a0b0b60dc60ce61767fff6",
+    "name": "go:github.com/stretchr/objx@v0.5.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/objx/@v/v0.5.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 154,
+    "dependencies": [],
+    "digest": "ab063d5154a8e8730bced4c52698e5770eb50bfae347bebc35eca488b8e3f6e3",
+    "name": "go:github.com/stretchr/testify@v1.3.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.3.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 216,
+    "dependencies": [],
+    "digest": "fff8168d98e6a07156c454a1b6e925509f3177e96c155516d7f96b4079cca3bf",
+    "name": "go:github.com/stretchr/testify@v1.7.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.7.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 134860,
+    "dependencies": [],
+    "digest": "b7325b561ead5304b72b9f32aebc871ff49b3823667d530a49fd6c8f3adfc96e",
+    "name": "go:github.com/stretchr/testify@v1.11.1.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.11.1.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 194,
+    "dependencies": [],
+    "digest": "7441e645d8c2dfa05c19b8804129ff51c7df268b09de4c44bbcb2bdcfd959888",
+    "name": "go:github.com/stretchr/testify@v1.11.1.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.11.1.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 498,
+    "dependencies": [],
+    "digest": "5846af204043f29df285026109bf32db6519c3d7e1d5c3a65fefb174f9d81d33",
+    "name": "go:github.com/stretchr/testify@v1.11.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.11.1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 41,
+    "dependencies": [],
+    "digest": "e2c763f861ada05c6150c32f804bca31c96a18b944320e0ee9bbf0d6c6075ad7",
+    "name": "go:github.com/yuin/goldmark@v1.1.27.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/yuin/goldmark/@v/v1.1.27.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 41,
+    "dependencies": [],
+    "digest": "e2c763f861ada05c6150c32f804bca31c96a18b944320e0ee9bbf0d6c6075ad7",
+    "name": "go:github.com/yuin/goldmark@v1.2.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/yuin/goldmark/@v/v1.2.1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 41,
+    "dependencies": [],
+    "digest": "dab1d663b860ebe545fcdcec24e5f933d517bd2019af68d7a6b5a8764aa61b0f",
+    "name": "go:github.com/yuin/goldmark@v1.3.5.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/github.com/yuin/goldmark/@v/v1.3.5.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 46873,
+    "dependencies": [],
+    "digest": "a08a16fc0a7041cdb875f47a260a56000632212c85f65a302a043c76380c8335",
+    "name": "go:go.opentelemetry.io/auto/sdk@v1.2.1.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/auto/sdk/@v/v1.2.1.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 242,
+    "dependencies": [],
+    "digest": "57299bdae0a8f70f6013277d1c3b8088147b81161ff1bcc74e9bf7c58a37ac74",
+    "name": "go:go.opentelemetry.io/auto/sdk@v1.2.1.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/auto/sdk/@v/v1.2.1.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 478,
+    "dependencies": [],
+    "digest": "6c4d2df014d59fd6555897fd4e5bbc0316e8df4c737fbfdde5cd119fdefeeea9",
+    "name": "go:go.opentelemetry.io/auto/sdk@v1.2.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/auto/sdk/@v/v1.2.1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3561245,
+    "dependencies": [],
+    "digest": "4b7ef50caaf3dc6fc1a058f9ce2ccda6aad2ab3e8657acc4c8bb3102f79c53bc",
+    "name": "go:go.opentelemetry.io/otel@v1.44.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.44.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 209,
+    "dependencies": [],
+    "digest": "11c81234ccfb0528043ec5a8184309be4cf892bf7837c9d94b4d81674b4af4d0",
+    "name": "go:go.opentelemetry.io/otel@v1.44.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.44.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 635,
+    "dependencies": [],
+    "digest": "f466441934839f12a009415b4c16a77d221e1aa5d767f878e2af5888f1ad839f",
+    "name": "go:go.opentelemetry.io/otel@v1.44.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.44.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37850,
+    "dependencies": [],
+    "digest": "4442ba5f269f81251f549acb14ac16176f23967f4a0706163440b0df91592f96",
+    "name": "go:go.opentelemetry.io/otel/metric@v1.44.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/metric/@v/v1.44.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 234,
+    "dependencies": [],
+    "digest": "aa05b63561fbb844cf7d87e956796906020a7c7ff3dcd314f2524caff95c1541",
+    "name": "go:go.opentelemetry.io/otel/metric@v1.44.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/metric/@v/v1.44.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 612,
+    "dependencies": [],
+    "digest": "328a1fe2bc702b8c26765f18a9a26fc08748283bdbba26d538d4037b0fcb6afb",
+    "name": "go:go.opentelemetry.io/otel/metric@v1.44.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/metric/@v/v1.44.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 163455,
+    "dependencies": [],
+    "digest": "36533893b3f21a777f89620bac33557e42cd2d608176979f2d1bafe71b75c2fd",
+    "name": "go:go.opentelemetry.io/otel/sdk@v1.44.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.44.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 228,
+    "dependencies": [],
+    "digest": "82036161ae5b85956ae070dc92629e93eab8933eefd13ffe1e6ba544b78d9b7b",
+    "name": "go:go.opentelemetry.io/otel/sdk@v1.44.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.44.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 957,
+    "dependencies": [],
+    "digest": "1ed05d21feab2b3bf987b687ca7343fe7b695bc53b9326a8a40d31ca6d1a0844",
+    "name": "go:go.opentelemetry.io/otel/sdk@v1.44.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.44.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 195896,
+    "dependencies": [],
+    "digest": "86fa30d460efc36ed8d5e47f680ffb8af4c5a1bdad96edd21a40a95b0971a65e",
+    "name": "go:go.opentelemetry.io/otel/sdk/metric@v1.44.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/metric/@v/v1.44.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 242,
+    "dependencies": [],
+    "digest": "0e9e2ef10669380831f53ba1406a2e5dd8fa9b14407f76a5eacb25e41251993b",
+    "name": "go:go.opentelemetry.io/otel/sdk/metric@v1.44.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/metric/@v/v1.44.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 984,
+    "dependencies": [],
+    "digest": "5f52df5d5f791931de752c32f98795cde604edf12f668c9000babd0e2602938a",
+    "name": "go:go.opentelemetry.io/otel/sdk/metric@v1.44.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/metric/@v/v1.44.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 76671,
+    "dependencies": [],
+    "digest": "cd1abf8dcec62fe9788fae9105760db1711e6e994d2e31cdda57ccb467e7ceec",
+    "name": "go:go.opentelemetry.io/otel/trace@v1.44.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.44.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 232,
+    "dependencies": [],
+    "digest": "997138a118c66ac4cc4e08ce286332598b8c37760efad5d48550954873d914d6",
+    "name": "go:go.opentelemetry.io/otel/trace@v1.44.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.44.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 457,
+    "dependencies": [],
+    "digest": "24b803fb358fb3456f788a98a7c18fb391685bc5a708a118f02116b8969a03c4",
+    "name": "go:go.opentelemetry.io/otel/trace@v1.44.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.44.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1279678,
+    "dependencies": [],
+    "digest": "315ffbfe44d80c9f488976e90edf54730f8804583d161b025d4e1803ebea4b8f",
+    "name": "go:go.temporal.io/api@v1.63.5.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.temporal.io/api/@v/v1.63.5.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 195,
+    "dependencies": [],
+    "digest": "d42d6f5869916690e60e2bab1bb0b95fbddc669368acf9d8d3d4bef9dbc77681",
+    "name": "go:go.temporal.io/api@v1.63.5.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.temporal.io/api/@v/v1.63.5.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 955,
+    "dependencies": [],
+    "digest": "d22c1ce9f786933bc6ff6cc89f5a0577f17a8e12078de0c29905d2c8926ad576",
+    "name": "go:go.temporal.io/api@v1.63.5.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.temporal.io/api/@v/v1.63.5.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1104505,
+    "dependencies": [],
+    "digest": "3c9d17203f5c88be472be128cca72c4b93eb27c3e24c2330df325c4957914c97",
+    "name": "go:go.temporal.io/sdk@v1.50.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.temporal.io/sdk/@v/v1.50.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 195,
+    "dependencies": [],
+    "digest": "aa122e7f655e4c54f9c3b95c1a9232416aa05c12fe60f6ea65a8c3e241e1cc4f",
+    "name": "go:go.temporal.io/sdk@v1.50.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.temporal.io/sdk/@v/v1.50.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1155,
+    "dependencies": [],
+    "digest": "4aa003d02543f052140b26eb5797dba5fb59f77f23574e73109bd094799d60b6",
+    "name": "go:go.temporal.io/sdk@v1.50.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/go.temporal.io/sdk/@v/v1.50.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 88,
+    "dependencies": [],
+    "digest": "33ed070a5a66e0960685ac5386440e1b59899e74d8a38a1180685e72a2195ded",
+    "name": "go:golang.org/x/crypto@v0.0.0-20190308221718-c2843e01d9a2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.0.0-20190308221718-c2843e01d9a2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 146,
+    "dependencies": [],
+    "digest": "3ab9f01f4610fe7b39bd85d68e8d97825351e7e282c39cda41457c2a276f3be3",
+    "name": "go:golang.org/x/crypto@v0.0.0-20191011191535-87dc89f01550.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.0.0-20191011191535-87dc89f01550.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 155,
+    "dependencies": [],
+    "digest": "b2b12d09f81915fbcf4226009e50f9efda8bd3757d2055d8ec07977e65bc6618",
+    "name": "go:golang.org/x/crypto@v0.0.0-20200622213623-75b288015ac9.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.0.0-20200622213623-75b288015ac9.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 214,
+    "dependencies": [],
+    "digest": "b288f088fd851885a6d348339e2f588e58a94e6c76e5e634ae1d67c2749eb413",
+    "name": "go:golang.org/x/mod@v0.2.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.2.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 214,
+    "dependencies": [],
+    "digest": "b288f088fd851885a6d348339e2f588e58a94e6c76e5e634ae1d67c2749eb413",
+    "name": "go:golang.org/x/mod@v0.3.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.3.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 214,
+    "dependencies": [],
+    "digest": "b288f088fd851885a6d348339e2f588e58a94e6c76e5e634ae1d67c2749eb413",
+    "name": "go:golang.org/x/mod@v0.4.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.4.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 119,
+    "dependencies": [],
+    "digest": "f7046769daac02beb57cbcc481280df59fb403c96fe8262282aba858c7f7fa4d",
+    "name": "go:golang.org/x/net@v0.0.0-20190404232315-eb5bcb51f2a3.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20190404232315-eb5bcb51f2a3.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 181,
+    "dependencies": [],
+    "digest": "e6efdaf78a29503f080cf6d2615e289cfb1d9e3ab7d570f53668eca2b4ab41da",
+    "name": "go:golang.org/x/net@v0.0.0-20190620200207-3b0461eec859.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20190620200207-3b0461eec859.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 181,
+    "dependencies": [],
+    "digest": "e6efdaf78a29503f080cf6d2615e289cfb1d9e3ab7d570f53668eca2b4ab41da",
+    "name": "go:golang.org/x/net@v0.0.0-20200226121028-0de0cce0169b.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20200226121028-0de0cce0169b.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 181,
+    "dependencies": [],
+    "digest": "66fc44a0644a506da780f7a22a5d73dd025d44a6e58740b62d27f74d7c3a4948",
+    "name": "go:golang.org/x/net@v0.0.0-20201021035429-f5854403a974.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20201021035429-f5854403a974.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 179,
+    "dependencies": [],
+    "digest": "f6b0f9968f5a7d986fcb57ebe2a14095118bbd1cbf6785d003f7afd711dcb1bd",
+    "name": "go:golang.org/x/net@v0.0.0-20210405180319-a5a99cb37ef4.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.0.0-20210405180319-a5a99cb37ef4.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1871475,
+    "dependencies": [],
+    "digest": "052e0453db47a96ae9567503e7c95ea925ab52682cb1cec31250541f7160107e",
+    "name": "go:golang.org/x/net@v0.60.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.60.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 190,
+    "dependencies": [],
+    "digest": "374e92c32cc0392f788b8904f77fd3d400df28def232813a9f2b3fa9e36205f0",
+    "name": "go:golang.org/x/net@v0.60.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.60.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 157,
+    "dependencies": [],
+    "digest": "f7034587fa012c43de66d8c276ddab161032931abf116a629daa8d66f1c80023",
+    "name": "go:golang.org/x/net@v0.60.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.60.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 155804,
+    "dependencies": [],
+    "digest": "15bf65ff103e5dafc809d78cd037a1d1e88ccb8451824e851156002a13304504",
+    "name": "go:golang.org/x/oauth2@v0.36.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/oauth2/@v/v0.36.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 193,
+    "dependencies": [],
+    "digest": "61d5b2b9cf0de3c5bad7717c19d06ffd492a333f830e7b1035cbf330c90b0775",
+    "name": "go:golang.org/x/oauth2@v0.36.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/oauth2/@v/v0.36.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 91,
+    "dependencies": [],
+    "digest": "90ff0f4a036bc1c24e6c006fe18d97d6d11683431f8f197b7ad48a341da72682",
+    "name": "go:golang.org/x/oauth2@v0.36.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/oauth2/@v/v0.36.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "421f6139686d5891f3dc5a563d0995780d3279f65cad4d225cea52686794161c",
+    "name": "go:golang.org/x/sync@v0.0.0-20190423024810-112230192c58.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.0.0-20190423024810-112230192c58.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "421f6139686d5891f3dc5a563d0995780d3279f65cad4d225cea52686794161c",
+    "name": "go:golang.org/x/sync@v0.0.0-20190911185100-cd5d95a43a6e.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.0.0-20190911185100-cd5d95a43a6e.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "421f6139686d5891f3dc5a563d0995780d3279f65cad4d225cea52686794161c",
+    "name": "go:golang.org/x/sync@v0.0.0-20201020160332-67f06af15bc9.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.0.0-20201020160332-67f06af15bc9.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "421f6139686d5891f3dc5a563d0995780d3279f65cad4d225cea52686794161c",
+    "name": "go:golang.org/x/sync@v0.0.0-20210220032951-036812b2e83c.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.0.0-20210220032951-036812b2e83c.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 26276,
+    "dependencies": [],
+    "digest": "c19a11baba5c1a093cb4fd2f6d0d8d79673c97a82cb0fe2d693c9b6ad84f0f82",
+    "name": "go:golang.org/x/sync@v0.23.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.23.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 191,
+    "dependencies": [],
+    "digest": "0842b53e293bdd9e9574ddbf33bb39538b447cf336b6f385e69928b5df4cf5ff",
+    "name": "go:golang.org/x/sync@v0.23.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.23.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 36,
+    "dependencies": [],
+    "digest": "febf4fed5dc12c0de24528f7065bf071cc74a2424070194aaf24617b91066cda",
+    "name": "go:golang.org/x/sync@v0.23.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.23.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 24,
+    "dependencies": [],
+    "digest": "8969115e4a39108848324e79a1bd8a8445230e6e3aaccbe9f8057fb50fffc8c1",
+    "name": "go:golang.org/x/sys@v0.0.0-20190215142949-d0b11bdaac8a.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.0.0-20190215142949-d0b11bdaac8a.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 33,
+    "dependencies": [],
+    "digest": "181979e8bd57d2d9e064182da86c9a6111aa69755e888f08431ece4742aec343",
+    "name": "go:golang.org/x/sys@v0.0.0-20190412213103-97732733099d.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.0.0-20190412213103-97732733099d.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 33,
+    "dependencies": [],
+    "digest": "181979e8bd57d2d9e064182da86c9a6111aa69755e888f08431ece4742aec343",
+    "name": "go:golang.org/x/sys@v0.0.0-20200930185726-fdedc70b468f.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.0.0-20200930185726-fdedc70b468f.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 33,
+    "dependencies": [],
+    "digest": "181979e8bd57d2d9e064182da86c9a6111aa69755e888f08431ece4742aec343",
+    "name": "go:golang.org/x/sys@v0.0.0-20201119102817-f84b799fce68.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.0.0-20201119102817-f84b799fce68.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 33,
+    "dependencies": [],
+    "digest": "181979e8bd57d2d9e064182da86c9a6111aa69755e888f08431ece4742aec343",
+    "name": "go:golang.org/x/sys@v0.0.0-20210330210617-4fbd30eecc44.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.0.0-20210330210617-4fbd30eecc44.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 33,
+    "dependencies": [],
+    "digest": "f033333096fe198f3151deed93f2deba74e50bbfe7739134045bc3b7ce4a5024",
+    "name": "go:golang.org/x/sys@v0.0.0-20210510120138-977fb7262007.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.0.0-20210510120138-977fb7262007.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2094772,
+    "dependencies": [],
+    "digest": "3a47e06431ba1e24d5b2aca3a7ce31fd13faff34df3e5d8e63f105ff9d0c1786",
+    "name": "go:golang.org/x/sys@v0.48.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 190,
+    "dependencies": [],
+    "digest": "f52c0a8146a472f3c780756e50b62c11d7fcd1f29dd379a962b5cb5cc392cbec",
+    "name": "go:golang.org/x/sys@v0.48.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 35,
+    "dependencies": [],
+    "digest": "9522f4c9806d1c26586ea80fa56292929bd295865e71981927f52996c6b1c831",
+    "name": "go:golang.org/x/sys@v0.48.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 95,
+    "dependencies": [],
+    "digest": "4cbab14f7706771b271d995a1b3cc131fe5a246aadc7ee6d1ba6f0bd894781fa",
+    "name": "go:golang.org/x/term@v0.0.0-20201126162022-7de9c90e9dd1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/term/@v/v0.0.0-20201126162022-7de9c90e9dd1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "36879d586fd8001e84da8787190a11e4f78749e2a81dfe8b9b6931899fff31cf",
+    "name": "go:golang.org/x/text@v0.3.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.3.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 97,
+    "dependencies": [],
+    "digest": "fbb7a88ed140515e790eca7a10ffd319c9786b11c6a6c7e59f80f7fb37bb4542",
+    "name": "go:golang.org/x/text@v0.3.3.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.3.3.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 7337550,
+    "dependencies": [],
+    "digest": "a7b64e003056b6470303f408202098d8f3714a115f23091b8cac85edeb265476",
+    "name": "go:golang.org/x/text@v0.42.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.42.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 191,
+    "dependencies": [],
+    "digest": "5b9b61f55293ec161f0cce9c4357abf80071864a801f8971490c68b84019df87",
+    "name": "go:golang.org/x/text@v0.42.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.42.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 190,
+    "dependencies": [],
+    "digest": "4756c4b8eeeae2a20cb43c198c10701d20c53493bd90b91c6632153c9cbac240",
+    "name": "go:golang.org/x/text@v0.42.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.42.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 14618,
+    "dependencies": [],
+    "digest": "fa9a1fcd03a4acb817faa5d44e95f0a73182a96cb81012c9b94f832d70f7296b",
+    "name": "go:golang.org/x/time@v0.3.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/time/@v/v0.3.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 189,
+    "dependencies": [],
+    "digest": "86ec58b3a15e749eef9e12b97514611895b81f08859dd6f889f9b2c452e34af9",
+    "name": "go:golang.org/x/time@v0.3.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/time/@v/v0.3.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "38e2bcf9a8f563a15c2fba57e4c22a5963a38a95766521ad2b6f3c9cf8718fcc",
+    "name": "go:golang.org/x/time@v0.3.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/time/@v/v0.3.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 26,
+    "dependencies": [],
+    "digest": "a0e02f0678fe62dc3c4b4bc77fa912c9b70de10fa9f7cf2f7aad0337392b52af",
+    "name": "go:golang.org/x/tools@v0.0.0-20180917221912-90fa682c2a6e.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.0.0-20180917221912-90fa682c2a6e.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 212,
+    "dependencies": [],
+    "digest": "88d479265f886f5e598d76c003d0f257b42dbf1b895d820a12b5ab0b3501aca1",
+    "name": "go:golang.org/x/tools@v0.0.0-20191119224855-298f0cb1881e.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.0.0-20191119224855-298f0cb1881e.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 271,
+    "dependencies": [],
+    "digest": "ef6e2f94244214971780f9ba31d90806928ad410c82b04d8888f815341f7a667",
+    "name": "go:golang.org/x/tools@v0.0.0-20200619180055-7c47624df98f.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.0.0-20200619180055-7c47624df98f.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 270,
+    "dependencies": [],
+    "digest": "25d72c03e7aa571136087ebafc9e83d004d0bd8cd3864d78c2f5813e122aba81",
+    "name": "go:golang.org/x/tools@v0.0.0-20210106214847-113979e3529a.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.0.0-20210106214847-113979e3529a.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 323,
+    "dependencies": [],
+    "digest": "03697605374ee3b0fa9b502ea456d9c6ae1835dac22e35baa2a99c4058a0fe31",
+    "name": "go:golang.org/x/tools@v0.1.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.1.1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37,
+    "dependencies": [],
+    "digest": "aa5e3ec9bb7b9f681609efac019d9de1a7ba7719248ff1eaa27e78882db3d7f5",
+    "name": "go:golang.org/x/xerrors@v0.0.0-20190717185122-a985d3407aa7.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/xerrors/@v/v0.0.0-20190717185122-a985d3407aa7.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37,
+    "dependencies": [],
+    "digest": "aa5e3ec9bb7b9f681609efac019d9de1a7ba7719248ff1eaa27e78882db3d7f5",
+    "name": "go:golang.org/x/xerrors@v0.0.0-20191011141410-1b5146add898.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/xerrors/@v/v0.0.0-20191011141410-1b5146add898.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37,
+    "dependencies": [],
+    "digest": "aa5e3ec9bb7b9f681609efac019d9de1a7ba7719248ff1eaa27e78882db3d7f5",
+    "name": "go:golang.org/x/xerrors@v0.0.0-20191204190536-9bdfabe68543.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/xerrors/@v/v0.0.0-20191204190536-9bdfabe68543.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37,
+    "dependencies": [],
+    "digest": "aa5e3ec9bb7b9f681609efac019d9de1a7ba7719248ff1eaa27e78882db3d7f5",
+    "name": "go:golang.org/x/xerrors@v0.0.0-20200804184101-5ec99f83aff1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/golang.org/x/xerrors/@v/v0.0.0-20200804184101-5ec99f83aff1.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4678507,
+    "dependencies": [],
+    "digest": "dadeb3d260548de27375f7188bdfd5a175110120fd8ee8085a63b0dff2cae501",
+    "name": "go:gonum.org/v1/gonum@v0.17.0.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gonum.org/v1/gonum/@v/v0.17.0.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 189,
+    "dependencies": [],
+    "digest": "fabbd17827b588a017f077dd0d15245fc30e0d86ad2a49ee0efea45b1762e4ee",
+    "name": "go:gonum.org/v1/gonum@v0.17.0.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gonum.org/v1/gonum/@v/v0.17.0.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1063,
+    "dependencies": [],
+    "digest": "8a17681ea0d86cd2de00b2a87745287f5a8d7a0ad55ec0c26c5b52f3552d30e7",
+    "name": "go:gonum.org/v1/gonum@v0.17.0.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gonum.org/v1/gonum/@v/v0.17.0.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 235337,
+    "dependencies": [],
+    "digest": "358fa722934401c762695c29893bb0f35e5e90545f6a1d6208df3207d63c11fd",
+    "name": "go:google.golang.org/genproto/googleapis/api@v0.0.0-20260526163538-3dc84a4a5aaa.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20260526163538-3dc84a4a5aaa.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 227,
+    "dependencies": [],
+    "digest": "58afb3e84905afd1212c112d04fb3b38e1c5e8c4bd895c4297deb2505b05e26f",
+    "name": "go:google.golang.org/genproto/googleapis/api@v0.0.0-20260526163538-3dc84a4a5aaa.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20260526163538-3dc84a4a5aaa.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 348,
+    "dependencies": [],
+    "digest": "38b62d3d945082dc65f684d35c9ae3f2670a8b62ec920f6de0d09d16d4260deb",
+    "name": "go:google.golang.org/genproto/googleapis/api@v0.0.0-20260526163538-3dc84a4a5aaa.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20260526163538-3dc84a4a5aaa.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 39931,
+    "dependencies": [],
+    "digest": "55f932b106d6f4f8cb76ae869e44f5d6d8400965fa441ee3532d09c96d64aac1",
+    "name": "go:google.golang.org/genproto/googleapis/rpc@v0.0.0-20260526163538-3dc84a4a5aaa.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20260526163538-3dc84a4a5aaa.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 227,
+    "dependencies": [],
+    "digest": "64c0fa7180e6fcbed3328c841c2fd70831efcd7fd8d496dbd0ca2191ec9910af",
+    "name": "go:google.golang.org/genproto/googleapis/rpc@v0.0.0-20260526163538-3dc84a4a5aaa.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20260526163538-3dc84a4a5aaa.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 105,
+    "dependencies": [],
+    "digest": "67711b6f9adde7cd2d23ba3512bf371ddc628709a4b7ff598794e638607e9987",
+    "name": "go:google.golang.org/genproto/googleapis/rpc@v0.0.0-20260526163538-3dc84a4a5aaa.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20260526163538-3dc84a4a5aaa.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3002440,
+    "dependencies": [],
+    "digest": "84292905a694e17862d15abc123a6f7f7efa9e1e3a77e80120982ff95b2605ea",
+    "name": "go:google.golang.org/grpc@v1.83.2.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.83.2.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 190,
+    "dependencies": [],
+    "digest": "f736fba6ec5a7e19e5bb6bea033799d17ad0810521aac2bf9c648ba4bc161a73",
+    "name": "go:google.golang.org/grpc@v1.83.2.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.83.2.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2099,
+    "dependencies": [],
+    "digest": "60f5c004181e7c03fe84131876418d157be7eb4ebea3c598fc5e37b816436780",
+    "name": "go:google.golang.org/grpc@v1.83.2.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.83.2.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2273786,
+    "dependencies": [],
+    "digest": "14983d36c56a814ed91b6d652f2b8f895baba1b84eb43b28a0b132c8637cd274",
+    "name": "go:google.golang.org/protobuf@v1.36.11.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.11.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 197,
+    "dependencies": [],
+    "digest": "2156715d128777c2a6fae6107d12a0ab60c2b1deed4fba5a2b2481c68911082a",
+    "name": "go:google.golang.org/protobuf@v1.36.11.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.11.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 124,
+    "dependencies": [],
+    "digest": "a75c105a852fbd8da8d8cfac09c2eab9a206cfd27ed37c973737e23f632ca96e",
+    "name": "go:google.golang.org/protobuf@v1.36.11.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.11.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 25,
+    "dependencies": [],
+    "digest": "5c306e0d633cd66a11b40e2e5fbbc6da42110db7d72ea3c1524ceb45ee40c33f",
+    "name": "go:gopkg.in/check.v1@v0.0.0-20161208181325-20d25e280405.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/check.v1/@v/v0.0.0-20161208181325-20d25e280405.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 42835,
+    "dependencies": [],
+    "digest": "f555684e5c5dacc2850dddb345fef1b8f93f546b72685589789da6d2b062710e",
+    "name": "go:gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/check.v1/@v/v1.0.0-20201130134442-10cb98267c6c.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 78,
+    "dependencies": [],
+    "digest": "9c410ddc8753b257045f2d6a25835f73a37ec16e58d2dec05af7f89b501c98ee",
+    "name": "go:gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/check.v1/@v/v1.0.0-20201130134442-10cb98267c6c.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 71,
+    "dependencies": [],
+    "digest": "6e6e2fca40eb8fe1455e6a08cd39833c7c2e9a2341a81fb181b89d0b1c725f48",
+    "name": "go:gopkg.in/check.v1@v1.0.0-20201130134442-10cb98267c6c.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/check.v1/@v/v1.0.0-20201130134442-10cb98267c6c.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 95,
+    "dependencies": [],
+    "digest": "21579860a20306fcf43b1bd234d1fba319499c77611b71c05f9bf3ba90dab939",
+    "name": "go:gopkg.in/yaml.v3@v3.0.0-20200313102051-9f266ea9e77c.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.0-20200313102051-9f266ea9e77c.mod"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 104623,
+    "dependencies": [],
+    "digest": "aab8fbc4e6300ea08e6afe1caea18a21c90c79f489f52c53e2f20431f1a9a015",
+    "name": "go:gopkg.in/yaml.v3@v3.0.1.zip",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.zip"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50,
+    "dependencies": [],
+    "digest": "0cdb0c9ac8c3b25dbd420a86ab27debfa469a8b48ee10560224704c2852ac6c0",
+    "name": "go:gopkg.in/yaml.v3@v3.0.1.info",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.info"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 95,
+    "dependencies": [],
+    "digest": "21579860a20306fcf43b1bd234d1fba319499c77611b71c05f9bf3ba90dab939",
+    "name": "go:gopkg.in/yaml.v3@v3.0.1.mod",
+    "platform": "source",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.mod"
+  },
+  {
+    "algorithm": "sha512",
+    "bytes": 4377468,
+    "dependencies": [],
+    "digest": "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b",
+    "name": "npm:node_modules/typescript@5.9.3",
+    "platform": "source",
+    "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2322,
+    "dependencies": [
+      "oci-blob:1fd4feae00385816488405de401d53b7884a020f40874817271f724baf46b0ef",
+      "oci-blob:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+      "oci-blob:6fbff1d4eb7eece408734c05c8c63a49bb181871bc1280cff3f0e28d25a4ea28",
+      "oci-blob:b2f0a92a1d18c9a55784c7c9345793a51c3dd45254699126825cb1ee55008b52",
+      "oci-blob:c150dd3f5fc91eabd1818cc30298a4a956782621583cadfd369c4d327584008e",
+      "oci-blob:c2c3414b1d6b49c54c305584faac46aad75c67644cf4f8495e8145206d28e416",
+      "oci-blob:de73ef470b7b271fede6f98a4c8376971bd059ce04ebc13b9f86e34e534b89ae",
+      "oci-blob:e353668b6ebc97c47adf49103fae8c52bf83ffae112f3fb99648bc9651aa15c8"
+    ],
+    "digest": "09fb8a652cf7a990b714c46a9f0f5fd2d5bc2222d995166b91907c1c05b7d0e8",
+    "name": "oci-manifest:09fb8a652cf7a990b714c46a9f0f5fd2d5bc2222d995166b91907c1c05b7d0e8",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/manifests/sha256:09fb8a652cf7a990b714c46a9f0f5fd2d5bc2222d995166b91907c1c05b7d0e8"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1737,
+    "dependencies": [
+      "oci-blob:8acb012858222c0c3f29991e512383275b3d339424a944ac1deb3353d55017b4",
+      "oci-blob:95d6d5bcff6c434b30a793a83d895df696e4829f787e4dd02c7dadca9113ad3b",
+      "oci-blob:bb8cc165d4ea067313bede7c5d64525606a7f6e17dcc8c7bc3ea535ef628c507",
+      "oci-blob:df1122175dfdab5a6b3875f7622e0379a4f53d11689860f983d35184a3f89d7e",
+      "oci-blob:ff86ea2e5edce334d19a34fbc65d1a511aa1fc823dba1110422f991aa56b44d4"
+    ],
+    "digest": "52d70d606181ef3b3c2137a190196a8c452e0358e6d0971573d0e59135ada9fc",
+    "name": "oci-manifest:52d70d606181ef3b3c2137a190196a8c452e0358e6d0971573d0e59135ada9fc",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/node/manifests/sha256:52d70d606181ef3b3c2137a190196a8c452e0358e6d0971573d0e59135ada9fc"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1751,
+    "dependencies": [
+      "oci-blob:029e7cb0dd625a87f0a042276f613203d22f1d12ecbbdcd0bc6ce93a8f8a491f",
+      "oci-blob:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26",
+      "oci-blob:4eedb29930947e17086708fa0e9eba31eaa1396b9a566b8416a1f740a1447f91",
+      "oci-blob:966df49104606b73fd411ab0f07139a71db88c7d1ef80ea11e70f4aaba1bb4f5",
+      "oci-blob:eb5e584042b7b55aea5a016123bb8b11f1021df2987111413bc4cd988f8c9868"
+    ],
+    "digest": "7dff173021016c8829ae58d5ce112ffc388073ebe67f351aeb6ba2909e35f847",
+    "name": "oci-manifest:7dff173021016c8829ae58d5ce112ffc388073ebe67f351aeb6ba2909e35f847",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/python/manifests/sha256:7dff173021016c8829ae58d5ce112ffc388073ebe67f351aeb6ba2909e35f847"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1246,
+    "dependencies": [
+      "oci-blob:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+      "oci-blob:529f06f87a194b85b7aaa7ded84f9e44494b080b2f1eab2f6e345b7fed46be90",
+      "oci-blob:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+      "oci-blob:8e0d8d2218ec831bae4293da6ebb77a000dfea7a35fc18175fe9d24bf2a4cb31",
+      "oci-blob:b66f25e408dd4bbc8f117bec5821d25a8a60ad68475cc4726eb6913d5168d819",
+      "oci-blob:d5eb3277363907df8fcb84025603041c31425e320e4f95ac09b9fd08bf8f2990"
+    ],
+    "digest": "d9f439f4a5d7ca34e0ae65506142705d93e58e17d1aa45d0dc883baa04e13ace",
+    "name": "oci-manifest:d9f439f4a5d7ca34e0ae65506142705d93e58e17d1aa45d0dc883baa04e13ace",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-helm/manifests/sha256:d9f439f4a5d7ca34e0ae65506142705d93e58e17d1aa45d0dc883baa04e13ace"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 861,
+    "dependencies": [
+      "oci-blob:213c88b9c154a26b0f09d065b4efd46ae5f182eafe04ae91e9efb47459e70ec9",
+      "oci-blob:3c588108f3434dc16a873d50eaf47955fad38e92342798a058e9b59f6aec4302",
+      "oci-blob:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb",
+      "oci-blob:eaa1212a2b4569c811bfa0ad5708428703ad3120a6dbae3b4353ec3cb36f36d2"
+    ],
+    "digest": "d64ea02dfa3a29433a754fe59b56c6e1a05877528bdd6e20da587841ef22b0ac",
+    "name": "oci-manifest:d64ea02dfa3a29433a754fe59b56c6e1a05877528bdd6e20da587841ef22b0ac",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-lb/manifests/sha256:d64ea02dfa3a29433a754fe59b56c6e1a05877528bdd6e20da587841ef22b0ac"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 673,
+    "dependencies": [
+      "oci-blob:65a2b74ce313455a4df74c85a43caa23002a0d394485d9e6c5f5fe6b47f7d284",
+      "oci-blob:683316f41426e4fc774e1cd7388e3bcbd5d4d63837753a789d929d64365c399a",
+      "oci-blob:c64afc05d6aa504221f2b3a42d3e06bd429728549eabbc7e24554150567d23ff"
+    ],
+    "digest": "c3f2c60ee2490eb83ac00101d7e239fd8c20a5b8b4038e2dfc36a7e66fe99c08",
+    "name": "oci-manifest:c3f2c60ee2490eb83ac00101d7e239fd8c20a5b8b4038e2dfc36a7e66fe99c08",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/local-path-provisioner/manifests/sha256:c3f2c60ee2490eb83ac00101d7e239fd8c20a5b8b4038e2dfc36a7e66fe99c08"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3023,
+    "dependencies": [
+      "oci-blob:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e",
+      "oci-blob:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5",
+      "oci-blob:2e4cf50eeb92ac3a7afe75e15d96a26dee99449f86b46c75b5d95f4418a5bca0",
+      "oci-blob:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7",
+      "oci-blob:6b72b81ed96620b324f40ade069bbd3fcee69d62182bb03681c3976b6909eec4",
+      "oci-blob:77964957095d7872770920c8f55d28613e85f8e27aa0b157a440e0d635193fa9",
+      "oci-blob:97efff2babf85310d6f87bd969ac64d7006bbbadb147c90579d68d57634750f4",
+      "oci-blob:99b3e33606b7d973e48aae22cef2c9531f934fcddac7c64b7d19852d579cd513",
+      "oci-blob:ad7fcb30079d111d23da3e519d0dbb3105d283cd42f1da33cf2e2030c14e9b57",
+      "oci-blob:c36c4b61cfbac73652d6a28923cd773657fa593c6ba5634672941f33bd8b3656",
+      "oci-blob:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21",
+      "oci-blob:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213",
+      "oci-blob:e1089d61b200106053b1717881bf0c1c47551478f01569d9224d33cccf3e4692",
+      "oci-blob:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105"
+    ],
+    "digest": "2329f5f0e7e79fbe56dcdf11ecc4337ee2476bb251095bc275fe9461cb88a55b",
+    "name": "oci-manifest:2329f5f0e7e79fbe56dcdf11ecc4337ee2476bb251095bc275fe9461cb88a55b",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/manifests/sha256:2329f5f0e7e79fbe56dcdf11ecc4337ee2476bb251095bc275fe9461cb88a55b"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 610,
+    "dependencies": [
+      "oci-blob:97e70d161e81def43e2a371dea30a2ceb2e226e657cac20a243224f21c1bb36f",
+      "oci-blob:ff7a7936e9306ce4a789cf5523922da5e585dc1216e400efb3b6872a5137ee6b"
+    ],
+    "digest": "ad9fa4d07136a83e69a54ef00102f579d04eba431932de3b0f098cc5d5948f9f",
+    "name": "oci-manifest:ad9fa4d07136a83e69a54ef00102f579d04eba431932de3b0f098cc5d5948f9f",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-busybox/manifests/sha256:ad9fa4d07136a83e69a54ef00102f579d04eba431932de3b0f098cc5d5948f9f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1729,
+    "dependencies": [
+      "oci-blob:1b2c07c2457261f12b89e98e4ca828f7f8d83d38ed9bb96c94a03eb347ff5b39",
+      "oci-blob:38c2e17c3837502b04279ede188e0df5c33f16a582dcc3f563c66be0e9e93f96",
+      "oci-blob:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+      "oci-blob:7e5904896ac7557f158b6bc65b5a9a4cc20fcd84d7f1d3680509f9c2701495f7",
+      "oci-blob:88d3f28abf1469b03faff610614e7c3699bf001b8c4e8b2079d059673d2f1bef"
+    ],
+    "digest": "96780238b1bbda5a9bb997f4307ce69e798ad1cf6eb7f2dcc0a440823467d199",
+    "name": "oci-manifest:96780238b1bbda5a9bb997f4307ce69e798ad1cf6eb7f2dcc0a440823467d199",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-traefik/manifests/sha256:96780238b1bbda5a9bb997f4307ce69e798ad1cf6eb7f2dcc0a440823467d199"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3233,
+    "dependencies": [
+      "oci-blob:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+      "oci-blob:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+      "oci-blob:47de5dd0b812c573630914955e26abda537e09b5286a824c96e22e3854d4dd53",
+      "oci-blob:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+      "oci-blob:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+      "oci-blob:99515e7b4d35e0652d3b0fde571b6ec269222ecacc506f026e1758d6261e9109",
+      "oci-blob:99ba982a9142213c751a1709dcf088e63d8601f03b3f211bae037be698fef270",
+      "oci-blob:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+      "oci-blob:bdfd7f7e5bf6fc27e70b59101db21c3d8284d283884419dd5fe7020583bb79ca",
+      "oci-blob:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+      "oci-blob:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+      "oci-blob:d7b01abacd67fcd2cd2f61b87cb46c850c4f090e77d3d5ae0878b9894e0fcd0f",
+      "oci-blob:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+      "oci-blob:df6128ae8232f7b3bb6ecc560e1e474a6f7e764158e9b4f593f15549888432fa",
+      "oci-blob:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795"
+    ],
+    "digest": "25d291fde59974547bac6f07fa9d6cf6f5bedd1f19d60c893311c5e741e0a42f",
+    "name": "oci-manifest:25d291fde59974547bac6f07fa9d6cf6f5bedd1f19d60c893311c5e741e0a42f",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/manifests/sha256:25d291fde59974547bac6f07fa9d6cf6f5bedd1f19d60c893311c5e741e0a42f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 501,
+    "dependencies": [
+      "oci-blob:4a83b15d3ecfe0d916b2d0a7991bc2854a629b8097017c2ee1ff65b30ae4c07c",
+      "oci-blob:81ede36234b06d9a16771d804ef81ea888e29f8c425a5269e3d55d34a1b128a8"
+    ],
+    "digest": "412c4a7219cb8a299a37337f3d87810c5340095322e15594a1637785adad0f17",
+    "name": "oci-manifest:412c4a7219cb8a299a37337f3d87810c5340095322e15594a1637785adad0f17",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-pause/manifests/sha256:412c4a7219cb8a299a37337f3d87810c5340095322e15594a1637785adad0f17"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1057,
+    "dependencies": [
+      "oci-blob:10c416028c54bdde9a597c1dd18b8e272132a5f2b3f465f782aabef4f7cbb1ef",
+      "oci-blob:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+      "oci-blob:8d5827993717efcaae511df67b7514e97ae686ec05b06d2d2af8020542da7f10",
+      "oci-blob:8f6684460390e794b386a1e65e8b3a698676c19fcdec15c05524465b69f83523",
+      "oci-blob:fa58b7f909a23989d6533b96f46eb23b57a4b07c949b2e273c868450141e6999"
+    ],
+    "digest": "8bb84e24db4336de48031a66dbda25a7477d300736fe825893e467042135da1f",
+    "name": "oci-manifest:8bb84e24db4336de48031a66dbda25a7477d300736fe825893e467042135da1f",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/admin-tools/manifests/sha256:8bb84e24db4336de48031a66dbda25a7477d300736fe825893e467042135da1f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1241,
+    "dependencies": [
+      "oci-blob:390716d35991f457b05afce9d4e6600c3ae42cacb95275007cf9fcb15da79748",
+      "oci-blob:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+      "oci-blob:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+      "oci-blob:f6e56a5001ddbd8e2b676deb1ba807c658a7c7bb7feb8d78998bbeaa597bdc49",
+      "oci-blob:f798dc7f82366698dd0eb272f40b3a47077ba801f5afd2b72f5aacbfc9d40560",
+      "oci-blob:fa58b7f909a23989d6533b96f46eb23b57a4b07c949b2e273c868450141e6999"
+    ],
+    "digest": "ca47d4de249b9cc28137628dba77ae5e75e8b313ebb5c801c64615c1c99cbb09",
+    "name": "oci-manifest:ca47d4de249b9cc28137628dba77ae5e75e8b313ebb5c801c64615c1c99cbb09",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/server/manifests/sha256:ca47d4de249b9cc28137628dba77ae5e75e8b313ebb5c801c64615c1c99cbb09"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2864,
+    "dependencies": [
+      "oci-blob:0a2f4c688090d2a660f55dec3808f6bb85246b9ec1f78ced5d43275a1fb2287d",
+      "oci-blob:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+      "oci-blob:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+      "oci-blob:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+      "oci-blob:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+      "oci-blob:617b009a71d625ef77982b400cb9939dd5ed9809ebf50681a0520b7c08c0ca89",
+      "oci-blob:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+      "oci-blob:a99dd1dd5eaf3e2099256f1a75c8e4c02a1d3a81b8e2bfd1735b1dd166b68a12",
+      "oci-blob:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+      "oci-blob:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+      "oci-blob:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+      "oci-blob:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+      "oci-blob:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795",
+      "oci-blob:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0"
+    ],
+    "digest": "433bb346cd0b6b8346462f879adaa4ac0fbb463a72901b46736ede4aeca3dadc",
+    "name": "oci-manifest:433bb346cd0b6b8346462f879adaa4ac0fbb463a72901b46736ede4aeca3dadc",
+    "platform": "linux/amd64",
+    "url": "https://gcr.io/v2/distroless/static-debian13/manifests/sha256:433bb346cd0b6b8346462f879adaa4ac0fbb463a72901b46736ede4aeca3dadc"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4600,
+    "dependencies": [
+      "oci-blob:04f447e1acc00148bf3b6e118a8812a7d26670283f67ed502889fa128d7445a7",
+      "oci-blob:218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a",
+      "oci-blob:249b438f0e6f6f0c372a9b083572d26a9f2eb37918cb467b05cefb103fea6453",
+      "oci-blob:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+      "oci-blob:2b38a78e51124bcf2c040f4774e636758e58da85ddb5b22651ca1820986074c2",
+      "oci-blob:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+      "oci-blob:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+      "oci-blob:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+      "oci-blob:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+      "oci-blob:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+      "oci-blob:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+      "oci-blob:c4bc6f35ff5e25aa1afe7a148a0b6f10a760f54e298f86a4a4d44b91f1afbfab",
+      "oci-blob:d61d03fdc61eb2f3588ee3e7c23be69fb97f5df51ed59b098dae55f9ec847774",
+      "oci-blob:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+      "oci-blob:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+      "oci-blob:e876074c3d035dda6ea891db954e46df9c8307b36463b5e9a8e2e6e8a9c17488",
+      "oci-blob:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795",
+      "oci-blob:f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718"
+    ],
+    "digest": "b0f9805bd5f98592e7320b5ea624dd10a7a6ef8e477df5650655c94f0b242497",
+    "name": "oci-manifest:b0f9805bd5f98592e7320b5ea624dd10a7a6ef8e477df5650655c94f0b242497",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/manifests/sha256:b0f9805bd5f98592e7320b5ea624dd10a7a6ef8e477df5650655c94f0b242497"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 10377,
+    "dependencies": [
+      "oci-blob:046d001532a29b129fcb8431960468039c9e122df83504567ce8d2897a1009aa",
+      "oci-blob:057280cdd6f408048417d4d17ff672bb37bcf6de4969fb50f12fd42a8269d51c",
+      "oci-blob:129b9479d271ccf8432ec4a797b2f9911c272dd6518eb25b51d8739665b6f964",
+      "oci-blob:18d21762963e311c7e71db9716caa82fbf9dfe566c08ae4c09f1069d7831bc51",
+      "oci-blob:191c3ede35ca68e77cd51a7a567927f7befd5977c38aac1bc1bf24636cc7fa3f",
+      "oci-blob:1a4be5562d92d659f95e0b44b245ea5208bf5317481b9a351b07fad7fe5265ec",
+      "oci-blob:218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a",
+      "oci-blob:26cd05a2ae7538288ab89786af95a67cc821627d3bb65dc1b816b4be9d671199",
+      "oci-blob:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+      "oci-blob:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+      "oci-blob:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+      "oci-blob:345d82d2f3e7ba974d1732e5a2f5b3678050ea9282fd58dfd999b320378aaa0e",
+      "oci-blob:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+      "oci-blob:58c0c263dc73f20a6488f5a19989645aea42be93147eb5a52bf69112982e34a5",
+      "oci-blob:5d04f373953835c0c7e6f8f409e905dbc8c9761223a0efead3c7fd4b99338f8d",
+      "oci-blob:5d37401fbe31e0ada67eea3a8f973a8b9ac278a056ae8fa496b487e8b20f06db",
+      "oci-blob:633f76c944150adc2f11a1a419da34f89fb1d6a2d1d4779088af1c717b3ee312",
+      "oci-blob:693ba7c06b047cef1f79577c3a6bf07d7b10cd502147d51feb164b87f684f629",
+      "oci-blob:694a6209151b63d149679d7ab145bf18961d29a63b24c0cf31c807df889f1b3a",
+      "oci-blob:7102ad36cb243d5baf44e1867f10f7ed34245ecaa9db15853bb18e035bcfe36b",
+      "oci-blob:72de13441b4ec5bc35736b5d885e4f25fceae5f24f34b9a6ec7a255b74edb73e",
+      "oci-blob:74eb32e2067b5ac3db95d8ca712eda9971c72bf249715fefbb43171d1ff2466d",
+      "oci-blob:776bc2862f139b174c61cba8d482dd200c8f2f643346b0b5bfe9e2f1fa391770",
+      "oci-blob:7a3f4f24b65c61314513e7addee4f3157f809f3c8b3a10d3085214416fde5631",
+      "oci-blob:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+      "oci-blob:7cc70dfd88cf2327bb827123c9156f7cb95de95b2f98f3a7a931296aacec5786",
+      "oci-blob:8224d91da70b7992430d3b04040ea38ecdef4a7b719bee38397c89aaa886e198",
+      "oci-blob:82a374cec66208faffdeab1ab94159c0b5e937040f3088307d4325d3127ae155",
+      "oci-blob:92c9dfde1fdaf069d56d2c4b7661f8fb4df573e2c09cb6e10bcfb161627f6b02",
+      "oci-blob:b57adb62a07d98ebb5106f3cbee0aa04c57a1aaa1e389ec445a28d064de06c2f",
+      "oci-blob:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+      "oci-blob:b96fe2995f90d0ef0bf14f9b4a67b5f4e77d478e6108166e0565adc9efd6e4a3",
+      "oci-blob:bd8962e292918c50c90edebd9684c053bc386b9c5503acd8fec75d0c6f93a0b7",
+      "oci-blob:bfbbbff6135e75405b14917fae417b32e0fea5b9fcc1d9c180613dc41e7005bd",
+      "oci-blob:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+      "oci-blob:c4bc6f35ff5e25aa1afe7a148a0b6f10a760f54e298f86a4a4d44b91f1afbfab",
+      "oci-blob:cac2ae0193cb073e7492050b05fc342a888651b4bbc966908c8793f889c299ba",
+      "oci-blob:cdd92a3f249a8e1420d9897fbb2ed380f7791593961e58a47500793bfc46b9ae",
+      "oci-blob:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+      "oci-blob:d7fedf47a718b9c97a732d2a672b7cbd78f228f97f2a2bc7bf5eb808efd4e474",
+      "oci-blob:dd0d9bfd3bee080ad25a464362ec4f37ec5ca625695a4d7179fe69d207dc068d",
+      "oci-blob:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+      "oci-blob:dd8f7147061268599a07c92b897e3b0af2b7d9afb3f5130432f0a00bba12edbb",
+      "oci-blob:ddb8a30322228cf45462c56f5d3d925d30c63ca203afb4cf6264243f30ee24e0",
+      "oci-blob:e01111d62b573996d2726e13c154d94c47f4d14aebaad0d2aa73564a196c8e6f",
+      "oci-blob:e04c752b24bedca36ebcd64b7bf712b75c52a22e9b9ad83123bd64e580912c45",
+      "oci-blob:eb67871efa33e87704117238d677edbb342661f9c8015b2d557665572460aa14",
+      "oci-blob:eb95b54832a667129a6b883461bc4162c6334f76e1fdf48a39a333cf3060fe21",
+      "oci-blob:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795",
+      "oci-blob:f2b8b3d27bca9641b0e32979c46fcbb9a783424e82725f4803ee49cff534ca10",
+      "oci-blob:f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718",
+      "oci-blob:f62acf429d6ca6e38678bad673c049ff7ec85caf5f948a15abb9c592f34273c8",
+      "oci-blob:ffc69f830624fc35fdc87b367015c8a197a495780a9128d14669a184a3320e2f"
+    ],
+    "digest": "eb61ec74fddfcadc956fa49d99306daf9d6ec84b59594b183614037e2b5a5785",
+    "name": "oci-manifest:eb61ec74fddfcadc956fa49d99306daf9d6ec84b59594b183614037e2b5a5785",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/manifests/sha256:eb61ec74fddfcadc956fa49d99306daf9d6ec84b59594b183614037e2b5a5785"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 674,
+    "dependencies": [
+      "oci-blob:227bdb4b45058da1675bf0a24f32008ae252fdc129e4d3e77da0f8374ea658a8",
+      "oci-blob:aed0470ea7d70702b2abb651f8091c762a66b3f84e2ad40970dd7544645e0858",
+      "oci-blob:f2b8b3d27bca9641b0e32979c46fcbb9a783424e82725f4803ee49cff534ca10"
+    ],
+    "digest": "e982a3b8813703e5c0e58c49aef7e15fe41bbe396c949c480627bda6a3a067b9",
+    "name": "oci-manifest:e982a3b8813703e5c0e58c49aef7e15fe41bbe396c949c480627bda6a3a067b9",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud/manifests/sha256:e982a3b8813703e5c0e58c49aef7e15fe41bbe396c949c480627bda6a3a067b9"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2331,
+    "dependencies": [
+      "oci-blob:509844f62da5c3920e9119589a3db257fb7f9213b8a632a189a4ae5c3212ec04",
+      "oci-blob:7487d9fbf88f3c778a0cddb4aebaedcf7a9272d7e946fb8df63cf6c7df8ca928",
+      "oci-blob:90678f0a47d820040a34a9b45b3d06db1b5af8de34bf907910e8672bc74b9c07",
+      "oci-blob:953960797e433ab325f4bab10eafc033433362e462db3a12bf3f715f845115f1",
+      "oci-blob:cad3ed8339b7ca42eb707b1d300cb6668ec6a6aa982684d1495439bd2f27cb6e",
+      "oci-blob:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034"
+    ],
+    "digest": "f69e4b3b56f3dc18f8004a9f55dcdc372f27eba93563e3180f803f8afaa3f332",
+    "name": "oci-manifest:f69e4b3b56f3dc18f8004a9f55dcdc372f27eba93563e3180f803f8afaa3f332",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/manifests/sha256:f69e4b3b56f3dc18f8004a9f55dcdc372f27eba93563e3180f803f8afaa3f332"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3648,
+    "dependencies": [
+      "oci-blob:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e",
+      "oci-blob:0dab866abc129a9ddee4de3b47b772e62934e7a6828de0fd7a1b6308a711f3b2",
+      "oci-blob:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5",
+      "oci-blob:411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4",
+      "oci-blob:43e526542789d561be10c135106a33c335d787a380e776ce7971f2538b60342e",
+      "oci-blob:5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f",
+      "oci-blob:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7",
+      "oci-blob:7482581e9e9b948cfee0b72222ccb3743f5df85ba5c4452482e77e7ddebeea54",
+      "oci-blob:7e7bfd057be8b284ab3ec164ef5667119d00b3ac0beff3fe52eb7a4a4255fff4",
+      "oci-blob:9b7c1fd57e5847384619427cad037b3ddcb6e192fa212c27ec55bfa36eca4e10",
+      "oci-blob:9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197",
+      "oci-blob:b6ed72fd9725ac0724bb1337643d420556f7c58bd1b6b340e453c7a9f0124643",
+      "oci-blob:b84bc69f1cbd71810f3883583be2e0bc4da4b7b2dc8b963a0fa52925c14b51cf",
+      "oci-blob:bf8083c5c1ec791cb9b3d44a2e69f8cc7e53e05bc65996aa6f2481da26579a25",
+      "oci-blob:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21",
+      "oci-blob:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213",
+      "oci-blob:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105"
+    ],
+    "digest": "165691f631d61931a27e4fbbb82bbed8205431d0446b3c14d170081aeff75f0a",
+    "name": "oci-manifest:165691f631d61931a27e4fbbb82bbed8205431d0446b3c14d170081aeff75f0a",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/manifests/sha256:165691f631d61931a27e4fbbb82bbed8205431d0446b3c14d170081aeff75f0a"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3648,
+    "dependencies": [
+      "oci-blob:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e",
+      "oci-blob:0dab866abc129a9ddee4de3b47b772e62934e7a6828de0fd7a1b6308a711f3b2",
+      "oci-blob:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5",
+      "oci-blob:25f8df3be27654a78b2e9f5e11bb777a700c58c97e8e911bc71f1ca8567caabf",
+      "oci-blob:411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4",
+      "oci-blob:43e526542789d561be10c135106a33c335d787a380e776ce7971f2538b60342e",
+      "oci-blob:5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f",
+      "oci-blob:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7",
+      "oci-blob:7e7bfd057be8b284ab3ec164ef5667119d00b3ac0beff3fe52eb7a4a4255fff4",
+      "oci-blob:9b7c1fd57e5847384619427cad037b3ddcb6e192fa212c27ec55bfa36eca4e10",
+      "oci-blob:9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197",
+      "oci-blob:b84bc69f1cbd71810f3883583be2e0bc4da4b7b2dc8b963a0fa52925c14b51cf",
+      "oci-blob:bf8083c5c1ec791cb9b3d44a2e69f8cc7e53e05bc65996aa6f2481da26579a25",
+      "oci-blob:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21",
+      "oci-blob:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213",
+      "oci-blob:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105",
+      "oci-blob:f4e5def801fa662bf4116db28a5eb23e8c45d762f62f6959cf6d86ea37fe0ed5"
+    ],
+    "digest": "9b262e9493ab3e0daebc2c9cfbddc6df68b9ac91afc036a759584f3d49d607e5",
+    "name": "oci-manifest:9b262e9493ab3e0daebc2c9cfbddc6df68b9ac91afc036a759584f3d49d607e5",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-controller/manifests/sha256:9b262e9493ab3e0daebc2c9cfbddc6df68b9ac91afc036a759584f3d49d607e5"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3648,
+    "dependencies": [
+      "oci-blob:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e",
+      "oci-blob:0dab866abc129a9ddee4de3b47b772e62934e7a6828de0fd7a1b6308a711f3b2",
+      "oci-blob:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5",
+      "oci-blob:3fd17d10fa5eba637b7941d869b84bf9eae0980c190e2da324850c5f2257bab9",
+      "oci-blob:411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4",
+      "oci-blob:5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f",
+      "oci-blob:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7",
+      "oci-blob:7e7bfd057be8b284ab3ec164ef5667119d00b3ac0beff3fe52eb7a4a4255fff4",
+      "oci-blob:9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197",
+      "oci-blob:b84bc69f1cbd71810f3883583be2e0bc4da4b7b2dc8b963a0fa52925c14b51cf",
+      "oci-blob:bc48c0f9725728e67b00fc72d2b63aa6db96fcf5c3092dd836f4e85ba6f1b777",
+      "oci-blob:bf8083c5c1ec791cb9b3d44a2e69f8cc7e53e05bc65996aa6f2481da26579a25",
+      "oci-blob:d429618867099d69bb91df68280001f02edc2b2f99d1757eec6c03a3fb065746",
+      "oci-blob:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21",
+      "oci-blob:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213",
+      "oci-blob:e60f25fd2465631e3c28e42eef5dca82a8f207d452e9c4190aa23fafcd4728b7",
+      "oci-blob:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105"
+    ],
+    "digest": "fc2845cc042ab57c8b98c5ff62462d50dcd5d8d3302f9e6875cd05042ce1020b",
+    "name": "oci-manifest:fc2845cc042ab57c8b98c5ff62462d50dcd5d8d3302f9e6875cd05042ce1020b",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-webhook/manifests/sha256:fc2845cc042ab57c8b98c5ff62462d50dcd5d8d3302f9e6875cd05042ce1020b"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2940,
+    "dependencies": [
+      "oci-blob:218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a",
+      "oci-blob:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+      "oci-blob:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+      "oci-blob:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+      "oci-blob:487204c8e984eba95caefb4b687c0fc788e86e10a073575c9a634f0b3442490f",
+      "oci-blob:4a623c2ce458b0e06ec6f8cb70e4c56c7740bc32cbbbe844ec860b6b4c11f546",
+      "oci-blob:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+      "oci-blob:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+      "oci-blob:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+      "oci-blob:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+      "oci-blob:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+      "oci-blob:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+      "oci-blob:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795",
+      "oci-blob:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0",
+      "oci-blob:f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718"
+    ],
+    "digest": "8de7d2d45cb01799c5d32b71a9ff9425509ac9a19f7c18f0716facf7db201f4c",
+    "name": "oci-manifest:8de7d2d45cb01799c5d32b71a9ff9425509ac9a19f7c18f0716facf7db201f4c",
+    "platform": "linux/amd64",
+    "url": "https://registry.k8s.io/v2/agent-sandbox/agent-sandbox-controller/manifests/sha256:8de7d2d45cb01799c5d32b71a9ff9425509ac9a19f7c18f0716facf7db201f4c"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 13074415,
+    "dependencies": [],
+    "digest": "029e7cb0dd625a87f0a042276f613203d22f1d12ecbbdcd0bc6ce93a8f8a491f",
+    "name": "oci-blob:029e7cb0dd625a87f0a042276f613203d22f1d12ecbbdcd0bc6ce93a8f8a491f",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/python/blobs/sha256:029e7cb0dd625a87f0a042276f613203d22f1d12ecbbdcd0bc6ce93a8f8a491f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 944520,
+    "dependencies": [],
+    "digest": "046d001532a29b129fcb8431960468039c9e122df83504567ce8d2897a1009aa",
+    "name": "oci-blob:046d001532a29b129fcb8431960468039c9e122df83504567ce8d2897a1009aa",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:046d001532a29b129fcb8431960468039c9e122df83504567ce8d2897a1009aa"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 45056,
+    "dependencies": [],
+    "digest": "04f447e1acc00148bf3b6e118a8812a7d26670283f67ed502889fa128d7445a7",
+    "name": "oci-blob:04f447e1acc00148bf3b6e118a8812a7d26670283f67ed502889fa128d7445a7",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:04f447e1acc00148bf3b6e118a8812a7d26670283f67ed502889fa128d7445a7"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 374185,
+    "dependencies": [],
+    "digest": "057280cdd6f408048417d4d17ff672bb37bcf6de4969fb50f12fd42a8269d51c",
+    "name": "oci-blob:057280cdd6f408048417d4d17ff672bb37bcf6de4969fb50f12fd42a8269d51c",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:057280cdd6f408048417d4d17ff672bb37bcf6de4969fb50f12fd42a8269d51c"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 84,
+    "dependencies": [],
+    "digest": "0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e",
+    "name": "oci-blob:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:0783a66ae7492bb16937c7723c534e431404aa3ebbdcaaed65d264a95a266b9e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2938,
+    "dependencies": [],
+    "digest": "0a2f4c688090d2a660f55dec3808f6bb85246b9ec1f78ced5d43275a1fb2287d",
+    "name": "oci-blob:0a2f4c688090d2a660f55dec3808f6bb85246b9ec1f78ced5d43275a1fb2287d",
+    "platform": "linux/amd64",
+    "url": "https://gcr.io/v2/distroless/static-debian13/blobs/sha256:0a2f4c688090d2a660f55dec3808f6bb85246b9ec1f78ced5d43275a1fb2287d"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 141259,
+    "dependencies": [],
+    "digest": "0dab866abc129a9ddee4de3b47b772e62934e7a6828de0fd7a1b6308a711f3b2",
+    "name": "oci-blob:0dab866abc129a9ddee4de3b47b772e62934e7a6828de0fd7a1b6308a711f3b2",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:0dab866abc129a9ddee4de3b47b772e62934e7a6828de0fd7a1b6308a711f3b2"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 75,
+    "dependencies": [],
+    "digest": "0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5",
+    "name": "oci-blob:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:0f8b424aa0b96c1c388a5fd4d90735604459256336853082afb61733438872b5"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 103322177,
+    "dependencies": [],
+    "digest": "10c416028c54bdde9a597c1dd18b8e272132a5f2b3f465f782aabef4f7cbb1ef",
+    "name": "oci-blob:10c416028c54bdde9a597c1dd18b8e272132a5f2b3f465f782aabef4f7cbb1ef",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/admin-tools/blobs/sha256:10c416028c54bdde9a597c1dd18b8e272132a5f2b3f465f782aabef4f7cbb1ef"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 28247935,
+    "dependencies": [],
+    "digest": "11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26",
+    "name": "oci-blob:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/python/blobs/sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 101888,
+    "dependencies": [],
+    "digest": "129b9479d271ccf8432ec4a797b2f9911c272dd6518eb25b51d8739665b6f964",
+    "name": "oci-blob:129b9479d271ccf8432ec4a797b2f9911c272dd6518eb25b51d8739665b6f964",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:129b9479d271ccf8432ec4a797b2f9911c272dd6518eb25b51d8739665b6f964"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 98049,
+    "dependencies": [],
+    "digest": "18d21762963e311c7e71db9716caa82fbf9dfe566c08ae4c09f1069d7831bc51",
+    "name": "oci-blob:18d21762963e311c7e71db9716caa82fbf9dfe566c08ae4c09f1069d7831bc51",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:18d21762963e311c7e71db9716caa82fbf9dfe566c08ae4c09f1069d7831bc51"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 319454,
+    "dependencies": [],
+    "digest": "191c3ede35ca68e77cd51a7a567927f7befd5977c38aac1bc1bf24636cc7fa3f",
+    "name": "oci-blob:191c3ede35ca68e77cd51a7a567927f7befd5977c38aac1bc1bf24636cc7fa3f",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:191c3ede35ca68e77cd51a7a567927f7befd5977c38aac1bc1bf24636cc7fa3f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 51535,
+    "dependencies": [],
+    "digest": "1a4be5562d92d659f95e0b44b245ea5208bf5317481b9a351b07fad7fe5265ec",
+    "name": "oci-blob:1a4be5562d92d659f95e0b44b245ea5208bf5317481b9a351b07fad7fe5265ec",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:1a4be5562d92d659f95e0b44b245ea5208bf5317481b9a351b07fad7fe5265ec"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 408097,
+    "dependencies": [],
+    "digest": "1b2c07c2457261f12b89e98e4ca828f7f8d83d38ed9bb96c94a03eb347ff5b39",
+    "name": "oci-blob:1b2c07c2457261f12b89e98e4ca828f7f8d83d38ed9bb96c94a03eb347ff5b39",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-traefik/blobs/sha256:1b2c07c2457261f12b89e98e4ca828f7f8d83d38ed9bb96c94a03eb347ff5b39"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 126,
+    "dependencies": [],
+    "digest": "1fd4feae00385816488405de401d53b7884a020f40874817271f724baf46b0ef",
+    "name": "oci-blob:1fd4feae00385816488405de401d53b7884a020f40874817271f724baf46b0ef",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:1fd4feae00385816488405de401d53b7884a020f40874817271f724baf46b0ef"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 875,
+    "dependencies": [],
+    "digest": "213c88b9c154a26b0f09d065b4efd46ae5f182eafe04ae91e9efb47459e70ec9",
+    "name": "oci-blob:213c88b9c154a26b0f09d065b4efd46ae5f182eafe04ae91e9efb47459e70ec9",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-lb/blobs/sha256:213c88b9c154a26b0f09d065b4efd46ae5f182eafe04ae91e9efb47459e70ec9"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 288057,
+    "dependencies": [],
+    "digest": "218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a",
+    "name": "oci-blob:218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:218cf840d0d95a86231eb9d33d26ac8a520a4299c6096cb70a0c2fb2a87c9e0a"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 7253694,
+    "dependencies": [],
+    "digest": "227bdb4b45058da1675bf0a24f32008ae252fdc129e4d3e77da0f8374ea658a8",
+    "name": "oci-blob:227bdb4b45058da1675bf0a24f32008ae252fdc129e4d3e77da0f8374ea658a8",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud/blobs/sha256:227bdb4b45058da1675bf0a24f32008ae252fdc129e4d3e77da0f8374ea658a8"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4062,
+    "dependencies": [],
+    "digest": "249b438f0e6f6f0c372a9b083572d26a9f2eb37918cb467b05cefb103fea6453",
+    "name": "oci-blob:249b438f0e6f6f0c372a9b083572d26a9f2eb37918cb467b05cefb103fea6453",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:249b438f0e6f6f0c372a9b083572d26a9f2eb37918cb467b05cefb103fea6453"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3628,
+    "dependencies": [],
+    "digest": "25f8df3be27654a78b2e9f5e11bb777a700c58c97e8e911bc71f1ca8567caabf",
+    "name": "oci-blob:25f8df3be27654a78b2e9f5e11bb777a700c58c97e8e911bc71f1ca8567caabf",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-controller/blobs/sha256:25f8df3be27654a78b2e9f5e11bb777a700c58c97e8e911bc71f1ca8567caabf"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 46547,
+    "dependencies": [],
+    "digest": "26cd05a2ae7538288ab89786af95a67cc821627d3bb65dc1b816b4be9d671199",
+    "name": "oci-blob:26cd05a2ae7538288ab89786af95a67cc821627d3bb65dc1b816b4be9d671199",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:26cd05a2ae7538288ab89786af95a67cc821627d3bb65dc1b816b4be9d671199"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 67,
+    "dependencies": [],
+    "digest": "2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+    "name": "oci-blob:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:2780920e5dbfbe103d03a583ed75345306e572ec5a48cb10361f046767d9f29a"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 115,
+    "dependencies": [],
+    "digest": "2b38a78e51124bcf2c040f4774e636758e58da85ddb5b22651ca1820986074c2",
+    "name": "oci-blob:2b38a78e51124bcf2c040f4774e636758e58da85ddb5b22651ca1820986074c2",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:2b38a78e51124bcf2c040f4774e636758e58da85ddb5b22651ca1820986074c2"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 124525,
+    "dependencies": [],
+    "digest": "2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+    "name": "oci-blob:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8",
+    "platform": "linux/amd64",
+    "url": "https://gcr.io/v2/distroless/static-debian13/blobs/sha256:2cc7ee286bf3a9e6af5f71756d7fc8e22e23ce65fec9047d774511ffcef79fa8"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 12579,
+    "dependencies": [],
+    "digest": "2e4cf50eeb92ac3a7afe75e15d96a26dee99449f86b46c75b5d95f4418a5bca0",
+    "name": "oci-blob:2e4cf50eeb92ac3a7afe75e15d96a26dee99449f86b46c75b5d95f4418a5bca0",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:2e4cf50eeb92ac3a7afe75e15d96a26dee99449f86b46c75b5d95f4418a5bca0"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 123,
+    "dependencies": [],
+    "digest": "3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+    "name": "oci-blob:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:3214acf345c0cc6bbdb56b698a41ccdefc624a09d6beb0d38b5de0b2303ecaf4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 190,
+    "dependencies": [],
+    "digest": "345d82d2f3e7ba974d1732e5a2f5b3678050ea9282fd58dfd999b320378aaa0e",
+    "name": "oci-blob:345d82d2f3e7ba974d1732e5a2f5b3678050ea9282fd58dfd999b320378aaa0e",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:345d82d2f3e7ba974d1732e5a2f5b3678050ea9282fd58dfd999b320378aaa0e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 50943593,
+    "dependencies": [],
+    "digest": "38c2e17c3837502b04279ede188e0df5c33f16a582dcc3f563c66be0e9e93f96",
+    "name": "oci-blob:38c2e17c3837502b04279ede188e0df5c33f16a582dcc3f563c66be0e9e93f96",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-traefik/blobs/sha256:38c2e17c3837502b04279ede188e0df5c33f16a582dcc3f563c66be0e9e93f96"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 42849669,
+    "dependencies": [],
+    "digest": "390716d35991f457b05afce9d4e6600c3ae42cacb95275007cf9fcb15da79748",
+    "name": "oci-blob:390716d35991f457b05afce9d4e6600c3ae42cacb95275007cf9fcb15da79748",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/server/blobs/sha256:390716d35991f457b05afce9d4e6600c3ae42cacb95275007cf9fcb15da79748"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1410222,
+    "dependencies": [],
+    "digest": "3c588108f3434dc16a873d50eaf47955fad38e92342798a058e9b59f6aec4302",
+    "name": "oci-blob:3c588108f3434dc16a873d50eaf47955fad38e92342798a058e9b59f6aec4302",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-lb/blobs/sha256:3c588108f3434dc16a873d50eaf47955fad38e92342798a058e9b59f6aec4302"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 19037620,
+    "dependencies": [],
+    "digest": "3fd17d10fa5eba637b7941d869b84bf9eae0980c190e2da324850c5f2257bab9",
+    "name": "oci-blob:3fd17d10fa5eba637b7941d869b84bf9eae0980c190e2da324850c5f2257bab9",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-webhook/blobs/sha256:3fd17d10fa5eba637b7941d869b84bf9eae0980c190e2da324850c5f2257bab9"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 316,
+    "dependencies": [],
+    "digest": "411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4",
+    "name": "oci-blob:411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:411e1c946a02ee44c9adc542515ae29ff58d65149a4a201cbd688297c9900ee4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 633,
+    "dependencies": [],
+    "digest": "43e526542789d561be10c135106a33c335d787a380e776ce7971f2538b60342e",
+    "name": "oci-blob:43e526542789d561be10c135106a33c335d787a380e776ce7971f2538b60342e",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:43e526542789d561be10c135106a33c335d787a380e776ce7971f2538b60342e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 85845,
+    "dependencies": [],
+    "digest": "47de5dd0b812c573630914955e26abda537e09b5286a824c96e22e3854d4dd53",
+    "name": "oci-blob:47de5dd0b812c573630914955e26abda537e09b5286a824c96e22e3854d4dd53",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:47de5dd0b812c573630914955e26abda537e09b5286a824c96e22e3854d4dd53"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 15645340,
+    "dependencies": [],
+    "digest": "487204c8e984eba95caefb4b687c0fc788e86e10a073575c9a634f0b3442490f",
+    "name": "oci-blob:487204c8e984eba95caefb4b687c0fc788e86e10a073575c9a634f0b3442490f",
+    "platform": "linux/amd64",
+    "url": "https://registry.k8s.io/v2/agent-sandbox/agent-sandbox-controller/blobs/sha256:487204c8e984eba95caefb4b687c0fc788e86e10a073575c9a634f0b3442490f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2868,
+    "dependencies": [],
+    "digest": "4a623c2ce458b0e06ec6f8cb70e4c56c7740bc32cbbbe844ec860b6b4c11f546",
+    "name": "oci-blob:4a623c2ce458b0e06ec6f8cb70e4c56c7740bc32cbbbe844ec860b6b4c11f546",
+    "platform": "linux/amd64",
+    "url": "https://registry.k8s.io/v2/agent-sandbox/agent-sandbox-controller/blobs/sha256:4a623c2ce458b0e06ec6f8cb70e4c56c7740bc32cbbbe844ec860b6b4c11f546"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 892,
+    "dependencies": [],
+    "digest": "4a83b15d3ecfe0d916b2d0a7991bc2854a629b8097017c2ee1ff65b30ae4c07c",
+    "name": "oci-blob:4a83b15d3ecfe0d916b2d0a7991bc2854a629b8097017c2ee1ff65b30ae4c07c",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-pause/blobs/sha256:4a83b15d3ecfe0d916b2d0a7991bc2854a629b8097017c2ee1ff65b30ae4c07c"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3341064,
+    "dependencies": [],
+    "digest": "4eedb29930947e17086708fa0e9eba31eaa1396b9a566b8416a1f740a1447f91",
+    "name": "oci-blob:4eedb29930947e17086708fa0e9eba31eaa1396b9a566b8416a1f740a1447f91",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/python/blobs/sha256:4eedb29930947e17086708fa0e9eba31eaa1396b9a566b8416a1f740a1447f91"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 32,
+    "dependencies": [],
+    "digest": "4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+    "name": "oci-blob:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 136943267,
+    "dependencies": [],
+    "digest": "509844f62da5c3920e9119589a3db257fb7f9213b8a632a189a4ae5c3212ec04",
+    "name": "oci-blob:509844f62da5c3920e9119589a3db257fb7f9213b8a632a189a4ae5c3212ec04",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:509844f62da5c3920e9119589a3db257fb7f9213b8a632a189a4ae5c3212ec04"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 162,
+    "dependencies": [],
+    "digest": "52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+    "name": "oci-blob:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:52630fc75a18675c530ed9eba5f55eca09b03e91bd5bc15307918bbc1a7e7296"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1176358,
+    "dependencies": [],
+    "digest": "529f06f87a194b85b7aaa7ded84f9e44494b080b2f1eab2f6e345b7fed46be90",
+    "name": "oci-blob:529f06f87a194b85b7aaa7ded84f9e44494b080b2f1eab2f6e345b7fed46be90",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-helm/blobs/sha256:529f06f87a194b85b7aaa7ded84f9e44494b080b2f1eab2f6e345b7fed46be90"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3846391,
+    "dependencies": [],
+    "digest": "55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+    "name": "oci-blob:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-helm/blobs/sha256:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3073066,
+    "dependencies": [],
+    "digest": "58c0c263dc73f20a6488f5a19989645aea42be93147eb5a52bf69112982e34a5",
+    "name": "oci-blob:58c0c263dc73f20a6488f5a19989645aea42be93147eb5a52bf69112982e34a5",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:58c0c263dc73f20a6488f5a19989645aea42be93147eb5a52bf69112982e34a5"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 12777,
+    "dependencies": [],
+    "digest": "5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f",
+    "name": "oci-blob:5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:5b3013706a463509f05fabda3a5f854b1c5f3429561cf9374db6e6681da5493f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 889,
+    "dependencies": [],
+    "digest": "5d04f373953835c0c7e6f8f409e905dbc8c9761223a0efead3c7fd4b99338f8d",
+    "name": "oci-blob:5d04f373953835c0c7e6f8f409e905dbc8c9761223a0efead3c7fd4b99338f8d",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:5d04f373953835c0c7e6f8f409e905dbc8c9761223a0efead3c7fd4b99338f8d"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1029013,
+    "dependencies": [],
+    "digest": "5d37401fbe31e0ada67eea3a8f973a8b9ac278a056ae8fa496b487e8b20f06db",
+    "name": "oci-blob:5d37401fbe31e0ada67eea3a8f973a8b9ac278a056ae8fa496b487e8b20f06db",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:5d37401fbe31e0ada67eea3a8f973a8b9ac278a056ae8fa496b487e8b20f06db"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 289427,
+    "dependencies": [],
+    "digest": "617b009a71d625ef77982b400cb9939dd5ed9809ebf50681a0520b7c08c0ca89",
+    "name": "oci-blob:617b009a71d625ef77982b400cb9939dd5ed9809ebf50681a0520b7c08c0ca89",
+    "platform": "linux/amd64",
+    "url": "https://gcr.io/v2/distroless/static-debian13/blobs/sha256:617b009a71d625ef77982b400cb9939dd5ed9809ebf50681a0520b7c08c0ca89"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2814159,
+    "dependencies": [],
+    "digest": "633f76c944150adc2f11a1a419da34f89fb1d6a2d1d4779088af1c717b3ee312",
+    "name": "oci-blob:633f76c944150adc2f11a1a419da34f89fb1d6a2d1d4779088af1c717b3ee312",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:633f76c944150adc2f11a1a419da34f89fb1d6a2d1d4779088af1c717b3ee312"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 104775,
+    "dependencies": [],
+    "digest": "65a2b74ce313455a4df74c85a43caa23002a0d394485d9e6c5f5fe6b47f7d284",
+    "name": "oci-blob:65a2b74ce313455a4df74c85a43caa23002a0d394485d9e6c5f5fe6b47f7d284",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/local-path-provisioner/blobs/sha256:65a2b74ce313455a4df74c85a43caa23002a0d394485d9e6c5f5fe6b47f7d284"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1093,
+    "dependencies": [],
+    "digest": "683316f41426e4fc774e1cd7388e3bcbd5d4d63837753a789d929d64365c399a",
+    "name": "oci-blob:683316f41426e4fc774e1cd7388e3bcbd5d4d63837753a789d929d64365c399a",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/local-path-provisioner/blobs/sha256:683316f41426e4fc774e1cd7388e3bcbd5d4d63837753a789d929d64365c399a"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 168,
+    "dependencies": [],
+    "digest": "68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7",
+    "name": "oci-blob:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:68e4cd60e60fed4486d5b4b40b079e57781e828d93d80a7411e8760dcccfbbf7"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 187265,
+    "dependencies": [],
+    "digest": "693ba7c06b047cef1f79577c3a6bf07d7b10cd502147d51feb164b87f684f629",
+    "name": "oci-blob:693ba7c06b047cef1f79577c3a6bf07d7b10cd502147d51feb164b87f684f629",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:693ba7c06b047cef1f79577c3a6bf07d7b10cd502147d51feb164b87f684f629"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 426093,
+    "dependencies": [],
+    "digest": "694a6209151b63d149679d7ab145bf18961d29a63b24c0cf31c807df889f1b3a",
+    "name": "oci-blob:694a6209151b63d149679d7ab145bf18961d29a63b24c0cf31c807df889f1b3a",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:694a6209151b63d149679d7ab145bf18961d29a63b24c0cf31c807df889f1b3a"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3864189,
+    "dependencies": [],
+    "digest": "6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb",
+    "name": "oci-blob:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-lb/blobs/sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 320,
+    "dependencies": [],
+    "digest": "6b72b81ed96620b324f40ade069bbd3fcee69d62182bb03681c3976b6909eec4",
+    "name": "oci-blob:6b72b81ed96620b324f40ade069bbd3fcee69d62182bb03681c3976b6909eec4",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:6b72b81ed96620b324f40ade069bbd3fcee69d62182bb03681c3976b6909eec4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 67216879,
+    "dependencies": [],
+    "digest": "6fbff1d4eb7eece408734c05c8c63a49bb181871bc1280cff3f0e28d25a4ea28",
+    "name": "oci-blob:6fbff1d4eb7eece408734c05c8c63a49bb181871bc1280cff3f0e28d25a4ea28",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:6fbff1d4eb7eece408734c05c8c63a49bb181871bc1280cff3f0e28d25a4ea28"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1228968,
+    "dependencies": [],
+    "digest": "7102ad36cb243d5baf44e1867f10f7ed34245ecaa9db15853bb18e035bcfe36b",
+    "name": "oci-blob:7102ad36cb243d5baf44e1867f10f7ed34245ecaa9db15853bb18e035bcfe36b",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:7102ad36cb243d5baf44e1867f10f7ed34245ecaa9db15853bb18e035bcfe36b"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 165044,
+    "dependencies": [],
+    "digest": "72de13441b4ec5bc35736b5d885e4f25fceae5f24f34b9a6ec7a255b74edb73e",
+    "name": "oci-blob:72de13441b4ec5bc35736b5d885e4f25fceae5f24f34b9a6ec7a255b74edb73e",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:72de13441b4ec5bc35736b5d885e4f25fceae5f24f34b9a6ec7a255b74edb73e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 11601120,
+    "dependencies": [],
+    "digest": "7482581e9e9b948cfee0b72222ccb3743f5df85ba5c4452482e77e7ddebeea54",
+    "name": "oci-blob:7482581e9e9b948cfee0b72222ccb3743f5df85ba5c4452482e77e7ddebeea54",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:7482581e9e9b948cfee0b72222ccb3743f5df85ba5c4452482e77e7ddebeea54"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 585,
+    "dependencies": [],
+    "digest": "7487d9fbf88f3c778a0cddb4aebaedcf7a9272d7e946fb8df63cf6c7df8ca928",
+    "name": "oci-blob:7487d9fbf88f3c778a0cddb4aebaedcf7a9272d7e946fb8df63cf6c7df8ca928",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:7487d9fbf88f3c778a0cddb4aebaedcf7a9272d7e946fb8df63cf6c7df8ca928"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 41204,
+    "dependencies": [],
+    "digest": "74eb32e2067b5ac3db95d8ca712eda9971c72bf249715fefbb43171d1ff2466d",
+    "name": "oci-blob:74eb32e2067b5ac3db95d8ca712eda9971c72bf249715fefbb43171d1ff2466d",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:74eb32e2067b5ac3db95d8ca712eda9971c72bf249715fefbb43171d1ff2466d"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 164372,
+    "dependencies": [],
+    "digest": "776bc2862f139b174c61cba8d482dd200c8f2f643346b0b5bfe9e2f1fa391770",
+    "name": "oci-blob:776bc2862f139b174c61cba8d482dd200c8f2f643346b0b5bfe9e2f1fa391770",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:776bc2862f139b174c61cba8d482dd200c8f2f643346b0b5bfe9e2f1fa391770"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 136427,
+    "dependencies": [],
+    "digest": "77964957095d7872770920c8f55d28613e85f8e27aa0b157a440e0d635193fa9",
+    "name": "oci-blob:77964957095d7872770920c8f55d28613e85f8e27aa0b157a440e0d635193fa9",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:77964957095d7872770920c8f55d28613e85f8e27aa0b157a440e0d635193fa9"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37373,
+    "dependencies": [],
+    "digest": "7a3f4f24b65c61314513e7addee4f3157f809f3c8b3a10d3085214416fde5631",
+    "name": "oci-blob:7a3f4f24b65c61314513e7addee4f3157f809f3c8b3a10d3085214416fde5631",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:7a3f4f24b65c61314513e7addee4f3157f809f3c8b3a10d3085214416fde5631"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 188,
+    "dependencies": [],
+    "digest": "7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+    "name": "oci-blob:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:7c12895b777bcaa8ccae0605b4de635b68fc32d60fa08f421dc3818bf55ee212"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 901291,
+    "dependencies": [],
+    "digest": "7cc70dfd88cf2327bb827123c9156f7cb95de95b2f98f3a7a931296aacec5786",
+    "name": "oci-blob:7cc70dfd88cf2327bb827123c9156f7cb95de95b2f98f3a7a931296aacec5786",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:7cc70dfd88cf2327bb827123c9156f7cb95de95b2f98f3a7a931296aacec5786"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 369,
+    "dependencies": [],
+    "digest": "7e5904896ac7557f158b6bc65b5a9a4cc20fcd84d7f1d3680509f9c2701495f7",
+    "name": "oci-blob:7e5904896ac7557f158b6bc65b5a9a4cc20fcd84d7f1d3680509f9c2701495f7",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-traefik/blobs/sha256:7e5904896ac7557f158b6bc65b5a9a4cc20fcd84d7f1d3680509f9c2701495f7"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 295208,
+    "dependencies": [],
+    "digest": "7e7bfd057be8b284ab3ec164ef5667119d00b3ac0beff3fe52eb7a4a4255fff4",
+    "name": "oci-blob:7e7bfd057be8b284ab3ec164ef5667119d00b3ac0beff3fe52eb7a4a4255fff4",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:7e7bfd057be8b284ab3ec164ef5667119d00b3ac0beff3fe52eb7a4a4255fff4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 316650,
+    "dependencies": [],
+    "digest": "81ede36234b06d9a16771d804ef81ea888e29f8c425a5269e3d55d34a1b128a8",
+    "name": "oci-blob:81ede36234b06d9a16771d804ef81ea888e29f8c425a5269e3d55d34a1b128a8",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-pause/blobs/sha256:81ede36234b06d9a16771d804ef81ea888e29f8c425a5269e3d55d34a1b128a8"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 84214,
+    "dependencies": [],
+    "digest": "8224d91da70b7992430d3b04040ea38ecdef4a7b719bee38397c89aaa886e198",
+    "name": "oci-blob:8224d91da70b7992430d3b04040ea38ecdef4a7b719bee38397c89aaa886e198",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:8224d91da70b7992430d3b04040ea38ecdef4a7b719bee38397c89aaa886e198"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 26577,
+    "dependencies": [],
+    "digest": "82a374cec66208faffdeab1ab94159c0b5e937040f3088307d4325d3127ae155",
+    "name": "oci-blob:82a374cec66208faffdeab1ab94159c0b5e937040f3088307d4325d3127ae155",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:82a374cec66208faffdeab1ab94159c0b5e937040f3088307d4325d3127ae155"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3226,
+    "dependencies": [],
+    "digest": "88d3f28abf1469b03faff610614e7c3699bf001b8c4e8b2079d059673d2f1bef",
+    "name": "oci-blob:88d3f28abf1469b03faff610614e7c3699bf001b8c4e8b2079d059673d2f1bef",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-traefik/blobs/sha256:88d3f28abf1469b03faff610614e7c3699bf001b8c4e8b2079d059673d2f1bef"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3314,
+    "dependencies": [],
+    "digest": "8acb012858222c0c3f29991e512383275b3d339424a944ac1deb3353d55017b4",
+    "name": "oci-blob:8acb012858222c0c3f29991e512383275b3d339424a944ac1deb3353d55017b4",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/node/blobs/sha256:8acb012858222c0c3f29991e512383275b3d339424a944ac1deb3353d55017b4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 45870,
+    "dependencies": [],
+    "digest": "8d5827993717efcaae511df67b7514e97ae686ec05b06d2d2af8020542da7f10",
+    "name": "oci-blob:8d5827993717efcaae511df67b7514e97ae686ec05b06d2d2af8020542da7f10",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/admin-tools/blobs/sha256:8d5827993717efcaae511df67b7514e97ae686ec05b06d2d2af8020542da7f10"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3190,
+    "dependencies": [],
+    "digest": "8e0d8d2218ec831bae4293da6ebb77a000dfea7a35fc18175fe9d24bf2a4cb31",
+    "name": "oci-blob:8e0d8d2218ec831bae4293da6ebb77a000dfea7a35fc18175fe9d24bf2a4cb31",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-helm/blobs/sha256:8e0d8d2218ec831bae4293da6ebb77a000dfea7a35fc18175fe9d24bf2a4cb31"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2699,
+    "dependencies": [],
+    "digest": "8f6684460390e794b386a1e65e8b3a698676c19fcdec15c05524465b69f83523",
+    "name": "oci-blob:8f6684460390e794b386a1e65e8b3a698676c19fcdec15c05524465b69f83523",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/admin-tools/blobs/sha256:8f6684460390e794b386a1e65e8b3a698676c19fcdec15c05524465b69f83523"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 52283216,
+    "dependencies": [],
+    "digest": "90678f0a47d820040a34a9b45b3d06db1b5af8de34bf907910e8672bc74b9c07",
+    "name": "oci-blob:90678f0a47d820040a34a9b45b3d06db1b5af8de34bf907910e8672bc74b9c07",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:90678f0a47d820040a34a9b45b3d06db1b5af8de34bf907910e8672bc74b9c07"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 26259,
+    "dependencies": [],
+    "digest": "92c9dfde1fdaf069d56d2c4b7661f8fb4df573e2c09cb6e10bcfb161627f6b02",
+    "name": "oci-blob:92c9dfde1fdaf069d56d2c4b7661f8fb4df573e2c09cb6e10bcfb161627f6b02",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:92c9dfde1fdaf069d56d2c4b7661f8fb4df573e2c09cb6e10bcfb161627f6b02"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 52901108,
+    "dependencies": [],
+    "digest": "953960797e433ab325f4bab10eafc033433362e462db3a12bf3f715f845115f1",
+    "name": "oci-blob:953960797e433ab325f4bab10eafc033433362e462db3a12bf3f715f845115f1",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:953960797e433ab325f4bab10eafc033433362e462db3a12bf3f715f845115f1"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 446,
+    "dependencies": [],
+    "digest": "95d6d5bcff6c434b30a793a83d895df696e4829f787e4dd02c7dadca9113ad3b",
+    "name": "oci-blob:95d6d5bcff6c434b30a793a83d895df696e4829f787e4dd02c7dadca9113ad3b",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/node/blobs/sha256:95d6d5bcff6c434b30a793a83d895df696e4829f787e4dd02c7dadca9113ad3b"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 250,
+    "dependencies": [],
+    "digest": "966df49104606b73fd411ab0f07139a71db88c7d1ef80ea11e70f4aaba1bb4f5",
+    "name": "oci-blob:966df49104606b73fd411ab0f07139a71db88c7d1ef80ea11e70f4aaba1bb4f5",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/python/blobs/sha256:966df49104606b73fd411ab0f07139a71db88c7d1ef80ea11e70f4aaba1bb4f5"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2145250,
+    "dependencies": [],
+    "digest": "97e70d161e81def43e2a371dea30a2ceb2e226e657cac20a243224f21c1bb36f",
+    "name": "oci-blob:97e70d161e81def43e2a371dea30a2ceb2e226e657cac20a243224f21c1bb36f",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-busybox/blobs/sha256:97e70d161e81def43e2a371dea30a2ceb2e226e657cac20a243224f21c1bb36f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3062,
+    "dependencies": [],
+    "digest": "97efff2babf85310d6f87bd969ac64d7006bbbadb147c90579d68d57634750f4",
+    "name": "oci-blob:97efff2babf85310d6f87bd969ac64d7006bbbadb147c90579d68d57634750f4",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:97efff2babf85310d6f87bd969ac64d7006bbbadb147c90579d68d57634750f4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 288536,
+    "dependencies": [],
+    "digest": "99515e7b4d35e0652d3b0fde571b6ec269222ecacc506f026e1758d6261e9109",
+    "name": "oci-blob:99515e7b4d35e0652d3b0fde571b6ec269222ecacc506f026e1758d6261e9109",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:99515e7b4d35e0652d3b0fde571b6ec269222ecacc506f026e1758d6261e9109"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 23526263,
+    "dependencies": [],
+    "digest": "99b3e33606b7d973e48aae22cef2c9531f934fcddac7c64b7d19852d579cd513",
+    "name": "oci-blob:99b3e33606b7d973e48aae22cef2c9531f934fcddac7c64b7d19852d579cd513",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:99b3e33606b7d973e48aae22cef2c9531f934fcddac7c64b7d19852d579cd513"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 254453,
+    "dependencies": [],
+    "digest": "99ba982a9142213c751a1709dcf088e63d8601f03b3f211bae037be698fef270",
+    "name": "oci-blob:99ba982a9142213c751a1709dcf088e63d8601f03b3f211bae037be698fef270",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:99ba982a9142213c751a1709dcf088e63d8601f03b3f211bae037be698fef270"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 269,
+    "dependencies": [],
+    "digest": "9b7c1fd57e5847384619427cad037b3ddcb6e192fa212c27ec55bfa36eca4e10",
+    "name": "oci-blob:9b7c1fd57e5847384619427cad037b3ddcb6e192fa212c27ec55bfa36eca4e10",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:9b7c1fd57e5847384619427cad037b3ddcb6e192fa212c27ec55bfa36eca4e10"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 31908,
+    "dependencies": [],
+    "digest": "9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197",
+    "name": "oci-blob:9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:9d2753d762cc58b055d94d102989775221df5156b7bec5861353454c308ad197"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 256689,
+    "dependencies": [],
+    "digest": "a99dd1dd5eaf3e2099256f1a75c8e4c02a1d3a81b8e2bfd1735b1dd166b68a12",
+    "name": "oci-blob:a99dd1dd5eaf3e2099256f1a75c8e4c02a1d3a81b8e2bfd1735b1dd166b68a12",
+    "platform": "linux/amd64",
+    "url": "https://gcr.io/v2/distroless/static-debian13/blobs/sha256:a99dd1dd5eaf3e2099256f1a75c8e4c02a1d3a81b8e2bfd1735b1dd166b68a12"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 84784,
+    "dependencies": [],
+    "digest": "ad7fcb30079d111d23da3e519d0dbb3105d283cd42f1da33cf2e2030c14e9b57",
+    "name": "oci-blob:ad7fcb30079d111d23da3e519d0dbb3105d283cd42f1da33cf2e2030c14e9b57",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:ad7fcb30079d111d23da3e519d0dbb3105d283cd42f1da33cf2e2030c14e9b57"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1842,
+    "dependencies": [],
+    "digest": "aed0470ea7d70702b2abb651f8091c762a66b3f84e2ad40970dd7544645e0858",
+    "name": "oci-blob:aed0470ea7d70702b2abb651f8091c762a66b3f84e2ad40970dd7544645e0858",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud/blobs/sha256:aed0470ea7d70702b2abb651f8091c762a66b3f84e2ad40970dd7544645e0858"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3065,
+    "dependencies": [],
+    "digest": "b2f0a92a1d18c9a55784c7c9345793a51c3dd45254699126825cb1ee55008b52",
+    "name": "oci-blob:b2f0a92a1d18c9a55784c7c9345793a51c3dd45254699126825cb1ee55008b52",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:b2f0a92a1d18c9a55784c7c9345793a51c3dd45254699126825cb1ee55008b52"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 44828657,
+    "dependencies": [],
+    "digest": "b57adb62a07d98ebb5106f3cbee0aa04c57a1aaa1e389ec445a28d064de06c2f",
+    "name": "oci-blob:b57adb62a07d98ebb5106f3cbee0aa04c57a1aaa1e389ec445a28d064de06c2f",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:b57adb62a07d98ebb5106f3cbee0aa04c57a1aaa1e389ec445a28d064de06c2f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 19931763,
+    "dependencies": [],
+    "digest": "b66f25e408dd4bbc8f117bec5821d25a8a60ad68475cc4726eb6913d5168d819",
+    "name": "oci-blob:b66f25e408dd4bbc8f117bec5821d25a8a60ad68475cc4726eb6913d5168d819",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-helm/blobs/sha256:b66f25e408dd4bbc8f117bec5821d25a8a60ad68475cc4726eb6913d5168d819"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3628,
+    "dependencies": [],
+    "digest": "b6ed72fd9725ac0724bb1337643d420556f7c58bd1b6b340e453c7a9f0124643",
+    "name": "oci-blob:b6ed72fd9725ac0724bb1337643d420556f7c58bd1b6b340e453c7a9f0124643",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:b6ed72fd9725ac0724bb1337643d420556f7c58bd1b6b340e453c7a9f0124643"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 351,
+    "dependencies": [],
+    "digest": "b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+    "name": "oci-blob:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:b839dfae01f66e15c6a8b63520557ed315bdfe036342fa7a0c537259f10d7a9a"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 124173,
+    "dependencies": [],
+    "digest": "b84bc69f1cbd71810f3883583be2e0bc4da4b7b2dc8b963a0fa52925c14b51cf",
+    "name": "oci-blob:b84bc69f1cbd71810f3883583be2e0bc4da4b7b2dc8b963a0fa52925c14b51cf",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:b84bc69f1cbd71810f3883583be2e0bc4da4b7b2dc8b963a0fa52925c14b51cf"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 5079079,
+    "dependencies": [],
+    "digest": "b96fe2995f90d0ef0bf14f9b4a67b5f4e77d478e6108166e0565adc9efd6e4a3",
+    "name": "oci-blob:b96fe2995f90d0ef0bf14f9b4a67b5f4e77d478e6108166e0565adc9efd6e4a3",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:b96fe2995f90d0ef0bf14f9b4a67b5f4e77d478e6108166e0565adc9efd6e4a3"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4572,
+    "dependencies": [],
+    "digest": "bb8cc165d4ea067313bede7c5d64525606a7f6e17dcc8c7bc3ea535ef628c507",
+    "name": "oci-blob:bb8cc165d4ea067313bede7c5d64525606a7f6e17dcc8c7bc3ea535ef628c507",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/node/blobs/sha256:bb8cc165d4ea067313bede7c5d64525606a7f6e17dcc8c7bc3ea535ef628c507"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 3608,
+    "dependencies": [],
+    "digest": "bc48c0f9725728e67b00fc72d2b63aa6db96fcf5c3092dd836f4e85ba6f1b777",
+    "name": "oci-blob:bc48c0f9725728e67b00fc72d2b63aa6db96fcf5c3092dd836f4e85ba6f1b777",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-webhook/blobs/sha256:bc48c0f9725728e67b00fc72d2b63aa6db96fcf5c3092dd836f4e85ba6f1b777"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 372772,
+    "dependencies": [],
+    "digest": "bd8962e292918c50c90edebd9684c053bc386b9c5503acd8fec75d0c6f93a0b7",
+    "name": "oci-blob:bd8962e292918c50c90edebd9684c053bc386b9c5503acd8fec75d0c6f93a0b7",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:bd8962e292918c50c90edebd9684c053bc386b9c5503acd8fec75d0c6f93a0b7"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 136993,
+    "dependencies": [],
+    "digest": "bdfd7f7e5bf6fc27e70b59101db21c3d8284d283884419dd5fe7020583bb79ca",
+    "name": "oci-blob:bdfd7f7e5bf6fc27e70b59101db21c3d8284d283884419dd5fe7020583bb79ca",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:bdfd7f7e5bf6fc27e70b59101db21c3d8284d283884419dd5fe7020583bb79ca"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 264054,
+    "dependencies": [],
+    "digest": "bf8083c5c1ec791cb9b3d44a2e69f8cc7e53e05bc65996aa6f2481da26579a25",
+    "name": "oci-blob:bf8083c5c1ec791cb9b3d44a2e69f8cc7e53e05bc65996aa6f2481da26579a25",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-cainjector/blobs/sha256:bf8083c5c1ec791cb9b3d44a2e69f8cc7e53e05bc65996aa6f2481da26579a25"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 858259,
+    "dependencies": [],
+    "digest": "bfbbbff6135e75405b14917fae417b32e0fea5b9fcc1d9c180613dc41e7005bd",
+    "name": "oci-blob:bfbbbff6135e75405b14917fae417b32e0fea5b9fcc1d9c180613dc41e7005bd",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:bfbbbff6135e75405b14917fae417b32e0fea5b9fcc1d9c180613dc41e7005bd"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 48488823,
+    "dependencies": [],
+    "digest": "c150dd3f5fc91eabd1818cc30298a4a956782621583cadfd369c4d327584008e",
+    "name": "oci-blob:c150dd3f5fc91eabd1818cc30298a4a956782621583cadfd369c4d327584008e",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:c150dd3f5fc91eabd1818cc30298a4a956782621583cadfd369c4d327584008e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 12675,
+    "dependencies": [],
+    "digest": "c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+    "name": "oci-blob:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:c172f21841dff4c8cf45cde46589c1c2616cefe7e819965e92e6d3475c428aa0"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 24038269,
+    "dependencies": [],
+    "digest": "c2c3414b1d6b49c54c305584faac46aad75c67644cf4f8495e8145206d28e416",
+    "name": "oci-blob:c2c3414b1d6b49c54c305584faac46aad75c67644cf4f8495e8145206d28e416",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:c2c3414b1d6b49c54c305584faac46aad75c67644cf4f8495e8145206d28e416"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 463397,
+    "dependencies": [],
+    "digest": "c36c4b61cfbac73652d6a28923cd773657fa593c6ba5634672941f33bd8b3656",
+    "name": "oci-blob:c36c4b61cfbac73652d6a28923cd773657fa593c6ba5634672941f33bd8b3656",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:c36c4b61cfbac73652d6a28923cd773657fa593c6ba5634672941f33bd8b3656"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 143338,
+    "dependencies": [],
+    "digest": "c4bc6f35ff5e25aa1afe7a148a0b6f10a760f54e298f86a4a4d44b91f1afbfab",
+    "name": "oci-blob:c4bc6f35ff5e25aa1afe7a148a0b6f10a760f54e298f86a4a4d44b91f1afbfab",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:c4bc6f35ff5e25aa1afe7a148a0b6f10a760f54e298f86a4a4d44b91f1afbfab"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 14954829,
+    "dependencies": [],
+    "digest": "c64afc05d6aa504221f2b3a42d3e06bd429728549eabbc7e24554150567d23ff",
+    "name": "oci-blob:c64afc05d6aa504221f2b3a42d3e06bd429728549eabbc7e24554150567d23ff",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/local-path-provisioner/blobs/sha256:c64afc05d6aa504221f2b3a42d3e06bd429728549eabbc7e24554150567d23ff"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 96148,
+    "dependencies": [],
+    "digest": "cac2ae0193cb073e7492050b05fc342a888651b4bbc966908c8793f889c299ba",
+    "name": "oci-blob:cac2ae0193cb073e7492050b05fc342a888651b4bbc966908c8793f889c299ba",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:cac2ae0193cb073e7492050b05fc342a888651b4bbc966908c8793f889c299ba"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 6455,
+    "dependencies": [],
+    "digest": "cad3ed8339b7ca42eb707b1d300cb6668ec6a6aa982684d1495439bd2f27cb6e",
+    "name": "oci-blob:cad3ed8339b7ca42eb707b1d300cb6668ec6a6aa982684d1495439bd2f27cb6e",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:cad3ed8339b7ca42eb707b1d300cb6668ec6a6aa982684d1495439bd2f27cb6e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4494,
+    "dependencies": [],
+    "digest": "cdd92a3f249a8e1420d9897fbb2ed380f7791593961e58a47500793bfc46b9ae",
+    "name": "oci-blob:cdd92a3f249a8e1420d9897fbb2ed380f7791593961e58a47500793bfc46b9ae",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:cdd92a3f249a8e1420d9897fbb2ed380f7791593961e58a47500793bfc46b9ae"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 269,
+    "dependencies": [],
+    "digest": "d429618867099d69bb91df68280001f02edc2b2f99d1757eec6c03a3fb065746",
+    "name": "oci-blob:d429618867099d69bb91df68280001f02edc2b2f99d1757eec6c03a3fb065746",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-webhook/blobs/sha256:d429618867099d69bb91df68280001f02edc2b2f99d1757eec6c03a3fb065746"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 193,
+    "dependencies": [],
+    "digest": "d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21",
+    "name": "oci-blob:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:d557676654e572af3e3173c90e7874644207fda32cd87e9d3d66b5d7b98a7b21"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 49209886,
+    "dependencies": [],
+    "digest": "d5eb3277363907df8fcb84025603041c31425e320e4f95ac09b9fd08bf8f2990",
+    "name": "oci-blob:d5eb3277363907df8fcb84025603041c31425e320e4f95ac09b9fd08bf8f2990",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-helm/blobs/sha256:d5eb3277363907df8fcb84025603041c31425e320e4f95ac09b9fd08bf8f2990"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 37591822,
+    "dependencies": [],
+    "digest": "d61d03fdc61eb2f3588ee3e7c23be69fb97f5df51ed59b098dae55f9ec847774",
+    "name": "oci-blob:d61d03fdc61eb2f3588ee3e7c23be69fb97f5df51ed59b098dae55f9ec847774",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:d61d03fdc61eb2f3588ee3e7c23be69fb97f5df51ed59b098dae55f9ec847774"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 32093,
+    "dependencies": [],
+    "digest": "d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+    "name": "oci-blob:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:d6b1b89eccacc15c2420b2776d72c1dae334a00805ed9af54bf2f71e4d536f28"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2972,
+    "dependencies": [],
+    "digest": "d7b01abacd67fcd2cd2f61b87cb46c850c4f090e77d3d5ae0878b9894e0fcd0f",
+    "name": "oci-blob:d7b01abacd67fcd2cd2f61b87cb46c850c4f090e77d3d5ae0878b9894e0fcd0f",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:d7b01abacd67fcd2cd2f61b87cb46c850c4f090e77d3d5ae0878b9894e0fcd0f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2643692,
+    "dependencies": [],
+    "digest": "d7fedf47a718b9c97a732d2a672b7cbd78f228f97f2a2bc7bf5eb808efd4e474",
+    "name": "oci-blob:d7fedf47a718b9c97a732d2a672b7cbd78f228f97f2a2bc7bf5eb808efd4e474",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:d7fedf47a718b9c97a732d2a672b7cbd78f228f97f2a2bc7bf5eb808efd4e474"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 130,
+    "dependencies": [],
+    "digest": "d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213",
+    "name": "oci-blob:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:d82bc7a76a838c9a4a6025192429c2fed58f73742ef1fb9c8bb7b995fc3b7213"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 158447,
+    "dependencies": [],
+    "digest": "dd0d9bfd3bee080ad25a464362ec4f37ec5ca625695a4d7179fe69d207dc068d",
+    "name": "oci-blob:dd0d9bfd3bee080ad25a464362ec4f37ec5ca625695a4d7179fe69d207dc068d",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:dd0d9bfd3bee080ad25a464362ec4f37ec5ca625695a4d7179fe69d207dc068d"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 80,
+    "dependencies": [],
+    "digest": "dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+    "name": "oci-blob:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:dd64bf2dd177757451a98fcdc999a339c35dee5d9872d8f4dc69c8f3c4dd0112"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 95975,
+    "dependencies": [],
+    "digest": "dd8f7147061268599a07c92b897e3b0af2b7d9afb3f5130432f0a00bba12edbb",
+    "name": "oci-blob:dd8f7147061268599a07c92b897e3b0af2b7d9afb3f5130432f0a00bba12edbb",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:dd8f7147061268599a07c92b897e3b0af2b7d9afb3f5130432f0a00bba12edbb"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 9886,
+    "dependencies": [],
+    "digest": "ddb8a30322228cf45462c56f5d3d925d30c63ca203afb4cf6264243f30ee24e0",
+    "name": "oci-blob:ddb8a30322228cf45462c56f5d3d925d30c63ca203afb4cf6264243f30ee24e0",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:ddb8a30322228cf45462c56f5d3d925d30c63ca203afb4cf6264243f30ee24e0"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 64396012,
+    "dependencies": [],
+    "digest": "de73ef470b7b271fede6f98a4c8376971bd059ce04ebc13b9f86e34e534b89ae",
+    "name": "oci-blob:de73ef470b7b271fede6f98a4c8376971bd059ce04ebc13b9f86e34e534b89ae",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:de73ef470b7b271fede6f98a4c8376971bd059ce04ebc13b9f86e34e534b89ae"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 53649481,
+    "dependencies": [],
+    "digest": "df1122175dfdab5a6b3875f7622e0379a4f53d11689860f983d35184a3f89d7e",
+    "name": "oci-blob:df1122175dfdab5a6b3875f7622e0379a4f53d11689860f983d35184a3f89d7e",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/node/blobs/sha256:df1122175dfdab5a6b3875f7622e0379a4f53d11689860f983d35184a3f89d7e"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 22438618,
+    "dependencies": [],
+    "digest": "df6128ae8232f7b3bb6ecc560e1e474a6f7e764158e9b4f593f15549888432fa",
+    "name": "oci-blob:df6128ae8232f7b3bb6ecc560e1e474a6f7e764158e9b4f593f15549888432fa",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:df6128ae8232f7b3bb6ecc560e1e474a6f7e764158e9b4f593f15549888432fa"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 206104,
+    "dependencies": [],
+    "digest": "e01111d62b573996d2726e13c154d94c47f4d14aebaad0d2aa73564a196c8e6f",
+    "name": "oci-blob:e01111d62b573996d2726e13c154d94c47f4d14aebaad0d2aa73564a196c8e6f",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:e01111d62b573996d2726e13c154d94c47f4d14aebaad0d2aa73564a196c8e6f"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 837112,
+    "dependencies": [],
+    "digest": "e04c752b24bedca36ebcd64b7bf712b75c52a22e9b9ad83123bd64e580912c45",
+    "name": "oci-blob:e04c752b24bedca36ebcd64b7bf712b75c52a22e9b9ad83123bd64e580912c45",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:e04c752b24bedca36ebcd64b7bf712b75c52a22e9b9ad83123bd64e580912c45"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 28389,
+    "dependencies": [],
+    "digest": "e1089d61b200106053b1717881bf0c1c47551478f01569d9224d33cccf3e4692",
+    "name": "oci-blob:e1089d61b200106053b1717881bf0c1c47551478f01569d9224d33cccf3e4692",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:e1089d61b200106053b1717881bf0c1c47551478f01569d9224d33cccf3e4692"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 92448369,
+    "dependencies": [],
+    "digest": "e353668b6ebc97c47adf49103fae8c52bf83ffae112f3fb99648bc9651aa15c8",
+    "name": "oci-blob:e353668b6ebc97c47adf49103fae8c52bf83ffae112f3fb99648bc9651aa15c8",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/golang/blobs/sha256:e353668b6ebc97c47adf49103fae8c52bf83ffae112f3fb99648bc9651aa15c8"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 633,
+    "dependencies": [],
+    "digest": "e60f25fd2465631e3c28e42eef5dca82a8f207d452e9c4190aa23fafcd4728b7",
+    "name": "oci-blob:e60f25fd2465631e3c28e42eef5dca82a8f207d452e9c4190aa23fafcd4728b7",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-webhook/blobs/sha256:e60f25fd2465631e3c28e42eef5dca82a8f207d452e9c4190aa23fafcd4728b7"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4988,
+    "dependencies": [],
+    "digest": "e876074c3d035dda6ea891db954e46df9c8307b36463b5e9a8e2e6e8a9c17488",
+    "name": "oci-blob:e876074c3d035dda6ea891db954e46df9c8307b36463b5e9a8e2e6e8a9c17488",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:e876074c3d035dda6ea891db954e46df9c8307b36463b5e9a8e2e6e8a9c17488"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 1615,
+    "dependencies": [],
+    "digest": "eaa1212a2b4569c811bfa0ad5708428703ad3120a6dbae3b4353ec3cb36f36d2",
+    "name": "oci-blob:eaa1212a2b4569c811bfa0ad5708428703ad3120a6dbae3b4353ec3cb36f36d2",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/klipper-lb/blobs/sha256:eaa1212a2b4569c811bfa0ad5708428703ad3120a6dbae3b4353ec3cb36f36d2"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4962,
+    "dependencies": [],
+    "digest": "eb5e584042b7b55aea5a016123bb8b11f1021df2987111413bc4cd988f8c9868",
+    "name": "oci-blob:eb5e584042b7b55aea5a016123bb8b11f1021df2987111413bc4cd988f8c9868",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/python/blobs/sha256:eb5e584042b7b55aea5a016123bb8b11f1021df2987111413bc4cd988f8c9868"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 41973,
+    "dependencies": [],
+    "digest": "eb67871efa33e87704117238d677edbb342661f9c8015b2d557665572460aa14",
+    "name": "oci-blob:eb67871efa33e87704117238d677edbb342661f9c8015b2d557665572460aa14",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:eb67871efa33e87704117238d677edbb342661f9c8015b2d557665572460aa14"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 14730,
+    "dependencies": [],
+    "digest": "eb95b54832a667129a6b883461bc4162c6334f76e1fdf48a39a333cf3060fe21",
+    "name": "oci-blob:eb95b54832a667129a6b883461bc4162c6334f76e1fdf48a39a333cf3060fe21",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:eb95b54832a667129a6b883461bc4162c6334f76e1fdf48a39a333cf3060fe21"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 311,
+    "dependencies": [],
+    "digest": "ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795",
+    "name": "oci-blob:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-metrics-server/blobs/sha256:ebddc55facdc6b1f7e0f30816a5fc7cc62f38abdf76c0a8b0a0ce52085754795"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 142002,
+    "dependencies": [],
+    "digest": "ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0",
+    "name": "oci-blob:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0",
+    "platform": "linux/amd64",
+    "url": "https://gcr.io/v2/distroless/static-debian13/blobs/sha256:ec1b04bf2eb2122e86781f791b03ea0cf6588694e0f4a88245250224c186cdf0"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 358,
+    "dependencies": [],
+    "digest": "efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105",
+    "name": "oci-blob:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-coredns-coredns/blobs/sha256:efae86a3fb38e05e6e2584bc2f48534a0d82f8d9e9a4163d04885d5c65423105"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 36410953,
+    "dependencies": [],
+    "digest": "f2b8b3d27bca9641b0e32979c46fcbb9a783424e82725f4803ee49cff534ca10",
+    "name": "oci-blob:f2b8b3d27bca9641b0e32979c46fcbb9a783424e82725f4803ee49cff534ca10",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:f2b8b3d27bca9641b0e32979c46fcbb9a783424e82725f4803ee49cff534ca10"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 29843579,
+    "dependencies": [],
+    "digest": "f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034",
+    "name": "oci-blob:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/postgresql/blobs/sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 24106504,
+    "dependencies": [],
+    "digest": "f4e5def801fa662bf4116db28a5eb23e8c45d762f62f6959cf6d86ea37fe0ed5",
+    "name": "oci-blob:f4e5def801fa662bf4116db28a5eb23e8c45d762f62f6959cf6d86ea37fe0ed5",
+    "platform": "linux/amd64",
+    "url": "https://quay.io/v2/jetstack/cert-manager-controller/blobs/sha256:f4e5def801fa662bf4116db28a5eb23e8c45d762f62f6959cf6d86ea37fe0ed5"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 254668,
+    "dependencies": [],
+    "digest": "f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718",
+    "name": "oci-blob:f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/cloudnative-pg/blobs/sha256:f6069939f718601b38d25ec5ed5631ed047e4da24acec2e252f8f29d251be718"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 4444571,
+    "dependencies": [],
+    "digest": "f62acf429d6ca6e38678bad673c049ff7ec85caf5f948a15abb9c592f34273c8",
+    "name": "oci-blob:f62acf429d6ca6e38678bad673c049ff7ec85caf5f948a15abb9c592f34273c8",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:f62acf429d6ca6e38678bad673c049ff7ec85caf5f948a15abb9c592f34273c8"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2729,
+    "dependencies": [],
+    "digest": "f6e56a5001ddbd8e2b676deb1ba807c658a7c7bb7feb8d78998bbeaa597bdc49",
+    "name": "oci-blob:f6e56a5001ddbd8e2b676deb1ba807c658a7c7bb7feb8d78998bbeaa597bdc49",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/server/blobs/sha256:f6e56a5001ddbd8e2b676deb1ba807c658a7c7bb7feb8d78998bbeaa597bdc49"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 494,
+    "dependencies": [],
+    "digest": "f798dc7f82366698dd0eb272f40b3a47077ba801f5afd2b72f5aacbfc9d40560",
+    "name": "oci-blob:f798dc7f82366698dd0eb272f40b3a47077ba801f5afd2b72f5aacbfc9d40560",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/server/blobs/sha256:f798dc7f82366698dd0eb272f40b3a47077ba801f5afd2b72f5aacbfc9d40560"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 2881066,
+    "dependencies": [],
+    "digest": "fa58b7f909a23989d6533b96f46eb23b57a4b07c949b2e273c868450141e6999",
+    "name": "oci-blob:fa58b7f909a23989d6533b96f46eb23b57a4b07c949b2e273c868450141e6999",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/temporalio/admin-tools/blobs/sha256:fa58b7f909a23989d6533b96f46eb23b57a4b07c949b2e273c868450141e6999"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 459,
+    "dependencies": [],
+    "digest": "ff7a7936e9306ce4a789cf5523922da5e585dc1216e400efb3b6872a5137ee6b",
+    "name": "oci-blob:ff7a7936e9306ce4a789cf5523922da5e585dc1216e400efb3b6872a5137ee6b",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/rancher/mirrored-library-busybox/blobs/sha256:ff7a7936e9306ce4a789cf5523922da5e585dc1216e400efb3b6872a5137ee6b"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 28236252,
+    "dependencies": [],
+    "digest": "ff86ea2e5edce334d19a34fbc65d1a511aa1fc823dba1110422f991aa56b44d4",
+    "name": "oci-blob:ff86ea2e5edce334d19a34fbc65d1a511aa1fc823dba1110422f991aa56b44d4",
+    "platform": "linux/amd64",
+    "url": "https://registry-1.docker.io/v2/library/node/blobs/sha256:ff86ea2e5edce334d19a34fbc65d1a511aa1fc823dba1110422f991aa56b44d4"
+  },
+  {
+    "algorithm": "sha256",
+    "bytes": 219462,
+    "dependencies": [],
+    "digest": "ffc69f830624fc35fdc87b367015c8a197a495780a9128d14669a184a3320e2f",
+    "name": "oci-blob:ffc69f830624fc35fdc87b367015c8a197a495780a9128d14669a184a3320e2f",
+    "platform": "linux/amd64",
+    "url": "https://ghcr.io/v2/cloudnative-pg/plugin-barman-cloud-sidecar/blobs/sha256:ffc69f830624fc35fdc87b367015c8a197a495780a9128d14669a184a3320e2f"
+  },
+  {
+    "name": "helm-linux-amd64",
+    "url": "https://get.helm.sh/helm-v4.3.1-linux-amd64.tar.gz",
+    "bytes": 20368240,
+    "algorithm": "sha256",
+    "digest": "0403a88ae20913d11b10a2467b50087721fea7581736da6b9d3992f5357fe54b",
+    "platform": "linux/amd64",
+    "dependencies": []
+  }
+]

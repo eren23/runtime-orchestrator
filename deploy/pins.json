@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "qualification": "metadata pins only; no runtime/security qualification",
+  "host": {
+    "provider": "digitalocean",
+    "region": "ams3",
+    "size": "s-4vcpu-8gb",
+    "image_id": 247516813,
+    "architecture": "amd64",
+    "hourly_usd": "0.07143",
+    "planned_hours": 6,
+    "planned_compute_usd": "0.42858",
+    "max_workloads": 4,
+    "kernel": "observe on authorized host; Linux>=5.6",
+    "additional_package_acquisition": "none authorized; inventory required tools before installation"
+  },
+  "agent_sandbox": {
+    "version": "v1.0.8",
+    "manifest_bytes": 206578,
+    "commit": "a502928b6eff4a17013d24e9c5481d79e99bcdd5",
+    "manifest_url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/download/v1.0.8/sandbox.yaml",
+    "manifest_sha256": "d70d4037f6576f961061faf0586ec446a294d65276821eec6861112c7416cbbc",
+    "controller_image": "registry.k8s.io/agent-sandbox/agent-sandbox-controller@sha256:8de7d2d45cb01799c5d32b71a9ff9425509ac9a19f7c18f0716facf7db201f4c",
+    "finalizer_propagation": false
+  },
+  "k3s": {
+    "version": "v1.37.1+k3s1",
+    "binary_bytes": 81543330,
+    "commit": "356c025475bbefaa09cf0d7e48e8e2adbbde57db",
+    "kubernetes": "v1.37.1",
+    "containerd": "v2.3.4-k3s1",
+    "runc": "v1.4.2",
+    "flannel": "v0.28.4",
+    "binary_url": "https://github.com/k3s-io/k3s/releases/download/v1.37.1%2Bk3s1/k3s",
+    "binary_sha256": "92b94582eb7b34a8cf532e6006842b9ed215a6783cf56a3dd6271fd35243b2c0",
+    "airgap_sha256": "865b2a63ad7a63fc0db17b7fc2985bf4ae11d5ae93ca1472be6218d20aeb6b23",
+    "airgap_bytes": 194444186,
+    "acquisition": "checksummed airgap archive; disable traefik/servicelb; verify generated manifests and Helm chart inputs before admission",
+    "airgap_import": "unchanged checksummed .tar.zst in agent/images; built-in wharfie Go decompression; no host zstd"
+  },
+  "gvisor": {
+    "version": "20261019.0",
+    "url": "https://storage.googleapis.com/gvisor/releases/release/20261019.0/x86_64/gvisor.tar.zstd",
+    "bytes": 57737295,
+    "sha512": "bcbf431b2f9a039f6ab23bfe23986031130c0f149294978cedfd46910901deba0737d8642c848f597ed4b5c72324885db4d75ee86a1f6a90915fbe1f2f2eb915",
+    "platform": "systrap",
+    "extract_all_adjacent_helpers": true
+  },
+  "buildkit": {
+    "version": "v0.34.1",
+    "commit": "f5b59a1f2fb25a0cb7072c398cab9aed7835da4e",
+    "url": "https://github.com/moby/buildkit/releases/download/v0.34.1/buildkit-v0.34.1.linux-amd64.tar.gz",
+    "bytes": 92218962,
+    "sha256": "a59539daf547fe0958efe2d07e41c0a6944e1112a66d7e519ec1cf5b673ef15b",
+    "worker": "standalone OCI with bundled buildkit-runc",
+    "frontend": "builtin dockerfile.v0",
+    "export": "OCI archive; local containerd import; no registry push"
+  },
+  "services": {
+    "postgres": "docker.io/library/postgres@sha256:6b38fe68f2c02cafffbbce7496f76d110d8a947c039bd22c067e9a43c2250240",
+    "temporal_server": "docker.io/temporalio/server@sha256:ca47d4de249b9cc28137628dba77ae5e75e8b313ebb5c801c64615c1c99cbb09",
+    "temporal_admin": "docker.io/temporalio/admin-tools@sha256:8bb84e24db4336de48031a66dbda25a7477d300736fe825893e467042135da1f",
+    "temporal_version": "1.32.0",
+    "postgres_version": "18.6-bookworm",
+    "history_shards": 4,
+    "schema_job_required": true,
+    "auto_setup_available": false
+  },
+  "k3s_system_amd64": {
+    "rancher/klipper-helm": "sha256:d9f439f4a5d7ca34e0ae65506142705d93e58e17d1aa45d0dc883baa04e13ace",
+    "rancher/klipper-lb": "sha256:d64ea02dfa3a29433a754fe59b56c6e1a05877528bdd6e20da587841ef22b0ac",
+    "rancher/local-path-provisioner": "sha256:c3f2c60ee2490eb83ac00101d7e239fd8c20a5b8b4038e2dfc36a7e66fe99c08",
+    "rancher/mirrored-coredns-coredns": "sha256:2329f5f0e7e79fbe56dcdf11ecc4337ee2476bb251095bc275fe9461cb88a55b",
+    "rancher/mirrored-library-busybox": "sha256:ad9fa4d07136a83e69a54ef00102f579d04eba431932de3b0f098cc5d5948f9f",
+    "rancher/mirrored-library-traefik": "sha256:96780238b1bbda5a9bb997f4307ce69e798ad1cf6eb7f2dcc0a440823467d199",
+    "rancher/mirrored-metrics-server": "sha256:25d291fde59974547bac6f07fa9d6cf6f5bedd1f19d60c893311c5e741e0a42f",
+    "rancher/mirrored-pause": "sha256:412c4a7219cb8a299a37337f3d87810c5340095322e15594a1637785adad0f17"
+  },
+  "excluded_costs": [
+    "tax",
+    "transfer overage",
+    "Spaces",
+    "registry",
+    "backups",
+    "load balancers",
+    "inference",
+    "retained resources"
+  ],
+  "required_operator_inputs": [
+    "OIDC issuer/audience/subject mapping",
+    "API TLS certificate/key",
+    "dedicated runner Ed25519 CA certificate/signing key",
+    "stable runtime master key",
+    "Kubernetes endpoint/CA/token",
+    "exact gateway TLS endpoint/credential and provider adapter",
+    "separate product/Temporal/visibility DB roles",
+    "reviewed finite retention limits",
+    "production S3 config or explicit disposable DB artifact profile",
+    "exact network CIDRs",
+    "host tar/gzip/zstd/systemd/checksum-tool inventory",
+    "generated K3s/Helm content inventory",
+    "final private image digests",
+    "independent provider cleanup IDs"
+  ],
+  "zstd": {
+    "package": "zstd",
+    "version": "1.5.5+dfsg2-2build1.1",
+    "architecture": "amd64",
+    "url": "https://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/zstd_1.5.5+dfsg2-2build1.1_amd64.deb",
+    "bytes": 644020,
+    "sha256": "d7667f83e3a2caeaaecaca464d542ee6ccf537259a479622796c84afc96d6032",
+    "dependency_minima": {
+      "libc6": "2.34",
+      "libgcc-s1": "3.3.1",
+      "liblz4-1": "1.8.0",
+      "liblzma5": "5.1.1alpha+20120614",
+      "libstdc++6": "12",
+      "zlib1g": "1:1.1.4"
+    },
+    "preflight": "verify signed Ubuntu metadata and actual installed dependency versions; stop if missing; never unconstrained apt solving"
+  }
+}

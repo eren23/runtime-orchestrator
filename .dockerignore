@@ -1,0 +1,13 @@
+.git
+.work
+.superpowers
+.cache
+.env
+.env.*
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+docs
+README.md
+Makefile

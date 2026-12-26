@@ -1,0 +1,32 @@
+# The free suites of this repository on a fresh Ubuntu 24.04 host.
+# The steps are the phases of campaign/linux_suite.sh. The same script runs on a cloud host.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  suites:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tools, services and suites
+        # The suites run as root, as on a cloud host. Git then needs this folder as a safe one.
+        run: |
+          sudo git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          sudo -E env OUT="$RUNNER_TEMP/results" bash campaign/linux_suite.sh setup services ci
+      - name: Results of each step
+        if: always()
+        run: for f in "$RUNNER_TEMP"/results/*.rc; do echo "$(basename "$f" .rc) $(sudo cat "$f")"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: ${{ runner.temp }}/results
+          retention-days: 14
