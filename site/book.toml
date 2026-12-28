@@ -1,0 +1,15 @@
+[book]
+title = "runtime-orchestrator"
+description = "A small control plane that runs groups of AI agents and remembers what they did"
+authors = ["eren23"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["visuals.css"]
+additional-js = ["visuals.js"]
+site-url = "/runtime-orchestrator/"
+git-repository-url = "https://github.com/eren23/runtime-orchestrator"
+edit-url-template = "https://github.com/eren23/runtime-orchestrator/edit/main/site/{path}"

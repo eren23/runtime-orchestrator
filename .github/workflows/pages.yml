@@ -1,0 +1,36 @@
+# Publish site/ to GitHub Pages. The repository needs the Pages source "GitHub Actions" in its settings.
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, 2026-07-16
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5, 2024-03-30
+      - name: Install mdBook 0.5.2 and build the site
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/mdbook.tar.gz" https://github.com/rust-lang/mdBook/releases/download/v0.5.2/mdbook-v0.5.2-x86_64-unknown-linux-gnu.tar.gz
+          echo "084e4342ba564db270108763e404a7d1f309d932651a22484e93c0dc1a071f6d  $RUNNER_TEMP/mdbook.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/mdbook" build site
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4, 2025-08-14
+        with:
+          path: site/book
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4, 2024-03-15
+        id: deploy
