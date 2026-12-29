@@ -2,6 +2,8 @@
 
 **Stage: pre-alpha.** Start with the [pre-alpha system map](docs/pre-alpha-map.md) for the current components, execution flow, source navigation and qualification gaps.
 
+The [documentation site](https://eren23.github.io/runtime-orchestrator/) has a short introduction and the list of [what works today](https://eren23.github.io/runtime-orchestrator/status.html).
+
 A small self-hostable control plane for durable agent experiments across execution pools. Go implements the control plane and connectors, Temporal advances workflows, and PostgreSQL owns accepted intent, policy and liability. Python provides the user surface.
 
 The local development implementation includes durable scripted execution, live policy, recorded runtime/gateway attempts, immutable artifacts in PostgreSQL and bounded retention. **It is not production- or capacity-qualified.** See [qualification status](docs/qualification.md) for executed evidence and outstanding work. The [design](docs/design.md) describes the target. It is not a feature-completeness claim.
