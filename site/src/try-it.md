@@ -1,8 +1,8 @@
-# Try it
+# Getting started
 
-This starts everything on your own machine and sends one message between two agents. It uses no AI model and costs nothing.
+These steps start all parts on your own machine and send one message between two agents. They use no AI model, so they cost nothing.
 
-You need Go 1.26, Python 3.10 or newer, Docker, and the [Temporal CLI](https://docs.temporal.io/cli). You also need three terminal windows.
+You need Git, make, Go 1.26 or newer, Python 3.10 or newer, Docker, and the [Temporal CLI](https://docs.temporal.io/cli). You also need three terminal windows.
 If your `python3` is older, use the full name in the commands, for example `python3.12`.
 
 ## Window 1: the services
@@ -12,7 +12,7 @@ docker run -d --name orchestrator-postgres -e POSTGRES_PASSWORD=local -p 127.0.0
 temporal server start-dev --ip 127.0.0.1 --port 7233
 ```
 
-PostgreSQL is the memory. Temporal wakes the work up at the right time.
+PostgreSQL keeps the state. Temporal gives the work to the workers.
 
 ## Window 2: the API
 
@@ -24,7 +24,7 @@ export ORCHESTRATOR_DATABASE_URL='postgres://postgres:local@127.0.0.1:5432/postg
 bin/orchestrator migrate
 ```
 
-Tell the empty database that this is a new installation. You do this one time:
+Tell the empty database that this is a new installation. Do this one time for each new database:
 
 ```sh
 mkdir -p .work
@@ -32,7 +32,7 @@ mkdir -p .work
 bin/orchestrator recovery-install --recovery-config .work/recovery.dev.json
 ```
 
-Make a password for the API and start it:
+Make a password for the API, and start the API and a worker:
 
 ```sh
 export ORCHESTRATOR_DEV_ORGANIZATION='local-study'
@@ -42,11 +42,11 @@ bin/orchestrator serve --development-auth --recovery-config .work/recovery.dev.j
 bin/orchestrator worker --recovery-config .work/recovery.dev.json --temporal-address 127.0.0.1:7233 --cell-id local
 ```
 
-The API takes requests. The worker does the work.
+The API takes requests. The worker does the work. The `max-replicas` flags say that this setup has at most two workers, and that each of them does all kinds of work.
 
 ## Window 3: two agents
 
-Use the password that window 2 printed:
+Set the password that window 2 printed, and run the script:
 
 ```sh
 cd runtime-orchestrator
@@ -54,12 +54,13 @@ export ORCHESTRATOR_TOKEN='...'
 PYTHONPATH=sdk/python python3 examples/two_agents.py --api http://127.0.0.1:8080 --run my-first-run
 ```
 
-After about a second you see the result. The last lines have `"artifact_verified": true`. The [example](example.md) explains it.
+After about a second, the script prints its result. One of the last lines is `"artifact_verified": true`. The [example](example.md) explains the result.
+To run the script again, use a new name after `--run`. With the same name, it shows the old result.
 
 ## Clean up
 
-Press Ctrl-C in windows 1 and 2, and close window 2. Then remove the database:
+Press Ctrl-C in windows 1 and 2, and close window 2, where the API still runs. Then remove the database and its data:
 
 ```sh
-docker rm -f orchestrator-postgres
+docker rm -f -v orchestrator-postgres
 ```
