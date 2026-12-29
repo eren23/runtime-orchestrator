@@ -6,7 +6,7 @@ The short version: **it works on one machine for development. It is not ready fo
 |---|---|
 | Runs, messages, files, and agents that are fixed scripts | Works. Tested with a real database and a real Temporal server |
 | Pause, cancel and change the budget | Works. Tested the same way |
-| Continue after a worker crashes | Works. Tested with real crashes on one machine |
+| Continue after a worker crashes | Works, with one exception. Tested with real crashes on one machine. **If the worker crashes during a call to an AI model, the reply is lost and that agent stops.** The kernel does not send the call again, because it could then pay twice |
 | Agents that use a real AI model | Built. Not proven |
 | Run an agent in a gVisor sandbox on Kubernetes | Tried in some tests on cloud hosts. Not proven |
 | Survive the loss of a database host | **Not ready.** See below |

@@ -131,6 +131,7 @@ The reservation then stays held, and a later attempt reads the record again. A r
   A campaign must check them through the generation lookup.
 - Reasoning tokens count as output tokens.
 - The stream belongs to the process that sent the request. If that process stops, the reply is lost.
+  The kernel does not send the request again. The agent becomes blocked, and an agent with its own code has no retry (`docs/protocol.md`).
 - A reservation with no generation ID stays held. A 429 reply before generation has this result.
   The lookups cannot end that operation, and its run cannot close for retention.
   After the deadline and the 16 lookups, an operator can end it with the recovery command `model_settle_maximum`.
