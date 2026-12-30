@@ -65,20 +65,21 @@ Read current authoritative policy through `GET /v1/experiments/{id}/policy`. A p
 
 Behavioral role `worker` permits message/artifact/finish; `observer` permits artifact/finish. An empty recipient list denies outgoing messages. The creation default is all same-run recipients; a patch supplies an explicit bounded replacement list. The list can name an agent that the run does not have yet. A message to an agent that the run does not have fails with `recipient_missing`. Behavioral roles do not change human Reader/Operator/Admin membership.
 
-Pause denies fresh registrations, external events, retries and allocation/effect reservation admission. Already admitted bounded steps retain their grant, and allowed recorded results may finish. The result of a gateway call that started before the pause goes to its recipient. A gateway call that did not start waits for the resume. Internally generated input can remain durable and held; resume makes indexed wakeups eligible without scanning dormant agents. A delayed old close cannot clear a resumed generation. Cancel/revoke remains irreversible.
+Pause denies fresh registrations, external events, retries and allocation/effect reservation admission. Already admitted bounded steps retain their grant, and allowed recorded results may finish. A step in a sandbox is admitted when the service reserves its cost. It then goes on to its decision, and its time limit does not stop during the pause. A step for a sandbox that has no reservation waits for the resume. The result of a gateway call that started before the pause goes to its recipient. A gateway call that did not start waits for the resume. Internally generated input can remain durable and held; resume makes indexed wakeups eligible without scanning dormant agents. A delayed old close cannot clear a resumed generation. Cancel/revoke remains irreversible.
+
+A pause is not an emergency stop. After a pause, a sandbox can run until the provisioning time and the step time of its pool are over, and the messages, the artifacts and the finish of its step still go out. To stop the running steps, cancel the run.
 
 Live limits remain inside the immutable creation ceiling. Lowering cumulative limits does not reset use or erase reservations: remaining allowance clamps at zero. Previously admitted grants keep their byte/fanout/deadline bounds; new work uses current limits. Monetary-cap editing, program replacement and cell ownership migration are unsupported.
 
 A step keeps the policy revision of its input. The service compares that revision with the run revision at three points:
 before each sandbox effect, before the decision record and before a model operation.
 When the two differ, the service reads the commands after the input revision, at most 32 of them.
-The step keeps its authority only when each of these commands is a policy patch with no `pause_new_admission` field.
-Each patch must be for another agent or for the run limits.
+The step keeps its authority only when each of these commands is a policy patch.
+Each patch must be for another agent, for the run limits, or for a pause or a resume.
 
 Each of these cases makes the step stale:
 
 - a patch for the agent of the step
-- a pause or a resume
 - a cancel, a revoke or a retention command
 - a revision with no command
 - more than 32 commands
@@ -92,7 +93,7 @@ An agent reports current `policy_revision` separately from `observed_policy_revi
 
 A block with the reason `progression_failed` gets a bounded automatic retry from the maintenance loop. The loop sends the retry operation with the identity `auto-retry-<generation>`, 0 to about 35 seconds after the block. Each maintenance process handles one block in 2 seconds, so many blocks take longer. An agent gets one automatic retry for each such block, and at most three for the life of its run. The retry operation keeps each of its refusals. It refuses an OCI agent when an attempt for the current step exists, because a retry can then run the same step two times. An OCI agent that is blocked between two steps, for example during a model call, gets the retry.
 
-A refusal ends the automatic path for that block. A pause, a recovery hold, a fence and an ended duration limit each give a refusal. A conflict does not end it. When the revision of the run changes between the read of the loop and its retry, the loop reads again after 30 seconds. The explicit retry operation stays available.
+A refusal ends the automatic path for that block. A recovery hold, a fence and an ended duration limit each give a refusal. A conflict does not end it. When the revision of the run changes between the read of the loop and its retry, the loop reads again after 30 seconds. A pause also does not end it. The automatic retry then waits for the resume. The explicit retry operation stays available.
 
 A client retry cannot use an operation ID or an idempotency key that starts with `auto-retry-`. The API refuses it with status 400.
 

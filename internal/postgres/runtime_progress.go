@@ -336,7 +336,7 @@ func (s *Store) claimProgressExecution(ctx context.Context, in program.Input, p 
 	return o, won, err
 }
 
-// resendAuthority is the authority of a claim (fence, pause, policy, agent state and grant), and the claim itself: the
+// resendAuthority is the authority of a claim (fence, policy, agent state and grant), and the claim itself: the
 // attempt is still executing with the same object and is not released. A call checks it before it sends the Execute of
 // an earlier claim again, so a cancel or a cleanup between the two stops the step.
 func (s *Store) resendAuthority(ctx context.Context, in program.Input, object []byte) error {

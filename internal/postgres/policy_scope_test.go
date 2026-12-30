@@ -28,7 +28,7 @@ func launchPatch(agent string) string {
 // Intent: the rule passes only commands that cannot change the authority of agent a.
 // Fault: each kind of command and of revision change after the input of agent a, as real rows in PostgreSQL.
 // Witness: the command rows and the run revision that the store wrote.
-// Verdict: policyUnchangedFor gives true only for patches of other agents and of the run limits.
+// Verdict: policyUnchangedFor gives true only for patches of other agents, of the run limits and of the pause.
 func TestPolicyScopeClassifiesEachCommandAfterTheInput(t *testing.T) {
 	s, _ := database(t)
 	ctx := context.Background()
@@ -57,10 +57,13 @@ func TestPolicyScopeClassifiesEachCommandAfterTheInput(t *testing.T) {
 		{"another agent, then the agent", []string{other, self}, 1, false},
 		{"the agent, then another agent", []string{self, other}, 1, false},
 		{"limits with the agent", []string{patchHead + `"limits":{"max_actions_per_step":3},"agent":{"id":"a","role":"observer"}}`}, 1, false},
-		{"pause", []string{patchHead + `"pause_new_admission":true}`}, 1, false},
-		{"pause field with the value false", []string{patchHead + `"pause_new_admission":false}`}, 1, false},
-		{"pause, then resume", []string{patchHead + `"pause_new_admission":true}`, patchHead + `"pause_new_admission":false}`}, 1, false},
-		{"another agent with the pause field", []string{patchHead + `"pause_new_admission":false,"agent":{"id":"b","role":"observer"}}`}, 1, false},
+		{"pause", []string{pausePatch}, 1, true},
+		{"resume", []string{resumePatch}, 1, true},
+		{"pause, then resume", []string{pausePatch, resumePatch}, 1, true},
+		{"another agent with the pause field", []string{patchHead + `"pause_new_admission":false,"agent":{"id":"b","role":"observer"}}`}, 1, true},
+		{"the agent with the pause field", []string{patchHead + `"pause_new_admission":true,"agent":{"id":"a","role":"observer"}}`}, 1, false},
+		{"pause, the agent, then resume", []string{pausePatch, self, resumePatch}, 1, false},
+		{"pause, then cancel", []string{pausePatch, "cancel"}, 1, false},
 		{"cancel", []string{"cancel"}, 1, false},
 		{"revision with no command", []string{"bump"}, 1, false},
 		{"another agent, then a revision with no command", []string{other, "bump"}, 1, false},
@@ -218,8 +221,8 @@ func TestDecisionKeepsItsAuthorityWhenAnotherAgentGetsAPolicy(t *testing.T) {
 // This is the fault of an early trial: each observation after the command gave "policy changed".
 // Fault: a command lands between the first observation and the next observation of the step of agent a.
 // Witness: the attempt state, the run revision and the decision rows in PostgreSQL, and the provider counters.
-// Verdict: for another agent and for run limits the step completes with one sandbox and one execution.
-// For agent a, for the pause field and for a revision with no command the step gets ErrPolicyChanged and no decision.
+// Verdict: for another agent, for run limits and for the pause field the step completes with one sandbox and one execution.
+// For agent a and for a revision with no command the step gets ErrPolicyChanged and no decision.
 func TestProgressStepKeepsItsAuthorityWhenAnotherAgentGetsAPolicy(t *testing.T) {
 	for _, c := range []struct {
 		name, fault string
@@ -228,7 +231,8 @@ func TestProgressStepKeepsItsAuthorityWhenAnotherAgentGetsAPolicy(t *testing.T) 
 		{"another agent", launchPatch("b"), true},
 		{"limits", limitsPatch, true},
 		{"the agent", patchHead + `"agent":{"id":"a","role":"worker"}}`, false},
-		{"pause field with the value false", patchHead + `"pause_new_admission":false}`, false},
+		{"pause", pausePatch, true},
+		{"resume", resumePatch, true},
 		{"revision with no command", "bump", false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -298,8 +302,8 @@ func TestProgressStepKeepsItsAuthorityWhenAnotherAgentGetsAPolicy(t *testing.T) 
 // Intent: a model call keeps its authority when the application adds another participant after the gateway request.
 // Fault: a command lands between the gateway reservation of agent a and the model operation.
 // Witness: the model operation rows and the call count of the run in PostgreSQL.
-// Verdict: for another agent and for run limits the operation starts one time and is dispatched.
-// For agent a and for the pause field the ledger gives ErrDenied, with no operation and no call.
+// Verdict: for another agent, for run limits and for a resume the operation starts one time and is dispatched.
+// For agent a and in a pause the ledger gives ErrDenied, with no operation and no call.
 // A command after the start of the operation gets the same verdict at the dispatch.
 func TestModelCallKeepsItsAuthorityWhenAnotherAgentGetsAPolicy(t *testing.T) {
 	for _, c := range []struct {
@@ -309,8 +313,10 @@ func TestModelCallKeepsItsAuthorityWhenAnotherAgentGetsAPolicy(t *testing.T) {
 		{"another agent", launchPatch("b"), true, false},
 		{"limits", limitsPatch, true, false},
 		{"the agent", patchHead + `"agent":{"id":"a","role":"worker"}}`, false, false},
-		{"pause field with the value false", patchHead + `"pause_new_admission":false}`, false, false},
+		{"pause", pausePatch, false, false},
+		{"resume", resumePatch, true, false},
 		{"another agent, before the dispatch", launchPatch("b"), true, true},
+		{"pause, before the dispatch", pausePatch, false, true},
 		{"the agent, before the dispatch", patchHead + `"agent":{"id":"a","role":"worker"}}`, false, true},
 	} {
 		t.Run(c.name, func(t *testing.T) {

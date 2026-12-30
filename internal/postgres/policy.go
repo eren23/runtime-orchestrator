@@ -58,9 +58,10 @@ const policySuffixLimit = 32
 // A policy patch for one other agent writes the action policy of that agent only (applyPolicy).
 // A patch of the run limits changes no admitted step: the step grant fixes the bounds of the step, and each
 // other limit is read again in the transaction of its effect.
-// Each other case counts as a change: a cancel, a revoke, a retention command, a patch with the pause field
-// (also with the value false), a patch for this agent, a payload that the strict decoder refuses, a command
-// with no policy/v1 effect, a revision with no command row, and more than policySuffixLimit commands.
+// A pause and a resume change no admitted step. A pause stops new admissions, and each admission reads it again.
+// Each other case counts as a change: a cancel, a revoke, a retention command, a patch for this agent, a payload
+// that the strict decoder refuses, a command with no policy/v1 effect, a revision with no command row, and more
+// than policySuffixLimit commands.
 // The caller holds the lock of the run in tx, so the revision of x and the command rows are one state.
 // Each other check of the current policy of the agent stays in the caller.
 func policyUnchangedFor(ctx context.Context, tx pgx.Tx, x core.Experiment, agent string, from uint64) (bool, error) {
@@ -87,7 +88,7 @@ func policyUnchangedFor(ctx context.Context, tx pgx.Tx, x core.Experiment, agent
 			return false, nil
 		}
 		patch, e := core.DecodePolicyPatch(payload)
-		if e != nil || patch.Paused != nil || (patch.Agent != nil && (patch.Agent.ID == "" || patch.Agent.ID == agent)) {
+		if e != nil || (patch.Agent != nil && (patch.Agent.ID == "" || patch.Agent.ID == agent)) {
 			return false, nil
 		}
 		at = revision

@@ -1,20 +1,20 @@
 {
  "date": "2026-12-30",
- "reason": "A call to a tool with a time limit gives one event, also after a crash, and an operator can settle a lost call",
+ "reason": "A pause does not stop a started step, and a step with no reservation waits for the resume",
  "rules": "2552f7f687986f7d",
  "groups": {
   "tests [tests]": {
-   "files": 172,
-   "lines": 30419,
-   "branches": 7523,
-   "bytes": 1116507,
+   "files": 173,
+   "lines": 30716,
+   "branches": 7609,
+   "bytes": 1126772,
    "suppressions": 0
   },
   "code": {
    "files": 128,
-   "lines": 16401,
-   "branches": 4838,
-   "bytes": 553066,
+   "lines": 16417,
+   "branches": 4842,
+   "bytes": 553514,
    "suppressions": 0
   }
  }

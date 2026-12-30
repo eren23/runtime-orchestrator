@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/eren23/runtime-orchestrator/internal/core"
+	"github.com/eren23/runtime-orchestrator/internal/execution"
 	"github.com/eren23/runtime-orchestrator/internal/program"
 	"github.com/eren23/runtime-orchestrator/internal/runtimewire"
 	"github.com/jackc/pgx/v5"
@@ -157,8 +158,11 @@ func (s *Store) readAttempt(ctx context.Context, k core.Scope, agent, decision s
 	e := s.pool.QueryRow(ctx, `SELECT input,placement,object,result,state,cleanup,attempt FROM runtime_attempts WHERE org=$1 AND run=$2 AND agent=$3 AND decision=$4`, k.OrganizationID, k.ExperimentID, agent, decision).Scan(&r.Input, &r.Placement, &r.Object, &r.Result, &r.State, &r.Cleanup, &r.Attempt)
 	return r, dbError(e)
 }
+
+// runtimeAuthority is the authority of a step at each of its effects. A pause does not change it: an admitted step goes
+// on to its decision, and admitRuntime admits no step in a pause.
 func runtimeAuthority(ctx context.Context, tx pgx.Tx, x core.Experiment, in program.Input) error {
-	if x.Fenced || x.Paused {
+	if x.Fenced {
 		return core.ErrDenied
 	}
 	if same, e := policyUnchangedFor(ctx, tx, x, in.AgentID, in.PolicyRevision); e != nil {
@@ -227,6 +231,7 @@ func (s *Store) admitRuntime(ctx context.Context, in program.Input, c runtimewir
 	id := program.Digest([]byte(in.Scope.OrganizationID + "\x00" + in.Scope.ExperimentID + "\x00" + in.AgentID + "\x00" + in.DecisionID))
 	p := runtimewire.Placement{Binding: runtimewire.Binding{Organization: in.Scope.OrganizationID, Run: in.Scope.ExperimentID, Agent: in.AgentID, Attempt: id}, Pool: c.Pool, InputDigest: program.Digest(input)}
 	var pb []byte
+	held := false
 	e = s.mutate(ctx, in.Scope, func(tx pgx.Tx, x core.Experiment) error {
 		// All concurrent admissions serialize at this authority row.
 		var exists bool
@@ -245,6 +250,9 @@ func (s *Store) admitRuntime(ctx context.Context, in program.Input, c runtimewir
 		}
 		if a.ProgressVersion != 1 {
 			return core.ErrDenied
+		}
+		if held = x.Paused; held {
+			return holdActivation(ctx, tx, a)
 		}
 		trial, e := progressTrialDeadline(ctx, tx, in.Scope, in.AgentID, in.DecisionID)
 		if e != nil {
@@ -299,6 +307,9 @@ func (s *Store) admitRuntime(ctx context.Context, in program.Input, c runtimewir
 	})
 	if e != nil {
 		return r, e
+	}
+	if held {
+		return r, execution.ErrHeld
 	}
 	return s.readAttempt(ctx, in.Scope, in.AgentID, in.DecisionID)
 }
