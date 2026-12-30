@@ -36,8 +36,9 @@ func (b *policyEvaluationBarrier) RecordDecision(ctx context.Context, in program
 	return b.Store.RecordDecision(ctx, in, out)
 }
 
-// Real Temporal evaluates under revision 1, pauses before commit, re-evaluates
-// under revision 2 using its original grant, and holds generated recipient input.
+// Real Temporal evaluates under revision 1 and pauses before commit. The admitted
+// step commits with the revision of its input, and the store holds the generated
+// recipient input.
 func TestRealPolicyPauseDuringEvaluationHTTPResume(t *testing.T) {
 	s, _, ctx, tc := activationServices(t)
 	k := core.Scope{OrganizationID: "policy-org", ExperimentID: "policy-run"}
@@ -148,7 +149,7 @@ func TestRealPolicyPauseDuringEvaluationHTTPResume(t *testing.T) {
 		t.Fatal("held treated as failed workflow", e)
 	}
 	var decisionRev uint64
-	if e := s.pool.QueryRow(ctx, `SELECT policy_revision FROM agent_decisions WHERE agent='a'`).Scan(&decisionRev); e != nil || decisionRev != 2 {
+	if e := s.pool.QueryRow(ctx, `SELECT policy_revision FROM agent_decisions WHERE agent='a'`).Scan(&decisionRev); e != nil || decisionRev != 1 {
 		t.Fatal(decisionRev, e)
 	}
 	resume := []byte(`{"operation_id":"resume","idempotency_key":"resume","kind":"update","expected_revision":2,"payload":{"schema_version":1,"type":"policy.patch","pause_new_admission":false}}`)

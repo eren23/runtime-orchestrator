@@ -8,6 +8,9 @@ import (
 	"github.com/eren23/runtime-orchestrator/internal/runtimewire"
 )
 
+// ErrHeld says that a pause came before the reservation of the step. The activation is closed, and the resume starts the agent again.
+var ErrHeld = errors.New("the step waits for the resume of the run")
+
 type ProgressStepInput struct {
 	Activation      Activation
 	Step            StepInput
@@ -55,6 +58,9 @@ func (a *Activities) executionDecideProgress(ctx context.Context, wire ProgressS
 		return done, permanent(core.ErrDenied)
 	}
 	out, p, err := s.RemoteStepProgress(ctx, wire.Activation, in)
+	if errors.Is(err, ErrHeld) {
+		return done, nil
+	}
 	if err != nil || p.State != runtimewire.Completed {
 		return p, permanent(err)
 	}

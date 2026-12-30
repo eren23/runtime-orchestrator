@@ -552,61 +552,49 @@ func TestAutomaticRetryScope(t *testing.T) {
 }
 
 // A refusal of RetryAgent ends the automatic path for that block. The lane does not try the block again
-// after the cause of the refusal is gone. The manual route stays.
+// after the cause of the refusal is gone. The manual route stays. A pause is the exception (TestPauseDelaysTheAutomaticRetry).
 func TestRefusedAutomaticRetryEndsItsBlock(t *testing.T) {
-	for _, c := range []string{"paused", "recovery_hold"} {
-		t.Run(c, func(t *testing.T) {
-			s, _ := database(t)
-			ctx := context.Background()
-			k := core.Scope{OrganizationID: "o", ExperimentID: "r"}
-			s.Create(ctx, k, core.Budget{})
-			registerScript(t, s, k, "a", program.Script{Version: "scripted/v1", CopyEvent: true})
-			s.AppendEvent(ctx, k, "a", execution.Submission{Version: 1, EventID: "e", Kind: "input", ExpectedRevision: 1, Data: json.RawMessage(`{}`)})
-			if e := s.BlockActivation(ctx, activationFor(k, "a", 1), "progression_failed"); e != nil {
-				t.Fatal(e)
-			}
-			revision := uint64(1)
-			var e error
-			if c == "paused" {
-				_, e = s.Accept(ctx, k, policyCommand("pause", 1, `{"schema_version":1,"type":"policy.patch","pause_new_admission":true}`))
-			} else {
-				_, e = s.pool.Exec(ctx, `UPDATE recovery_authority SET held=true`)
-			}
-			if e != nil {
-				t.Fatal(e)
-			}
-			blockedRetryDue(t, s)
-			if e = drainBlockedRetries(ctx, s); e != nil {
-				t.Fatal("a refusal must end the row with no error", e)
-			}
-			if c == "paused" {
-				_, e = s.Accept(ctx, k, policyCommand("resume", 2, `{"schema_version":1,"type":"policy.patch","pause_new_admission":false}`))
-				revision = 3
-			} else {
-				_, e = s.pool.Exec(ctx, `UPDATE recovery_authority SET held=false`)
-			}
-			if e != nil {
-				t.Fatal(e)
-			}
-			blockedRetryDue(t, s)
-			if e = drainBlockedRetries(ctx, s); !errors.Is(e, core.ErrNotFound) {
-				t.Fatal("the lane tried an ended block again", e)
-			}
-			if g, e := s.Agent(ctx, k, "a"); e != nil || g.Status != "blocked" || g.ActiveGeneration != 1 {
-				t.Fatal(g.Status, g.ActiveGeneration, e)
-			}
-			receipt, e := s.RetryAgent(ctx, k, "a", execution.Retry{Version: 1, OperationID: "manual", IdempotencyKey: "manual", ExpectedRevision: revision, ExpectedGeneration: 1})
-			if e != nil || receipt.Generation != 2 {
-				t.Fatal("the manual route is closed", receipt, e)
-			}
-		})
+	s, _ := database(t)
+	ctx := context.Background()
+	k := core.Scope{OrganizationID: "o", ExperimentID: "r"}
+	s.Create(ctx, k, core.Budget{})
+	registerScript(t, s, k, "a", program.Script{Version: "scripted/v1", CopyEvent: true})
+	s.AppendEvent(ctx, k, "a", execution.Submission{Version: 1, EventID: "e", Kind: "input", ExpectedRevision: 1, Data: json.RawMessage(`{}`)})
+	if e := s.BlockActivation(ctx, activationFor(k, "a", 1), "progression_failed"); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := s.pool.Exec(ctx, `UPDATE recovery_authority SET held=true`); e != nil {
+		t.Fatal(e)
+	}
+	blockedRetryDue(t, s)
+	if e := drainBlockedRetries(ctx, s); e != nil {
+		t.Fatal("a refusal must end the row with no error", e)
+	}
+	if _, e := s.pool.Exec(ctx, `UPDATE recovery_authority SET held=false`); e != nil {
+		t.Fatal(e)
+	}
+	blockedRetryDue(t, s)
+	if e := drainBlockedRetries(ctx, s); !errors.Is(e, core.ErrNotFound) {
+		t.Fatal("the lane tried an ended block again", e)
+	}
+	if g, e := s.Agent(ctx, k, "a"); e != nil || g.Status != "blocked" || g.ActiveGeneration != 1 {
+		t.Fatal(g.Status, g.ActiveGeneration, e)
+	}
+	receipt, e := s.RetryAgent(ctx, k, "a", execution.Retry{Version: 1, OperationID: "manual", IdempotencyKey: "manual", ExpectedRevision: 1, ExpectedGeneration: 1})
+	if e != nil || receipt.Generation != 2 {
+		t.Fatal("the manual route is closed", receipt, e)
 	}
 }
 
 // Another command can commit a new revision of the run between the read of the lane and its retry. RetryAgent
 // then gives a conflict. That conflict does not end the row. The lease brings the row back, the lane reads the
-// new revision, and the agent leaves the blocked state.
+// new revision, and the agent leaves the blocked state. A pause at that moment gives a refusal. It also does not end the row.
 func TestAutomaticRetryOutlastsRevisionRace(t *testing.T) {
+	for _, change := range []string{"revision=revision+1", "revision=revision+1,paused=true"} {
+		t.Run(change, func(t *testing.T) { automaticRetryRace(t, change) })
+	}
+}
+func automaticRetryRace(t *testing.T, change string) {
 	s, _ := database(t)
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -625,7 +613,7 @@ func TestAutomaticRetryOutlastsRevisionRace(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer holder.Rollback(context.Background())
-	if _, e = holder.Exec(ctx, `UPDATE experiments SET revision=revision+1`); e != nil {
+	if _, e = holder.Exec(ctx, `UPDATE experiments SET `+change); e != nil {
 		t.Fatal(e)
 	}
 	first := make(chan error, 1)
@@ -651,6 +639,9 @@ func TestAutomaticRetryOutlastsRevisionRace(t *testing.T) {
 	var retries int
 	if e = s.pool.QueryRow(ctx, `SELECT count(*) FROM execution_retries`).Scan(&retries); e != nil || retries != 0 {
 		t.Fatal("control: the first pass did not lose the revision race", retries, e, raced)
+	}
+	if _, e = s.pool.Exec(ctx, `UPDATE experiments SET revision=revision+1,paused=false`); e != nil {
+		t.Fatal(e)
 	}
 	blockedRetryDue(t, s)
 	e = drainBlockedRetries(ctx, s)

@@ -126,7 +126,7 @@ func checkClaimSettled(t *testing.T, s *Store, f *runtimetest.Kubernetes, k core
 
 // Intent: a step that claims a pool pod in its admission and never makes its first transition still settles.
 // Preconditions: a pool with start "pool" and one ready pod. The admission of the step claims the pod and commits.
-// Fault: right after the claim, a cancel, a pause, a policy change of the agent, or the end of the provision time.
+// Fault: right after the claim, a cancel, a policy change of the agent, or the end of the provision time.
 // Action: the step tries to progress one time, then the cleanup passes run (the test makes each pass due at once).
 // Witness: the objects of the cluster fixture, the attempt row, the effect row and the run ledger.
 // Invariant: until the cleanup has a termination receipt of the claimed pod, the full maximum stays reserved.
@@ -140,9 +140,6 @@ func TestPoolClaimedStepThatNeverStartsSettles(t *testing.T) {
 		fault     func(*testing.T, *Store, core.Scope)
 	}{
 		{"cancel", 60, func(t *testing.T, s *Store, k core.Scope) { acceptCommand(t, s, k, core.CommandCancel, `{}`) }},
-		{"pause", 60, func(t *testing.T, s *Store, k core.Scope) {
-			acceptCommand(t, s, k, core.CommandUpdate, `{"schema_version":1,"type":"policy.patch","pause_new_admission":true}`)
-		}},
 		{"policy", 60, func(t *testing.T, s *Store, k core.Scope) {
 			acceptCommand(t, s, k, core.CommandUpdate, `{"schema_version":1,"type":"policy.patch","agent":{"id":"a","gateway_uses":1}}`)
 		}},
@@ -300,7 +297,7 @@ func TestPoolCancelMakesClaimedCleanupDue(t *testing.T) {
 // Intent: the warm case of the claim that never starts. A step that claims the warm pod of its agent and never makes
 // its first transition settles, and so does the step that gave it the pod. Preconditions: a pool with start "warm".
 // Step 1 of agent a completed and kept its pod. The admission of step 2 claims the pod and commits.
-// Fault: right after the claim, a cancel, a pause, a policy change of the agent, or the end of the provision time.
+// Fault: right after the claim, a cancel, a policy change of the agent, or the end of the provision time.
 // Action: step 2 tries to progress one time. Then the cleanup passes of step 2 run (the test makes each pass due at
 // once), and the confirmation of step 2 makes the pass of step 1 due. Witness: the cluster fixture, the attempt rows,
 // the effect rows and the run ledger. Invariant: no step settles before the final termination receipt of the pod.
@@ -314,9 +311,6 @@ func TestWarmClaimedStepThatNeverStartsSettles(t *testing.T) {
 		fault     func(*testing.T, *Store, core.Scope)
 	}{
 		{"cancel", 60, func(t *testing.T, s *Store, k core.Scope) { acceptCommand(t, s, k, core.CommandCancel, `{}`) }},
-		{"pause", 60, func(t *testing.T, s *Store, k core.Scope) {
-			acceptCommand(t, s, k, core.CommandUpdate, `{"schema_version":1,"type":"policy.patch","pause_new_admission":true}`)
-		}},
 		{"policy", 60, func(t *testing.T, s *Store, k core.Scope) {
 			acceptCommand(t, s, k, core.CommandUpdate, `{"schema_version":1,"type":"policy.patch","agent":{"id":"a","gateway_uses":1}}`)
 		}},

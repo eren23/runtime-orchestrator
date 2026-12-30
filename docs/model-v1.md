@@ -130,7 +130,8 @@ Only a `completed` call has a text.
   The lost call keeps its call slot, and its reservation stays held until it is settled.
   An agent that asks again thus needs limits with space for the two calls.
 - A pause does not stop the event of a call that was sent. A pause before the request holds the agent until the resume.
-  Then the call starts. If its reservation is older than the pause, it can end with no request and no cost, for example as `admission_denied`.
+  Then the call starts. In two cases it ends with no request and no cost: its time limit ended during the pause
+  (`preflight_abandoned`), or the pause came while a worker prepared the request (`admission_denied`).
 - A blocked recipient keeps the event in its inbox and reads it after its retry.
 - After a cancel, or when the policy no longer allows the route, no agent gets an event.
   The action ends as `fenced`, and the ledger still settles the cost.

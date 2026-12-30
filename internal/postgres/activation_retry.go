@@ -105,13 +105,13 @@ func (s *Store) RetryAgent(ctx context.Context, k core.Scope, agent string, r ex
 // DrainBlockedRetries sends at most one automatic retry, for the oldest due activation that a workflow blocked
 // as progression_failed. It observes no service. It acts on a committed blocked row, the same proof as the
 // manual route, and all eligibility stays in RetryAgent. check_at is the lease: after a lost reply, a conflict
-// or a dead worker the row comes back in 30 s, and the same identity gets the stored receipt. An agent gets
-// at most three automatic retries for the life of its run.
+// or a dead worker the row comes back in 30 s, and the same identity gets the stored receipt. A row of a paused run
+// waits for the resume. An agent gets at most three automatic retries for the life of its run.
 func (s *Store) DrainBlockedRetries(ctx context.Context) error {
 	var k core.Scope
 	var agent string
 	var generation uint64
-	e := s.pool.QueryRow(ctx, `SELECT a.org,a.run,a.agent,a.generation FROM agent_activations a JOIN experiments e ON e.org=a.org AND e.id=a.run WHERE e.retention_phase='open' AND a.cell_id=$1 AND a.routing_generation=$2 AND a.state='blocked' AND a.reason='progression_failed' AND a.check_at<'infinity' AND a.check_at<clock_timestamp() ORDER BY a.check_at LIMIT 1`, s.cell, s.generation).Scan(&k.OrganizationID, &k.ExperimentID, &agent, &generation)
+	e := s.pool.QueryRow(ctx, `SELECT a.org,a.run,a.agent,a.generation FROM agent_activations a JOIN experiments e ON e.org=a.org AND e.id=a.run WHERE e.retention_phase='open' AND (NOT e.paused OR e.fenced) AND a.cell_id=$1 AND a.routing_generation=$2 AND a.state='blocked' AND a.reason='progression_failed' AND a.check_at<'infinity' AND a.check_at<clock_timestamp() ORDER BY a.check_at LIMIT 1`, s.cell, s.generation).Scan(&k.OrganizationID, &k.ExperimentID, &agent, &generation)
 	if e != nil {
 		return dbError(e)
 	}
@@ -152,7 +152,10 @@ func (s *Store) DrainBlockedRetries(ctx context.Context) error {
 	// The value infinity also takes the row out of the partial index, so an idle pass reads no ended row.
 	// ponytail: a row of a run that closed while blocked stays in that index, and the read skips it by the join.
 	// A write at close time removes it, if a scan of many closed runs shows up in a profile.
-	return s.shared(ctx, k, func(tx pgx.Tx, _ core.Experiment) error {
+	return s.shared(ctx, k, func(tx pgx.Tx, x core.Experiment) error {
+		if x.Paused && !x.Fenced {
+			return nil // The pause came after the read. The row comes back after the resume.
+		}
 		_, e := tx.Exec(ctx, `UPDATE agent_activations SET check_at='infinity' WHERE org=$1 AND run=$2 AND agent=$3 AND generation=$4`, k.OrganizationID, k.ExperimentID, agent, generation)
 		return e
 	})

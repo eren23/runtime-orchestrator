@@ -78,8 +78,10 @@ func (s *Store) DispatchActionProgress(ctx context.Context, a execution.Activati
 	}
 	// Validate even when no action exists: an unsealed or obsolete activation may
 	// not drive a new protocol by supplying an otherwise identical domain ID.
-	err := s.shared(ctx, a.Scope, func(tx pgx.Tx, _ core.Experiment) error { _, _, e := activationRow(ctx, tx, a); return e })
-	if err != nil {
+	var g execution.Agent
+	err := s.shared(ctx, a.Scope, func(tx pgx.Tx, _ core.Experiment) (e error) { g, _, e = activationRow(ctx, tx, a); return e })
+	// An open action belongs to the active generation. An older activation must not take its reply.
+	if err != nil || g.ActiveGeneration != a.Generation {
 		return done, err
 	}
 	for i := 0; i < 33; i++ {

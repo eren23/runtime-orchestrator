@@ -21,7 +21,8 @@ import (
 // Verdict: the step completes in both cases, and the program starts one time. A lost request needs one
 // more Execute, which the runner accepts because it has no record. A lost reply needs no more Execute,
 // also when the next read sees the program still running.
-// A fence or a pause after a lost request stops the step: no read sends Execute again, and the program never starts.
+// A fence after a lost request stops the step: no read sends Execute again, and the program never starts.
+// A pause does not stop it, because the step has its reservation.
 // A claim that is released between the read of the attempt and the GetResult also stops the second Execute.
 // This test needs PostgreSQL only.
 func TestProgressStepRunsOnceWhenTheExecuteOfTheClaimIsLost(t *testing.T) {
@@ -36,7 +37,7 @@ func TestProgressStepRunsOnceWhenTheExecuteOfTheClaimIsLost(t *testing.T) {
 		{"request", func(p *progressProvider) { p.loseRequest.Store(true) }, 2, 0, "", false},
 		{"reply", func(p *progressProvider) { p.loseReply.Store(true) }, 1, time.Second, "", false},
 		{"request then fence", func(p *progressProvider) { p.loseRequest.Store(true) }, 1, 0, "fenced=true", false},
-		{"request then pause", func(p *progressProvider) { p.loseRequest.Store(true) }, 1, 0, "paused=true", false},
+		{"request then pause", func(p *progressProvider) { p.loseRequest.Store(true) }, 2, 0, "pause", false},
 		{"request then release", func(p *progressProvider) { p.loseRequest.Store(true) }, 1, 0, "", true},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -73,6 +74,10 @@ func TestProgressStepRunsOnceWhenTheExecuteOfTheClaimIsLost(t *testing.T) {
 				_, progress, err := s.RemoteStepProgress(ctx, a, next.Input)
 				if stopped && (err != nil || progress.State == runtimewire.Failed) {
 					break
+				}
+				if c.stop == "pause" && stopping && p.executes.Load() == 1 {
+					pauseRun(t, s, k, pausePatch)
+					stopping = false
 				}
 				if stopping && !stopped && p.executes.Load() == 1 {
 					if _, err = s.pool.Exec(ctx, `UPDATE experiments SET `+c.stop+`,revision=revision+1 WHERE org=$1 AND id=$2`, k.OrganizationID, k.ExperimentID); err != nil {
