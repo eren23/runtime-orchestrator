@@ -343,10 +343,10 @@ func TestOpenRouterInputAboveTheLimitIsDeniedBeforeAnyRequest(t *testing.T) {
 }
 
 // Intent: a reply that is lost after its generation ID costs what OpenRouter charged,
-// and its late text never reaches an agent.
+// and the agent hears that the reply is lost.
 // Fault: the stream stops after its first event, or the POST fails with an ID.
 // Witness: the maintenance pass after the deadline, the ledger and the inbox.
-// Verdict: one lookup settles the cost as reply_lost. The recipient gets nothing.
+// Verdict: one lookup settles the cost as reply_lost. The recipient gets that disposition one time.
 func TestOpenRouterLostReplyIsSettledByOneLookup(t *testing.T) {
 	for name, f := range map[string]*routerHTTP{"stream stops": {cut: true}, "refusal with an ID": {fail: "502"}} {
 		t.Run(name, func(t *testing.T) {
@@ -375,7 +375,7 @@ func TestOpenRouterLostReplyIsSettledByOneLookup(t *testing.T) {
 			}
 			x, e := s.Get(ctx, q.Scope)
 			w := routerWitness(t, s)
-			if e != nil || state != "fenced" || reason != "gateway_result_quarantined" || inbox != 0 || x.Used.Micros != 312 || x.Reserved != (core.Budget{}) || w.Disposition != "reply_lost" || w.Used != 312 || w.HeldMicros != 0 {
+			if e != nil || state != "delivered" || reason != "reply_lost" || inbox != 1 || x.Used.Micros != 312 || x.Reserved != (core.Budget{}) || w.Disposition != "reply_lost" || w.Used != 312 || w.HeldMicros != 0 {
 				t.Fatal(state, reason, inbox, x, e, fmt.Sprintf("%+v", w))
 			}
 			if f.seen() != "POST /api/v1/chat/completions,GET /api/v1/generation?id=gen-1" {
@@ -489,17 +489,22 @@ func TestOpenRouterSettledRunClosesForRetention(t *testing.T) {
 		t.Fatal(e)
 	}
 	fenceRetention(t, s, q.Scope)
-	claim, e := s.ClaimActivation(ctx, s.cell, s.generation, "test", time.Minute)
-	if e != nil {
-		t.Fatal(e)
+	for ended := 0; ; ended++ { // The sender, and the agent that got the late event.
+		claim, e := s.ClaimActivation(ctx, s.cell, s.generation, "test", time.Minute)
+		if errors.Is(e, core.ErrNotFound) && ended > 0 {
+			break
+		}
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = s.AckActivation(ctx, claim); e != nil {
+			t.Fatal(e)
+		}
+		if next, e := s.NextInput(ctx, claim.Activation); e != nil || !next.Closed {
+			t.Fatal(next, e)
+		}
 	}
-	if e = s.AckActivation(ctx, claim); e != nil {
-		t.Fatal(e)
-	}
-	if next, e := s.NextInput(ctx, claim.Activation); e != nil || !next.Closed {
-		t.Fatal(next, e)
-	}
-	if _, e = s.Accept(ctx, q.Scope, retentionCommand("close_for_retention", 2)); e != nil {
+	if _, e := s.Accept(ctx, q.Scope, retentionCommand("close_for_retention", 2)); e != nil {
 		t.Fatal("a settled run did not close:", e)
 	}
 	if x, e := s.Get(ctx, q.Scope); e != nil || x.Used.Micros != 467 || x.Reserved != (core.Budget{}) {

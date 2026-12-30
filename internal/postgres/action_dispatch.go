@@ -18,10 +18,11 @@ func (s *Store) DispatchAction(ctx context.Context, a execution.Activation) (boo
 	}
 	// Gateway intents use the same durable action queue, but outbound I/O is outside transactions.
 	var peek []byte
+	var p program.Action
 	err := s.pool.QueryRow(ctx, `SELECT payload FROM proposed_actions WHERE org=$1 AND run=$2 AND agent=$3 AND state='pending' ORDER BY decision,action_index LIMIT 1`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID).Scan(&peek)
 	if err == nil {
-		p, e := decodeAction(peek)
-		if e != nil {
+		var e error
+		if p, e = decodeAction(peek); e != nil {
 			return false, e
 		}
 		if p.Kind == "artifact" {
@@ -30,12 +31,15 @@ func (s *Store) DispatchAction(ctx context.Context, a execution.Activation) (boo
 			}
 		}
 		if p.Kind == "gateway" {
-			return s.dispatchGateway(ctx, a, p)
+			if done, e := s.dispatchGateway(ctx, a, p); !errors.Is(e, core.ErrDenied) {
+				return done, e
+			}
+			// The transaction below finds why. It ends the actions of a cancelled run and holds the agent of a paused run.
 		}
 	} else if !errors.Is(err, pgx.ErrNoRows) {
 		return false, err
 	}
-	done := false
+	done, again := false, false
 	e := s.shared(ctx, a.Scope, func(tx pgx.Tx, x core.Experiment) error {
 		var raw []byte
 		var actionID, decisionID string
@@ -106,12 +110,21 @@ func (s *Store) DispatchAction(ctx context.Context, a execution.Activation) (boo
 			if !x.Fenced {
 				reason = "duration_exhausted"
 			}
-			_, e = tx.Exec(ctx, `UPDATE proposed_actions SET state='fenced',reason=$4 WHERE org=$1 AND run=$2 AND agent=$3 AND state='pending'`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, reason)
+			// A gateway call that can have been sent stays pending until its end is known.
+			_, e = tx.Exec(ctx, `UPDATE proposed_actions p SET state='fenced',reason=$4 WHERE org=$1 AND run=$2 AND agent=$3 AND state='pending' AND NOT EXISTS(SELECT 1 FROM gateway_attempts g WHERE g.org=p.org AND g.run=p.run AND g.agent=p.agent AND g.action=p.action AND g.state='dispatched')`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, reason)
 			if e != nil {
 				return e
 			}
 			done = true
 			return closeActivation(ctx, tx, a, "blocked", reason)
+		}
+		if proposal.Kind == "gateway" {
+			if !x.Paused {
+				again = p.ID == proposal.ID
+				return nil
+			}
+			done = true
+			return holdActivation(ctx, tx, a)
 		}
 		policy, e := agentPolicy(ctx, tx, a.Scope, a.AgentID)
 		if e != nil {
@@ -129,16 +142,10 @@ func (s *Store) DispatchAction(ctx context.Context, a execution.Activation) (boo
 		case "message":
 			sub := execution.Submission{Version: 1, EventID: actionID, ExpectedRevision: x.Revision, Kind: "message", Data: proposal.Message}
 			_, e = s.appendInput(ctx, tx, a.Scope, proposal.Recipient, sub, x, true, a.AgentID)
-			if e != nil {
-				if errors.Is(e, core.ErrNotFound) {
-					status, reason = "failed", "recipient_missing"
-				} else if errors.Is(e, core.ErrDenied) {
-					status, reason = "failed", "recipient_terminal"
-				} else if errors.Is(e, core.ErrExhausted) {
-					status, reason = "failed", "recipient_capacity_exhausted"
-				} else {
-					return e
-				}
+			if failure := recipientFailure(e); failure != "" {
+				status, reason = "failed", failure
+			} else if e != nil {
+				return e
 			}
 		case "artifact":
 			if proposal.Artifact == nil || proposal.Artifact.ID != actionID || proposal.Artifact.Size != int64(len(proposal.Content)) || proposal.Artifact.Digest != program.Digest(proposal.Content) || len(proposal.Content) > 65536 {
@@ -184,5 +191,9 @@ func (s *Store) DispatchAction(ctx context.Context, a execution.Activation) (boo
 		_, e = tx.Exec(ctx, `UPDATE proposed_actions SET state=$5,reason=$6 WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, actionID, status, reason)
 		return e
 	})
+	if e == nil && again {
+		// Nothing refuses the call now. A resume can have come after the refusal, so the second answer decides.
+		return s.dispatchGateway(ctx, a, p)
+	}
 	return done, e
 }

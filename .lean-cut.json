@@ -1,20 +1,20 @@
 {
- "date": "2026-12-26",
- "reason": "The first public commit",
+ "date": "2026-12-30",
+ "reason": "An agent continues after a model call without a reply: one event for each call, also after a crash, a pause or a full inbox, and a cancelled run can close",
  "rules": "2552f7f687986f7d",
  "groups": {
   "tests [tests]": {
-   "files": 167,
-   "lines": 27999,
-   "branches": 7024,
-   "bytes": 1033041,
+   "files": 171,
+   "lines": 29750,
+   "branches": 7404,
+   "bytes": 1093035,
    "suppressions": 0
   },
   "code": {
-   "files": 127,
-   "lines": 16018,
-   "branches": 4720,
-   "bytes": 536543,
+   "files": 128,
+   "lines": 16301,
+   "branches": 4801,
+   "bytes": 547598,
    "suppressions": 0
   }
  }

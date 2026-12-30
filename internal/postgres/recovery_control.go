@@ -71,6 +71,7 @@ func (s *Store) ChangeRecovery(ctx context.Context, actor string, c recovery.Com
 	}
 	defer tx.Rollback(context.WithoutCancel(ctx))
 	global := c.Action == "hold" || c.Action == "clear"
+	var x core.Experiment
 	if global {
 		if c.Scope != (core.Scope{}) || c.Agent != "" || c.ID != "" || c.Attempt != "" || c.ExpectedState != "" || c.Allowance != 0 {
 			return out, core.ErrInvalid
@@ -82,7 +83,7 @@ func (s *Store) ChangeRecovery(ctx context.Context, actor string, c recovery.Com
 		if !validScope(c.Scope) || !program.SafeID(c.Attempt) || c.ExpectedState == "" {
 			return out, core.ErrInvalid
 		}
-		if _, e = scanExperiment(tx.QueryRow(ctx, "SELECT "+fields+" FROM experiments WHERE org=$1 AND id=$2 FOR UPDATE", c.Scope.OrganizationID, c.Scope.ExperimentID)); e != nil {
+		if x, e = scanExperiment(tx.QueryRow(ctx, "SELECT "+fields+" FROM experiments WHERE org=$1 AND id=$2 FOR UPDATE", c.Scope.OrganizationID, c.Scope.ExperimentID)); e != nil {
 			return out, e
 		}
 	}
@@ -148,7 +149,7 @@ func (s *Store) ChangeRecovery(ctx context.Context, actor string, c recovery.Com
 	case "runtime_settle":
 		e = s.settleOriginalRuntime(ctx, tx, c, evidence)
 	case "model_settle_maximum":
-		e = settleModelMaximum(ctx, tx, c, evidence, now)
+		e = s.settleModelMaximum(ctx, tx, x, c, evidence, now)
 	default:
 		return out, core.ErrInvalid
 	}
@@ -196,8 +197,5 @@ func (s *Store) releaseUndispatched(ctx context.Context, tx pgx.Tx, c recovery.C
 	if associated {
 		return core.ErrDenied
 	}
-	if _, e = tx.Exec(ctx, `UPDATE experiments SET reserved_tokens=reserved_tokens-$3,reserved_micros=reserved_micros-$4 WHERE org=$1 AND id=$2`, c.Scope.OrganizationID, c.Scope.ExperimentID, v.Request.Maximum.Tokens, v.Request.Maximum.Micros); e != nil {
-		return e
-	}
-	return effectState(ctx, tx, c.Scope, c.Attempt, core.Failed)
+	return releaseEffect(ctx, tx, c.Scope, c.Attempt, v)
 }

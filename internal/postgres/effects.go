@@ -127,6 +127,13 @@ func (s *Store) Settle(ctx context.Context, k core.Scope, op string, state core.
 	})
 }
 
+// releaseEffect ends an effect that sent nothing. The caller has the proof.
+func releaseEffect(ctx context.Context, tx pgx.Tx, k core.Scope, op string, v core.Effect) error {
+	if _, e := tx.Exec(ctx, `UPDATE experiments SET reserved_tokens=reserved_tokens-$3,reserved_micros=reserved_micros-$4 WHERE org=$1 AND id=$2`, k.OrganizationID, k.ExperimentID, v.Request.Maximum.Tokens, v.Request.Maximum.Micros); e != nil {
+		return e
+	}
+	return effectState(ctx, tx, k, op, core.Failed)
+}
 func settleEffect(ctx context.Context, tx pgx.Tx, k core.Scope, op string, v core.Effect, state core.EffectState, actual core.Budget) error {
 	if v.State == core.Succeeded || v.State == core.Failed {
 		if v.State == state && v.Actual == actual {

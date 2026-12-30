@@ -69,6 +69,7 @@ The agent supplies `{"input":"nonempty text"}`. The adapter sends this request a
 ### One call
 
 1. The adapter checks the arguments. `BeginModel` takes one call slot of the run.
+   If the run has no slot or the agent has no authority, the operation ends as `admission_denied` with no request.
 2. `DispatchModel` reserves tokens and money.
    The input reservation is the byte count of the text plus 256 tokens for the chat template.
    For a tokenizer that does not normalize the text, a token has one byte or more. This value is then an upper limit.
@@ -82,6 +83,7 @@ The agent supplies `{"input":"nonempty text"}`. The adapter sends this request a
 7. If the ID write or the terminal write fails, the adapter tries it again each 200 ms while the stream has time.
    It stops when the ledger refuses the write. OpenRouter keeps no reply text.
 8. Each observation returns the ledger state. `LookupProgress` and `Lookup` read the ledger only.
+9. The kernel gives the end of the call to the agent. See [The event of a call](#the-event-of-a-call).
 
 Nothing authorizes a second request for one operation. A timeout, a lost lease, a 429 reply or a 5xx reply does not.
 
@@ -91,18 +93,22 @@ Nothing authorizes a second request for one operation. A timeout, a lost lease, 
 |---|---|---|
 | Finish reason `stop`, text not empty | Terminal `completed`. Cost settled. | The text |
 | Finish reason `length` | Terminal `incomplete`. Cost settled. | `incomplete`, no text |
+| A reply that is too large for one result (16 KiB) | Terminal `output_too_large`. Cost settled. | `output_too_large` |
+| Refused before the request | Terminal `invalid_arguments`, `admission_denied`, `preflight_denied` or `preflight_invalid`. No cost. | The same word |
+| The process stopped before the first ledger write | Terminal `preflight_abandoned`. No cost. | `preflight_abandoned` |
+| The process stopped during the call | Not terminal from the stream. With a generation ID, the lookup settles the cost. Without it, the reservation stays held. | `reply_lost` |
 | Other finish reason, or `stop` with empty text | Terminal `failed`. Cost settled. | `failed` |
-| Error event, malformed event, no end marker, or usage with a missing cost or token count | Not terminal from the stream. The lookup settles the cost. | Nothing |
-| An event with the ID of another generation | Not terminal from the stream. The lookup settles the cost. | Nothing |
-| A reply that a provider key of the account paid (`is_byok`) | Not terminal. The reservation stays held. | Nothing |
-| Status other than 200 with a generation ID | Not terminal from the stream. The lookup settles the cost. | Nothing |
-| No generation ID: a transport error, or a reply with no ID header | Unknown. The reservation stays held until an operator settles it at the full reservation. | Nothing |
-| Tokens or cost above the reservation | The ledger refuses the record. The reservation stays held. | Nothing |
+| Error event, malformed event, no end marker, or usage with a missing cost or token count | Not terminal from the stream. The lookup settles the cost. | `reply_lost` |
+| An event with the ID of another generation | Not terminal from the stream. The lookup settles the cost. | `reply_lost` |
+| A reply that a provider key of the account paid (`is_byok`) | Not terminal. The reservation stays held. | `reply_lost` |
+| Status other than 200 with a generation ID | Not terminal from the stream. The lookup settles the cost. | `reply_lost` |
+| No generation ID: a transport error, or a reply with no ID header | Unknown. The reservation stays held until an operator settles it at the full reservation. | `reply_lost` |
+| Tokens or cost above the reservation | The ledger refuses the record. The reservation stays held. | `reply_lost` |
 
 `ReconcileAccounting` in the maintenance role does the lookup. It sends no request before the deadline.
 After the deadline, it sends `GET /generation?id=` for the recorded ID, at most 16 times with 10 seconds between the attempts.
 
-A final record for that ID ends the operation as `reply_lost` with its cost. The text is lost, and no agent gets a result.
+A final record for that ID ends the operation as `reply_lost` with its cost. The text is lost.
 A record is final when it has a finish reason or when `cancelled` is true.
 The record must also have a cost and the two native token counts.
 
@@ -110,9 +116,31 @@ A 404 reply or a reply that is not readable changes nothing.
 A record that is not final or has a missing value also changes nothing.
 The reservation then stays held, and a later attempt reads the record again. A record for another ID is a conflict.
 
+### The event of a call
+
+A model call gives its recipient one `gateway_result` event. The event has the form `{"disposition":"completed","text":"..."}`.
+Only a `completed` call has a text.
+
+- When the ledger has the end of the call, the agent gets this end.
+  This is also true when the end came just before the deadline, or when a different worker reads it after a crash.
+- When the ledger has no end at the deadline, the agent gets `{"disposition":"reply_lost"}`.
+  A call can run until its deadline. An unknown observation before the deadline does not end it.
+- The kernel does not send the request again. The code of the agent decides if it asks again.
+  A new question is a new decision, with its own operation and its own reservation.
+  The lost call keeps its call slot, and its reservation stays held until it is settled.
+  An agent that asks again thus needs limits with space for the two calls.
+- A pause does not stop the event of a call that was sent. A pause before the request holds the agent until the resume.
+  Then the call starts. If its reservation is older than the pause, it can end with no request and no cost, for example as `admission_denied`.
+- A blocked recipient keeps the event in its inbox and reads it after its retry.
+- After a cancel, or when the policy no longer allows the route, no agent gets an event.
+  The action ends as `fenced`, and the ledger still settles the cost.
+- If the recipient is finished or missing, or its inbox is full, the action ends as `failed` with the reason. The sender continues.
+  If the time of the run is over, the action also ends as `failed`, with the reason `recipient_capacity_exhausted`.
+- If the event is larger than the event limit of the run, the agent gets `observation_too_large` ([step-v2.md](step-v2.md)).
+
 ### Known limits
 
-- No agent gets a lost reply. The lookup recovers only its cost.
+- The text of a lost reply does not come back. The lookup recovers only its cost.
 - No exact token count exists before a call. For English text, the byte bound is about three to four times the real input.
   A call holds that amount against the run limits while it runs. A call can thus end as `preflight_denied` although its real tokens fit.
 - The 256 tokens for the chat template are an assumption.
@@ -131,7 +159,17 @@ The reservation then stays held, and a later attempt reads the record again. A r
   A campaign must check them through the generation lookup.
 - Reasoning tokens count as output tokens.
 - The stream belongs to the process that sent the request. If that process stops, the reply is lost.
-  The kernel does not send the request again. The agent becomes blocked, and an agent with its own code has no retry (`docs/protocol.md`).
+  The agent gets `reply_lost` at the deadline of the call, and not before.
+  The provider can bill the lost reply and also the reply of a new question.
+- The event at the deadline needs a worker clock and a Temporal clock that agree to approximately 2 seconds.
+  With a larger difference, the agent can become blocked. The automatic retry then delivers the event ([protocol.md](protocol.md)).
+- Upgrade the maintenance process before the execution workers.
+  An older maintenance process ends a lost call with no event, and that agent then waits without an end.
+- If a failover of the database loses the last writes, it can lose the ledger record of a sent call, or the change of this record to `dispatched`.
+  Such a call ends as `preflight_abandoned` at no cost, although the provider can bill it.
+  Before the deadline, a worker can also send it a second time.
+  After a restore, such a call has no authority, and its reservation stays held.
+  After a recovery hold, this is true for a call with no ledger record.
 - A reservation with no generation ID stays held. A 429 reply before generation has this result.
   The lookups cannot end that operation, and its run cannot close for retention.
   After the deadline and the 16 lookups, an operator can end it with the recovery command `model_settle_maximum`.
@@ -140,6 +178,7 @@ The reservation then stays held, and a later attempt reads the record again. A r
   The amount is the adapter bound under the assumptions (a) to (d). A real cost above it is not recorded.
   The comparison of the credit use of the key with the sum of the ledger is the only check for such a cost.
   The terminal disposition is `model_reserved_maximum`. The run can then close. See `docs/recovery-control.md`.
+  An agent gets this disposition only if it did not get the event of the call before the command.
 - OpenRouter states no rule for the time at which a generation record is final.
   The adapter uses the finish reason and the `cancelled` flag.
   A campaign must compare the credit use of its key with the sum of the ledger.

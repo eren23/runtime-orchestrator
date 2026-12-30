@@ -83,9 +83,11 @@ in the existing operation ledger. Results up to8KiB arrive unchanged. If the
 recipient is v2 and a terminal response exceeds8KiB (the gateway accepts up
 to16KiB), its `gateway_result` event contains
 `{"version":2,"status":"observation_too_large","response_digest":"…","response_bytes":16384}`.
+A recipient of any version gets this event when the response is larger than the
+event limit of its run (`max_event_bytes`).
 This is an ordinary bounded disposition, not a model answer or a refund. The
 paid operation remains succeeded, with its original usage; delivery cannot
-cause recreation. V1 recipients retain their complete existing response.
+cause recreation. V1 recipients retain their complete existing response up to the event limit of the run.
 
 ## Publication provenance and delivery
 

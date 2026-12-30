@@ -33,6 +33,12 @@ func (s *Store) DrainModelAccounting(ctx context.Context) error {
 	if e = s.originalTransport(ctx, q.Scope, q.Agent, q.Key, state, program.Digest(raw), "model_lookup_only"); e != nil {
 		return e
 	}
+	if state == "counting" {
+		// Such a call ends at no cost. A restored database can have lost the change to dispatched.
+		if e = s.shared(ctx, q.Scope, func(tx pgx.Tx, _ core.Experiment) error { return s.freshAuthority(ctx, tx, q.Scope, false) }); e != nil {
+			return e
+		}
+	}
 	cfg, e := s.gatewayConfig(q.Scope, &q.Proposal)
 	if e != nil {
 		return e
@@ -48,25 +54,24 @@ func (s *Store) DrainModelAccounting(ctx context.Context) error {
 	if result.Key != q.Key || result.Digest != q.Digest || len(result.Response) > 16384 || !json.Valid(result.Response) || !validBudget(result.Usage) {
 		return core.ErrInvalid
 	}
-	// This path never delivers to an agent, even if the provider completed before
-	// cancellation won. Its only useful output is original-operation accounting.
+	// The money is settled first, in its own transaction. No state of an agent can undo it.
 	if e = s.Settle(ctx, q.Scope, q.Key, core.Succeeded, result.Usage); e != nil {
 		return e
 	}
-	return s.mutate(ctx, q.Scope, func(tx pgx.Tx, _ core.Experiment) error {
-		return closeModelAccounting(ctx, tx, q, result)
+	return s.mutate(ctx, q.Scope, func(tx pgx.Tx, x core.Experiment) error {
+		return s.closeModelAccounting(ctx, tx, x, q, result)
 	})
 }
 
-// closeModelAccounting keeps the accounting result of an operation, fences its
-// action and removes its schedule, in the transaction of the caller. No agent
-// gets the result. The operator settlement of recovery_repairs.go uses it too.
-func closeModelAccounting(ctx context.Context, tx pgx.Tx, q runtimewire.GatewayRequest, result runtimewire.GatewayResult) error {
+// closeModelAccounting keeps the accounting result of an operation, ends its action if it is still pending, and removes
+// its schedule, in the transaction of the caller. An action that the worker ended keeps its end.
+// The operator settlement of recovery_repairs.go uses it too.
+func (s *Store) closeModelAccounting(ctx context.Context, tx pgx.Tx, x core.Experiment, q runtimewire.GatewayRequest, result runtimewire.GatewayResult) error {
 	b, _ := json.Marshal(result)
 	if _, e := tx.Exec(ctx, `UPDATE gateway_attempts SET state='result',result=$5 WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 AND result IS NULL`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Agent, q.Action, b); e != nil {
 		return e
 	}
-	if _, e := tx.Exec(ctx, `UPDATE proposed_actions SET state='fenced',reason='gateway_result_quarantined' WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 AND state='pending'`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Agent, q.Action); e != nil {
+	if e := s.deliverModel(ctx, tx, x, q, result.Response); e != nil {
 		return e
 	}
 	_, e := tx.Exec(ctx, `DELETE FROM model_reconcile_schedule WHERE org=$1 AND run=$2 AND operation=$3`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Key)

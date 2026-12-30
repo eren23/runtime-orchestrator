@@ -126,6 +126,9 @@ func (s *Store) acceptRetention(ctx context.Context, k core.Scope, c core.Comman
 		if phase != "open" {
 			return core.ErrDenied
 		}
+		if e = s.releaseUnsent(ctx, tx, k, &x); e != nil {
+			return e
+		}
 		if e = quiescent(ctx, tx, k, x); e != nil {
 			return e
 		}

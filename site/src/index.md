@@ -8,7 +8,7 @@ runtime-orchestrator runs groups of AI agents and keeps their state in a databas
 - **State.** Each decision, message and result is saved before the next step uses it.
 - **Budget.** Each run has a limit on tokens and money. The highest possible cost of a step is reserved before the step starts.
 - **Control.** You can pause or cancel a run. After a cancel, no new work starts.
-- **Lost replies.** If the reply of a model call is lost, the call is not sent again, because it could then cost two times. Its highest possible cost stays reserved until the real cost is known.
+- **Lost replies.** If the reply of a model call is lost, the agent gets an event that says so, and its code decides if it asks again. The call is never sent again without this decision, because it could then cost two times. Its highest possible cost stays reserved until the real cost is known.
 
 [emergence](https://eren23.github.io/emergence/) is a lab for experiments with groups of agents. It can [use runtime-orchestrator](https://eren23.github.io/emergence/architecture.html#runtime-orchestrator) to run them. This is experimental.
 

@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"strings"
 	"sync"
 	"syscall"
 	"testing"
@@ -38,6 +39,9 @@ func TestBridgeWorkerProcess(t *testing.T) {
 	defer tc.Close()
 	var store execution.RuntimeStore = s
 	gateMode := os.Getenv("ORCHESTRATOR_BRIDGE_GATE")
+	if stub, ok := strings.CutPrefix(gateMode, "model="); ok {
+		configureAsking(t, s, stub)
+	}
 	if gateMode == "1" || gateMode == "rollover" {
 		reached := make(chan struct{})
 		if gateMode == "rollover" {

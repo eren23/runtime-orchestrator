@@ -111,6 +111,13 @@ func TestSchedulingWaitReadsOriginalGrantAndAcceptedPhase(t *testing.T) {
 	if err != nil || !deadline.Equal(grant) || deadline.Sub(time.Now()) < 15*time.Minute {
 		t.Fatal("scheduling replaced the accepted1200s grant", deadline, grant, err)
 	}
+	// A later limit of the run that is already over does not change the accepted step.
+	if _, err := s.pool.Exec(ctx, `UPDATE experiments SET execution_created_at=execution_created_at-interval '1 day'`); err != nil {
+		t.Fatal(err)
+	}
+	if deadline, err = s.SchedulingDeadline(ctx, k, "a", next.Input.DecisionID); err != nil || !deadline.Equal(grant) {
+		t.Fatal("a lower limit of the run replaced the accepted grant", deadline, grant, err)
+	}
 	provision := grant.Add(-10 * time.Minute)
 	executionDeadline := grant.Add(-5 * time.Minute)
 	started := provision.Add(-time.Second)

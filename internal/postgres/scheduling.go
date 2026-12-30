@@ -12,6 +12,7 @@ import (
 
 // SchedulingDeadline only observes previously accepted authority. It neither
 // admits an operation nor increments any provider, retry, or uncertainty budget.
+// A step that has its grant keeps it: a later limit of the run does not count.
 func (s *Store) SchedulingDeadline(ctx context.Context, k core.Scope, agent, decision string) (time.Time, error) {
 	if !validScope(k) || !validID(agent) {
 		return time.Time{}, core.ErrInvalid
@@ -39,7 +40,7 @@ func (s *Store) SchedulingDeadline(ctx context.Context, k core.Scope, agent, dec
 			return deadline, err
 		}
 		if exists {
-			capDeadline(grant)
+			deadline = grant
 		}
 		var placement, object []byte
 		err = tx.QueryRow(ctx, `SELECT placement,object FROM runtime_attempts WHERE org=$1 AND run=$2 AND agent=$3 AND decision=$4`, k.OrganizationID, k.ExperimentID, agent, decision).Scan(&placement, &object)
@@ -56,7 +57,7 @@ func (s *Store) SchedulingDeadline(ctx context.Context, k core.Scope, agent, dec
 	} else {
 		// At most one pending action can be dispatched by the next activation poll.
 		var raw []byte
-		err = tx.QueryRow(ctx, `SELECT g.request FROM proposed_actions a JOIN gateway_attempts g ON g.org=a.org AND g.run=a.run AND g.agent=a.agent AND g.action=a.action WHERE a.org=$1 AND a.run=$2 AND a.agent=$3 AND a.state='pending' ORDER BY a.decision,a.action_index LIMIT 1`, k.OrganizationID, k.ExperimentID, agent).Scan(&raw)
+		err = tx.QueryRow(ctx, `SELECT COALESCE(g.request,'{}'),COALESCE(s.deadline,$4) FROM proposed_actions a LEFT JOIN gateway_attempts g USING(org,run,agent,action) LEFT JOIN agent_step_grants s USING(org,run,agent,decision) WHERE org=$1 AND run=$2 AND agent=$3 AND a.state='pending' ORDER BY decision,a.action_index LIMIT 1`, k.OrganizationID, k.ExperimentID, agent, deadline).Scan(&raw, &deadline)
 		if err == nil {
 			var q runtimewire.GatewayRequest
 			if json.Unmarshal(raw, &q) != nil {

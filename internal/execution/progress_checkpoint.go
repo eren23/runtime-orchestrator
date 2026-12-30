@@ -21,6 +21,7 @@ type ProgressPoll struct {
 	Phase        string
 	Deadline     time.Time
 	StartedAt    time.Time
+	Operation    string `json:",omitempty"`
 }
 
 func (c ProgressCheckpoint) Validate(a Activation) error {
@@ -31,7 +32,7 @@ func (c ProgressCheckpoint) Validate(a Activation) error {
 		return core.ErrInvalid
 	}
 	if c.Poll.Deadline.IsZero() {
-		if c.Poll.Backoff != 0 || c.Poll.UnknownCount != 0 || c.Poll.Phase != "" || !c.Poll.StartedAt.IsZero() {
+		if c.Poll.Backoff != 0 || c.Poll.UnknownCount != 0 || c.Poll.Phase != "" || c.Poll.Operation != "" || !c.Poll.StartedAt.IsZero() {
 			return core.ErrInvalid
 		}
 	} else {

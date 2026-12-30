@@ -43,7 +43,8 @@ func (s *Store) rearmOriginal(ctx context.Context, tx pgx.Tx, c recovery.Command
 		if json.Unmarshal(raw, &q) != nil || q.Agent != c.Agent || q.Key != c.Attempt || q.Scope != c.Scope {
 			return core.ErrConflict
 		}
-		if provider == "" || state == "terminal" {
+		// A pass can finish a call that is over or was not sent. For a sent call it needs the ID.
+		if state == "dispatched" && provider == "" {
 			return core.ErrDenied
 		}
 	}
@@ -117,7 +118,7 @@ func (s *Store) settleOriginalRuntime(ctx context.Context, tx pgx.Tx, c recovery
 // its cost, never zero. The deadline and all automatic lookups must be over.
 // The command sends no request. A late write of the original stream then gets a
 // conflict from the ledger.
-func settleModelMaximum(ctx context.Context, tx pgx.Tx, c recovery.Command, proof recovery.Evidence, now time.Time) error {
+func (s *Store) settleModelMaximum(ctx context.Context, tx pgx.Tx, x core.Experiment, c recovery.Command, proof recovery.Evidence, now time.Time) error {
 	if c.Allowance != 0 || c.ID != "" || !program.SafeID(c.Agent) {
 		return core.ErrInvalid
 	}
@@ -156,5 +157,5 @@ func settleModelMaximum(ctx context.Context, tx pgx.Tx, c recovery.Command, proo
 	if e = settleEffect(ctx, tx, c.Scope, c.Attempt, v, core.Succeeded, terminal.Usage.Budget()); e != nil {
 		return e
 	}
-	return closeModelAccounting(ctx, tx, q, terminal.Result)
+	return s.closeModelAccounting(ctx, tx, x, q, terminal.Result)
 }

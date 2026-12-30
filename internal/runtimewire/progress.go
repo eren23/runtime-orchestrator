@@ -26,6 +26,8 @@ type Progress struct {
 	State     ProgressState
 	// Deadline is the original durable phase deadline, never a fresh poll timeout.
 	Deadline time.Time
+	// Operation names the gateway call. The next call of a decision has its own name and its own deadline.
+	Operation string `json:",omitempty"`
 }
 
 func (p Progress) Validate() error {

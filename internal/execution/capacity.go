@@ -51,8 +51,11 @@ func (a *Activities) capacityWait(ctx context.Context, k core.Scope, agent, deci
 }
 func (a *Activities) ExecutionDispatchScheduled(ctx context.Context, in Activation) (ScheduledResult, error) {
 	release, busy, err := a.permit(ctx, in.Scope, in.AgentID, "")
-	if err != nil || busy != nil {
-		return ScheduledResult{Busy: busy}, err
+	if err != nil {
+		return ScheduledResult{}, err
+	}
+	if busy != nil {
+		return a.dispatchBusy(ctx, in, busy)
 	}
 	defer release()
 	if in.ProgressVersion == 1 {
@@ -61,6 +64,22 @@ func (a *Activities) ExecutionDispatchScheduled(ctx context.Context, in Activati
 	}
 	err = a.executionDispatch(ctx, in)
 	return a.physicalScheduled(ctx, in.Scope, in.AgentID, "", runtimewire.Progress{Version: 1, State: runtimewire.Completed}, err)
+}
+
+// dispatchBusy ends a gateway call that is at its deadline. The workflow gives a wait for a place no time after the
+// deadline of a call, and the end of a call needs only the database. All other work waits for a place.
+func (a *Activities) dispatchBusy(ctx context.Context, in Activation, busy *SchedulingWait) (ScheduledResult, error) {
+	s, ok := a.Store.(interface {
+		EndOverdueCall(context.Context, Activation) (runtimewire.Progress, bool, error)
+	})
+	if !ok || in.ProgressVersion != 1 {
+		return ScheduledResult{Busy: busy}, nil
+	}
+	p, ended, err := s.EndOverdueCall(ctx, in)
+	if err == nil && !ended {
+		return ScheduledResult{Busy: busy}, nil
+	}
+	return ScheduledResult{Progress: p}, permanent(err)
 }
 func (a *Activities) ExecutionDecideScheduled(ctx context.Context, in ProgressStepInput) (ScheduledResult, error) {
 	release, busy, err := a.permit(ctx, in.Activation.Scope, in.Activation.AgentID, in.Step.Input.DecisionID)

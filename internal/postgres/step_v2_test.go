@@ -142,6 +142,10 @@ func TestV2RuntimeRetryDoesNotCreateFreshAttemptIdentity(t *testing.T) {
 	s, _ := database(t)
 	ctx := context.Background()
 	in, _, _, a := v2RuntimeInput(t, s)
+	// The step has an attempt, so its outcome is uncertain.
+	if _, _, err := s.RemoteStepProgress(ctx, a, in); err != nil {
+		t.Fatal(err)
+	}
 	if err := s.BlockActivation(ctx, a, "progression_failed"); err != nil {
 		t.Fatal(err)
 	}
