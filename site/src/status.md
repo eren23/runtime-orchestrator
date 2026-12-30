@@ -6,8 +6,9 @@ runtime-orchestrator works on one machine for development. It is not ready for p
 |---|---|
 | Runs, messages, files, and agents that are fixed lists of actions | Works. Tested with a real database and a real Temporal server |
 | Pause, cancel, and change the limits of a run | Works. Tested the same way. The budget in tokens and money is fixed when you create the run |
-| Continue after a worker crashes | Works. Tested by stopping a real worker. **An agent can still stop** after a crash during a call to a tool, after a long outage during a step in a sandbox or during a pause, or after its fourth long outage in one run |
+| Continue after a worker crashes | Works. Tested by stopping a real worker. **An agent can still stop** after a crash during a call to a tool with no time limit, after a long outage during a step in a sandbox or during a pause, or after its fourth long outage in one run |
 | A crash during a call to an AI model | The reply can be lost, but the agent continues. At the time limit of the call, it gets the event `reply_lost`, and its code decides if it asks again. The lost call can still cost money. Tested by stopping a real worker, with a test server in place of the AI model |
+| A crash during a call to a tool | The same as for an AI model, if the tool has a time limit. The tool can have done its work, so the code of the agent must check that before it asks again. An operator settles the cost of the lost call. Tested by stopping a real worker, with a test server as the tool |
 | Length of a run | 10 minutes by default, and 24 hours at most. A pause does not stop the clock |
 | Number of agents | By default 32 in a run and 1,000 on a server, and 10,000 at most. **Large numbers were never measured** |
 | Agents with your own code or an AI model | Need Kubernetes, with gVisor as the sandbox. They ran in some tests on cloud hosts. The records of these tests are not public, so this is not proven |

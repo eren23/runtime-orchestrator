@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/eren23/runtime-orchestrator/internal/execution"
 	"github.com/eren23/runtime-orchestrator/internal/program"
+	"github.com/eren23/runtime-orchestrator/internal/runtimewire"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
 	"io"
@@ -41,6 +42,11 @@ func TestBridgeWorkerProcess(t *testing.T) {
 	gateMode := os.Getenv("ORCHESTRATOR_BRIDGE_GATE")
 	if stub, ok := strings.CutPrefix(gateMode, "model="); ok {
 		configureAsking(t, s, stub)
+	}
+	if url, ok := strings.CutPrefix(gateMode, "tool="); ok {
+		if e = s.ConfigureGateways(ctx, []runtimewire.GatewayConfig{timedTool(url)}); e != nil {
+			t.Fatal(e)
+		}
 	}
 	if gateMode == "1" || gateMode == "rollover" {
 		reached := make(chan struct{})

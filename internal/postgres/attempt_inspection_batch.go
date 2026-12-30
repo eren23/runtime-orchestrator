@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"github.com/eren23/runtime-orchestrator/internal/core"
+	"github.com/eren23/runtime-orchestrator/internal/program"
 )
 
 // Page-bounded joins and source hashes retain sealed integrity without moving
@@ -100,13 +101,14 @@ func (s *Store) attemptInspectionBatch(ctx context.Context, k core.Scope, agent,
 func (s *Store) gatewayInspectionBatch(ctx context.Context, k core.Scope, agent string, ids []string, out map[string]map[string]any) error {
 	rows, e := s.pool.Query(ctx, `SELECT a.action,CASE WHEN x.retention_phase='closed' AND o.operation IS NOT NULL THEN m.digest=encode(sha256(convert_to(row_to_json(o)::text,'UTF8')),'hex') ELSE true END,
  jsonb_build_object('provider_id',o.provider_id,'accounting_state',o.state,'accounting_attempts',COALESCE(q.attempts,0),'manual_allowance',COALESCE(q.manual_allowance,0),'accounting_attempts_exhausted',COALESCE(q.attempts>=16+q.manual_allowance,false),'retry_at',q.next_at,
- 'next_action',CASE WHEN x.retention_phase!='open' THEN 'held_sealed_unsupported' WHEN o.state='terminal' OR a.state='result' THEN 'none' WHEN o.operation IS NULL THEN 'original_lookup_only' WHEN o.provider_id='' THEN CASE WHEN o.state='dispatched' AND q.attempts>=16+q.manual_allowance THEN 'operator_settle_reserved_maximum' ELSE 'held_missing_provider_id' END WHEN q.attempts>=16+q.manual_allowance THEN CASE WHEN q.manual_allowance>=16 THEN 'held_manual_budget_exhausted' ELSE 'operator_rearm_original_accounting' END ELSE 'reconcile_original_accounting' END)
- || CASE WHEN convert_from(o.terminal,'UTF8')::jsonb->>'Disposition'='model_reserved_maximum' THEN jsonb_build_object('settlement_kind','model_reserved_maximum') ELSE '{}'::jsonb END
+ 'next_action',CASE WHEN x.retention_phase!='open' THEN 'held_sealed_unsupported' WHEN o.state='terminal' OR a.state='result' THEN 'none' WHEN o.operation IS NULL THEN CASE WHEN a.state='dispatched' AND NOT COALESCE(convert_from(t.configuration,'UTF8')::jsonb ? 'ConfigurationDigest',true) AND (convert_from(a.request,'UTF8')::jsonb->>'Deadline')::timestamptz<=clock_timestamp()-interval '10 seconds' THEN 'operator_settle_reserved_maximum' ELSE 'original_lookup_only' END WHEN o.provider_id='' THEN CASE WHEN o.state='dispatched' AND q.attempts>=16+q.manual_allowance THEN 'operator_settle_reserved_maximum' ELSE 'held_missing_provider_id' END WHEN q.attempts>=16+q.manual_allowance THEN CASE WHEN q.manual_allowance>=16 THEN 'held_manual_budget_exhausted' ELSE 'operator_rearm_original_accounting' END ELSE 'reconcile_original_accounting' END)
+ || CASE WHEN convert_from(o.terminal,'UTF8')::jsonb->>'Disposition'='model_reserved_maximum' THEN jsonb_build_object('settlement_kind','model_reserved_maximum') WHEN o.operation IS NULL AND convert_from(a.result,'UTF8')::jsonb->>'ResponseDigest'=$5 THEN jsonb_build_object('settlement_kind','gateway_reserved_maximum') ELSE '{}'::jsonb END
  FROM gateway_attempts a JOIN experiments x ON x.org=a.org AND x.id=a.run
  LEFT JOIN model_operations o ON o.org=a.org AND o.run=a.run AND o.operation='gateway-'||a.action
+ LEFT JOIN execution_gateway_targets t ON t.target=convert_from(a.request,'UTF8')::jsonb->'Proposal'->>'target_id'
  LEFT JOIN model_reconcile_schedule q ON q.org=o.org AND q.run=o.run AND q.operation=o.operation
  LEFT JOIN retention_manifest m ON m.org=o.org AND m.run=o.run AND m.table_index=17 AND m.row_key=ARRAY[o.operation]
- WHERE a.org=$1 AND a.run=$2 AND a.agent=$3 AND a.action=ANY($4)`, k.OrganizationID, k.ExperimentID, agent, ids)
+ WHERE a.org=$1 AND a.run=$2 AND a.agent=$3 AND a.action=ANY($4)`, k.OrganizationID, k.ExperimentID, agent, ids, program.Digest(toolMaximum))
 	if e != nil {
 		return e
 	}

@@ -12,7 +12,6 @@ import (
 	"github.com/eren23/runtime-orchestrator/internal/program"
 	"github.com/eren23/runtime-orchestrator/internal/recovery"
 	"github.com/eren23/runtime-orchestrator/internal/runtimewire"
-	"net/http/httptest"
 	"strings"
 	"sync"
 	"testing"
@@ -267,13 +266,14 @@ func TestFullWorkerAtTheEndOfAStep(t *testing.T) {
 	}
 }
 
-// Intent: a full worker does not change the rules of a tool call. Fault: no free place near the deadline of the call.
+// Intent: a full worker does not change the rules of a tool with no time limit. Fault: no free place near the deadline.
 // Witness: the answers of the activity, the action and the budget.
 // Verdict: before the deadline, the answer is a wait for a place, so the workflow can still look for the result. After the
 // deadline, the call fails as it does with a free place. The action stays open and the reservation stays held.
 func TestFullWorkerKeepsTheRulesOfATool(t *testing.T) {
 	ctx := context.Background()
-	m, _ := toolCall(t, 2)
+	m, _ := toolCall(t)
+	m.expire(2 * time.Second)
 	acts := execution.Activities{Store: m.s, Gate: capacity.NewGate(1, 1)}
 	free, _ := acts.Gate.Try("org")
 	defer free()
@@ -443,7 +443,7 @@ func TestCancelledRunWithASentCallKeepsItsReservation(t *testing.T) {
 		m.money(0, 100000)
 	})
 	t.Run("tool", func(t *testing.T) {
-		m, _ := toolCall(t, 0)
+		m, _ := toolCall(t)
 		fenceRetention(t, m.s, m.k)
 		m.block(m.a)
 		m.close(core.ErrDenied)
@@ -665,21 +665,10 @@ func TestPauseDoesNotRestartAFinishedAgent(t *testing.T) {
 	m.status("a", "finished", "explicit_finish")
 }
 
-// toolCall is a sent call to a gateway with no accounting lookup. Its result is ready after the call of the function.
-// The call has the useful time of seconds, or the time of the step for 0.
-func toolCall(t *testing.T, seconds int) (*modelCall, func()) {
+// toolCall is a sent call to a tool with no time limit of its own. Its result is ready after the call of the function.
+func toolCall(t *testing.T) (*modelCall, func()) {
 	t.Helper()
-	s, _ := database(t)
-	g := &progressGatewayFixture{started: make(chan struct{}), delay: time.Hour}
-	h := httptest.NewServer(g)
-	t.Cleanup(h.Close)
-	m := &modelCall{T: t, s: s, recipient: "b"}
-	cfg := gatewayProgressConfig(h)
-	cfg.DeadlineSeconds = seconds
-	m.k, m.a, m.p = progressGatewaySetup(t, s, cfg)
-	if p := m.dispatch(); p.State != runtimewire.Running {
-		t.Fatal(p)
-	}
+	m, g, _ := openTool(t, 0, nil)
 	return m, func() {
 		g.mu.Lock()
 		defer g.mu.Unlock()
@@ -713,7 +702,7 @@ func TestToolResultAfterAChangeOfTheRun(t *testing.T) {
 		{"full inbox", "failed", "recipient_capacity_exhausted", func(m *modelCall) { m.exec(`UPDATE agent_states SET next_sequence=100 WHERE agent='b'`) }, nil},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			m, ready := toolCall(t, 0)
+			m, ready := toolCall(t)
 			c.change(m)
 			ready()
 			if p := m.dispatch(); p.State != runtimewire.Completed {
@@ -731,27 +720,6 @@ func TestToolResultAfterAChangeOfTheRun(t *testing.T) {
 	}
 }
 
-// Intent: a tool result has its value until the deadline of the call only. Fault: the worker stops after it saved the
-// result, and the next worker comes after the deadline. Witness: the action, the inbox and the budget.
-// Verdict: the recipient gets nothing, the cost is settled and the sender goes on.
-func TestToolResultAfterItsDeadlineIsNotDelivered(t *testing.T) {
-	ctx := context.Background()
-	m, _ := toolCall(t, 2)
-	q := m.request()
-	result := runtimewire.GatewayResult{Key: q.Key, Digest: q.Digest, Response: []byte(`{"answer":42}`), ResponseDigest: program.Digest([]byte(`{"answer":42}`)), Usage: core.Budget{Micros: 2}}
-	raw, _ := json.Marshal(result)
-	m.exec(`UPDATE gateway_attempts SET state='result',result=$1`, raw)
-	m.pastDeadline()
-	if p := m.dispatch(); p.State != runtimewire.Completed {
-		t.Fatal(p)
-	}
-	m.ended("fenced", "gateway_result_quarantined")
-	m.money(2, 0)
-	if n, e := m.s.NextInput(ctx, m.a); e != nil || !n.Closed {
-		t.Fatal("the sender did not go on", n, e)
-	}
-}
-
 // Intent: a refused lookup never hides a tool call that can be paid.
 // Fault: a worker that does not know the target gets the open call of a run that is cancelled or whose time is over.
 // Witness: the action and the budget, then a dispatch by a worker that knows the target. Verdict: the agent is blocked, the
@@ -759,7 +727,7 @@ func TestToolResultAfterItsDeadlineIsNotDelivered(t *testing.T) {
 func TestRefusedLookupKeepsTheToolCallOpen(t *testing.T) {
 	for _, reason := range []string{"cancelled", "duration_exhausted"} {
 		t.Run(reason, func(t *testing.T) {
-			m, ready := toolCall(t, 0)
+			m, ready := toolCall(t)
 			if reason == "cancelled" {
 				fenceRetention(t, m.s, m.k)
 			} else {

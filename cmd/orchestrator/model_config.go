@@ -10,7 +10,7 @@ import (
 // Catalog-only roles bind the identical public digest and limits, without ever
 // constructing a provider client or reading provider credentials.
 func configuredModelGateway(g configuredGateway, ledger integration.Ledger, catalog bool) (runtimewire.GatewayConfig, error) {
-	if g.OpenRouter == nil || g.URL != "" || g.Credential != "" || g.ProgressVersion != 1 || !g.Reconcile {
+	if g.OpenRouter == nil || g.URL != "" || g.Credential != "" || g.ProgressVersion != 1 || g.DeadlineSeconds != 0 || !g.Reconcile {
 		return runtimewire.GatewayConfig{}, core.ErrInvalid
 	}
 	binding, e := g.OpenRouter.Binding()

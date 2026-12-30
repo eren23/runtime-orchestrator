@@ -29,6 +29,8 @@ type progressGatewayFixture struct {
 	ready   time.Time
 	delay   time.Duration
 	never   bool
+	failed  bool
+	change  func(*runtimewire.GatewayProgress) // breaks each reply
 }
 
 func (g *progressGatewayFixture) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -57,11 +59,16 @@ func (g *progressGatewayFixture) ServeHTTP(w http.ResponseWriter, r *http.Reques
 	p := runtimewire.GatewayProgress{Progress: runtimewire.Progress{Version: 1, State: runtimewire.Running, Deadline: *q.Deadline}, Result: runtimewire.GatewayResult{Key: q.Key, Digest: q.Digest}}
 	if g.never {
 		p.Progress.State = runtimewire.Unknown
+	} else if g.failed {
+		p.Progress.State = runtimewire.Failed
 	} else if !time.Now().Before(g.ready) {
 		p.Progress.State = runtimewire.Completed
 		p.Result.Response = []byte(` {"answer":42} `)
 		p.Result.ResponseDigest = program.Digest(p.Result.Response)
 		p.Result.Usage = core.Budget{Micros: 2}
+	}
+	if g.change != nil {
+		g.change(&p)
 	}
 	_ = json.NewEncoder(w).Encode(p)
 }

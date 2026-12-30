@@ -1,20 +1,20 @@
 {
  "date": "2026-12-30",
- "reason": "An agent continues after a model call without a reply: one event for each call, also after a crash, a pause or a full inbox, and a cancelled run can close",
+ "reason": "A call to a tool with a time limit gives one event, also after a crash, and an operator can settle a lost call",
  "rules": "2552f7f687986f7d",
  "groups": {
   "tests [tests]": {
-   "files": 171,
-   "lines": 29750,
-   "branches": 7404,
-   "bytes": 1093035,
+   "files": 172,
+   "lines": 30419,
+   "branches": 7523,
+   "bytes": 1116507,
    "suppressions": 0
   },
   "code": {
    "files": 128,
-   "lines": 16301,
-   "branches": 4801,
-   "bytes": 547598,
+   "lines": 16401,
+   "branches": 4838,
+   "bytes": 553066,
    "suppressions": 0
   }
  }

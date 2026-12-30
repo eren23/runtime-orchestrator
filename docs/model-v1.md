@@ -95,7 +95,7 @@ Nothing authorizes a second request for one operation. A timeout, a lost lease, 
 | Finish reason `length` | Terminal `incomplete`. Cost settled. | `incomplete`, no text |
 | A reply that is too large for one result (16 KiB) | Terminal `output_too_large`. Cost settled. | `output_too_large` |
 | Refused before the request | Terminal `invalid_arguments`, `admission_denied`, `preflight_denied` or `preflight_invalid`. No cost. | The same word |
-| The process stopped before the first ledger write | Terminal `preflight_abandoned`. No cost. | `preflight_abandoned` |
+| The process stopped before the first ledger write | Terminal `preflight_abandoned`, or no record. No cost. | `preflight_abandoned` |
 | The process stopped during the call | Not terminal from the stream. With a generation ID, the lookup settles the cost. Without it, the reservation stays held. | `reply_lost` |
 | Other finish reason, or `stop` with empty text | Terminal `failed`. Cost settled. | `failed` |
 | Error event, malformed event, no end marker, or usage with a missing cost or token count | Not terminal from the stream. The lookup settles the cost. | `reply_lost` |
