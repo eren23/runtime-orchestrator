@@ -40,7 +40,9 @@ to the original phase deadline. In the execution phase, when the interval does n
 fit before the deadline, the workflow waits half of the remaining time while 200 ms
 or more remain. Errors still use the bounded activity error retry
 policy. Eight unknown observations block progression while preserving ownership
-and liability. Cancellation uses the existing disconnected block activity.
+and liability. A model gateway reports no unknown observation before the deadline,
+so this limit applies to steps and to the other gateways. Cancellation uses the
+existing disconnected block activity.
 
 A workflow run performs at most 128 progress observations or 16 decisions before
 Continue-as-New. The versioned checkpoint carries dispatch/decide stage, exact
@@ -49,7 +51,9 @@ phase, deadline and admitted-start witness. Continuation does not call
 `ExecutionBlock`, create a new intent, reread a different input, or reset an
 operation. The continuation argument is separate from the immutable activation.
 
-Same-phase deadlines and start witnesses cannot change. A delayed observation can
+Same-phase deadlines and start witnesses cannot change. The one exception is the next
+gateway call of a decision. Each gateway observation names its call in `Operation`, and
+only an observation with a new name can have a different deadline. A delayed observation can
 advance provisioning to execution only with a persisted child start before the
 original provisioning deadline and a bounded child deadline. The continuation
 validates its version, stage, activation identity, byte supplements and counters.
@@ -117,6 +121,17 @@ later observations select Lookup. A missing response, unknown observation, timeo
 or worker replacement never authorizes another Invoke. Cancellation fences late
 result delivery while retaining accounting. No provider SDK, arbitrary input
 materialization or credential exposure is added.
+
+The deadline has a different effect for the two types of gateway:
+
+- **Model gateway.** Its transport has an accounting lookup. The recipient gets one
+  event for each call, also for a call with no reply at its deadline
+  ([model-v1.md](model-v1.md#the-event-of-a-call)).
+- **Other gateways.** A result after the deadline is not delivered. If a worker stops
+  during a call and the lookup does not find the result, the agent becomes blocked.
+
+A worker with no free place also ends a call at its deadline, because the end needs only
+the database. The next call of the decision waits for a place.
 
 ## Evidence scope
 

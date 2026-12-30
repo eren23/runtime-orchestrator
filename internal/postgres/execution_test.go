@@ -477,7 +477,12 @@ func TestAutomaticRetryScope(t *testing.T) {
 			var s *Store
 			var a execution.Activation
 			if c == "oci" {
-				s, _, a, _ = runtimeInput(t)
+				// The step has an attempt. TestRetryOfAnAgentWithNoStartedStep has the other case.
+				var in program.Input
+				s, _, a, in = runtimeInput(t)
+				if _, _, e := s.RemoteStepProgress(ctx, a, in); e != nil {
+					t.Fatal(e)
+				}
 			} else {
 				s, _ = database(t)
 				a = activationFor(core.Scope{OrganizationID: "o", ExperimentID: "r"}, "a", 1)

@@ -30,13 +30,6 @@ func (s *Store) RetryAgent(ctx context.Context, k core.Scope, agent string, r ex
 		if e != nil {
 			return dbError(e)
 		}
-		var version string
-		if e = tx.QueryRow(ctx, `SELECT program_version FROM agent_states WHERE org=$1 AND run=$2 AND agent=$3`, k.OrganizationID, k.ExperimentID, agent).Scan(&version); e != nil {
-			return e
-		}
-		if program.IsOCI(version) {
-			return core.ErrDenied
-		}
 		var old, b []byte
 		e = tx.QueryRow(ctx, `SELECT request,receipt FROM execution_retries WHERE org=$1 AND run=$2 AND agent=$3 AND (operation=$4 OR idempotency=$5)`, k.OrganizationID, k.ExperimentID, agent, r.OperationID, r.IdempotencyKey).Scan(&old, &b)
 		if e == nil {
@@ -47,6 +40,14 @@ func (s *Store) RetryAgent(ctx context.Context, k core.Scope, agent string, r ex
 		}
 		if !errors.Is(e, pgx.ErrNoRows) {
 			return e
+		}
+		// A retry has a new decision ID, so it runs the current step again. A step in a sandbox must have no attempt then.
+		var started bool
+		if e = tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM runtime_attempts r JOIN agent_states a USING(org,run,agent) WHERE r.org=$1 AND r.run=$2 AND r.agent=$3 AND r.cursor=a.consumed_cursor)`, k.OrganizationID, k.ExperimentID, agent).Scan(&started); e != nil {
+			return e
+		}
+		if started {
+			return core.ErrDenied
 		}
 		if e = s.freshAuthority(ctx, tx, k, false); e != nil {
 			return e

@@ -45,8 +45,23 @@ var (
 // activity. Only a timer moves this clock.
 func mergeReads(t *testing.T, cp ProgressCheckpoint, results ...ScheduledResult) []time.Duration {
 	t.Helper()
+	at, err := mergePoll(t, cp, results...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(at) != len(results) {
+		t.Fatal("the workflow read", len(at), "of", len(results), "results")
+	}
+	return at
+}
+
+func mergePoll(t *testing.T, cp ProgressCheckpoint, results ...ScheduledResult) ([]time.Duration, error) {
+	t.Helper()
 	var suite testsuite.WorkflowTestSuite
-	e := suite.NewTestWorkflowEnvironment()
+	return mergePollIn(suite.NewTestWorkflowEnvironment(), cp, results...)
+}
+
+func mergePollIn(e *testsuite.TestWorkflowEnvironment, cp ProgressCheckpoint, results ...ScheduledResult) ([]time.Duration, error) {
 	e.SetStartTime(mergeOrigin)
 	e.RegisterActivity(&Activities{})
 	var at []time.Duration
@@ -66,13 +81,7 @@ func mergeReads(t *testing.T, cp ProgressCheckpoint, results ...ScheduledResult)
 		observations := 0
 		return pollScheduled(ctx, name, arg, progressActivation(), &cp, &observations)
 	})
-	if err := e.GetWorkflowError(); err != nil {
-		t.Fatal(err)
-	}
-	if len(at) != len(results) {
-		t.Fatal("the workflow read", len(at), "of", len(results), "results")
-	}
-	return at
+	return at, e.GetWorkflowError()
 }
 
 func decideAt(ms ...int) []time.Duration {

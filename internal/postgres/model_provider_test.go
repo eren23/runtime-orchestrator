@@ -403,11 +403,11 @@ func TestModelProviderRejectsOverridesBeforeCount(t *testing.T) {
 
 var _ integration.AccountingTransport = (*modelProtocol)(nil)
 
-// Fault: useful authority expires before the paid result can be collected.
+// Fault: the deadline is over before a worker can collect the paid result.
 // Witness: adapter requests, proposed action, recipient inbox and SQL budget.
-// Verdict: accounting settles 467 micro-USD, quarantines the result and cannot
-// redeliver it. OpenRouter reads cost by generation ID; it has no cancel endpoint.
-func TestModelUsefulDeadlineAccountingQuarantinesLateResult(t *testing.T) {
+// Verdict: accounting settles 467 micro-USD and delivers what the ledger knows, one
+// time. OpenRouter reads cost by generation ID; it has no cancel endpoint.
+func TestModelAccountingAfterTheDeadlineDeliversOnce(t *testing.T) {
 	eachModelAdapter(t, func(t *testing.T, m *modelScenario) {
 		s, _ := database(t)
 		ctx, stop := context.WithTimeout(context.Background(), 5*time.Second)
@@ -445,7 +445,18 @@ func TestModelUsefulDeadlineAccountingQuarantinesLateResult(t *testing.T) {
 		if readErr != nil {
 			t.Fatal(readErr)
 		}
-		if state != "fenced" || reason != "gateway_result_quarantined" || inbox != 0 || x.Used.Micros != 467 || x.Used.Tokens != 130 || x.Reserved.Micros != m.countAllowance() {
+		event, why := `{"disposition":"completed","text":"answer"}`, ""
+		if m.openrouter {
+			event, why = lostEvent, "reply_lost"
+		}
+		var raw []byte
+		if e := s.pool.QueryRow(ctx, `SELECT request FROM agent_inbox WHERE agent='b'`).Scan(&raw); e != nil {
+			t.Fatal(e)
+		}
+		if sub, e := decodeSubmission(raw); e != nil || string(sub.Data) != event {
+			t.Fatal(sub, e)
+		}
+		if state != "delivered" || reason != why || inbox != 1 || x.Used.Micros != 467 || x.Used.Tokens != 130 || x.Reserved.Micros != m.countAllowance() {
 			t.Fatal(state, reason, inbox, x)
 		}
 		if m.seen() != m.want("count", "create", "cancel") {

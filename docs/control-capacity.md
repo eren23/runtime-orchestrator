@@ -77,7 +77,8 @@ control queue, workflow type and original memo.
 A process-wide nonblocking gate limits execution/gateway work to four activities
 per organization, including already-active retained workflows. Denial performs
 only a bounded read of existing run/step/operation authority and returns promptly;
-it never waits for a tenant permit inside an execution slot. New scheduled
+it never waits for a tenant permit inside an execution slot. One denial takes some
+seconds: it ends a gateway call that is at its deadline. New scheduled
 activities return a successful busy envelope. The workflow waits on a durable
 one-second timer, bounded by the original persisted run/step grant and any
 accepted useful phase deadline. There is no hidden five-minute scheduling cap.

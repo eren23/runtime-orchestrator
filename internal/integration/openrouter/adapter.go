@@ -381,6 +381,10 @@ func (a *Adapter) ReconcileAccounting(ctx context.Context, q runtimewire.Gateway
 	ctx, stop := integration.Bound(ctx, q, false)
 	defer stop()
 	op, e := a.ledger.ReadModel(ctx, q, a.digest)
+	if errors.Is(e, core.ErrNotFound) && !time.Now().Before(*q.Deadline) {
+		// The process stopped before the first ledger write. No operation can begin after the deadline.
+		op, e = a.ledger.RejectModel(ctx, q, a.admission(), integration.Terminal(q, "", "rejected", "preflight_abandoned", "", integration.Usage{}))
+	}
 	if e != nil {
 		return none, e
 	}

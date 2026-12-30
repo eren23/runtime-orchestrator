@@ -7,6 +7,7 @@ import (
 	"errors"
 	"github.com/eren23/runtime-orchestrator/internal/core"
 	"github.com/eren23/runtime-orchestrator/internal/execution"
+	"github.com/eren23/runtime-orchestrator/internal/integration"
 	"github.com/eren23/runtime-orchestrator/internal/program"
 	"github.com/eren23/runtime-orchestrator/internal/runtimewire"
 	"github.com/jackc/pgx/v5"
@@ -86,15 +87,8 @@ func (s *Store) gatewayAuthority(ctx context.Context, tx pgx.Tx, x core.Experime
 	if state == "closed" || state == "blocked" {
 		return core.ErrDenied
 	}
-	if e := s.actionAuthority(ctx, tx, a.Scope, a.AgentID, p.ID); e != nil {
+	if e := s.gatewayRoute(ctx, tx, a.Scope, a.AgentID, p); e != nil {
 		return e
-	}
-	policy, e := agentPolicy(ctx, tx, a.Scope, a.AgentID)
-	if e != nil {
-		return e
-	}
-	if !policy.Allows("gateway", p.Gateway.Target) || !policy.Allows("message", p.Recipient) {
-		return core.ErrDenied
 	}
 	var raw []byte
 	var status, decision string
@@ -120,6 +114,21 @@ func (s *Store) gatewayAuthority(ctx context.Context, tx pgx.Tx, x core.Experime
 	}
 	return nil
 }
+
+// gatewayRoute says that the agent may still use the gateway and that the recipient may get the result.
+func (s *Store) gatewayRoute(ctx context.Context, tx pgx.Tx, k core.Scope, agent string, p program.Action) error {
+	if e := s.actionAuthority(ctx, tx, k, agent, p.ID); e != nil {
+		return e
+	}
+	policy, e := agentPolicy(ctx, tx, k, agent)
+	if e != nil {
+		return e
+	}
+	if !policy.Allows("gateway", p.Gateway.Target) || !policy.Allows("message", p.Recipient) {
+		return core.ErrDenied
+	}
+	return nil
+}
 func (s *Store) dispatchGateway(ctx context.Context, a execution.Activation, p program.Action) (bool, error) {
 	cfg, e := s.gatewayConfig(a.Scope, p.Gateway)
 	if e != nil {
@@ -132,6 +141,7 @@ func (s *Store) dispatchGateway(ctx context.Context, a execution.Activation, p p
 	if e != nil {
 		return false, e
 	}
+	_, model := cfg.Transport.(integration.AccountingTransport)
 	won := false
 	if resultBytes == nil {
 		if state == "reserved" {
@@ -180,6 +190,16 @@ func (s *Store) dispatchGateway(ctx context.Context, a execution.Activation, p p
 		var result runtimewire.GatewayResult
 		if a.ProgressVersion == 1 {
 			result, e = gatewayProgressCall(ctx, cfg, request, won)
+			var open *runtimewire.ProgressError
+			if model && errors.As(e, &open) {
+				result, e = s.modelOutcome(ctx, cfg, request, open)
+			}
+			if errors.Is(e, errReplyLost) {
+				return false, s.deliverLostReply(ctx, request, cfg.ConfigurationDigest)
+			}
+			if errors.As(e, &open) {
+				open.Progress.Operation = request.Key
+			}
 		} else if won {
 			result, e = cfg.Transport.Invoke(ctx, request)
 		} else if cfg.Reconcile {
@@ -220,60 +240,17 @@ func (s *Store) dispatchGateway(ctx context.Context, a execution.Activation, p p
 		return false, e
 	}
 	e = s.shared(ctx, a.Scope, func(tx pgx.Tx, x core.Experiment) error {
-		// Recipient locking follows local message dispatch's sorted lock order.
-		rows, e := tx.Query(ctx, `SELECT agent FROM agent_states WHERE org=$1 AND run=$2 AND (agent=$3 OR agent=$4) ORDER BY agent COLLATE "C" FOR UPDATE`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.Recipient)
-		if e != nil {
-			return e
+		if model {
+			return s.deliverModel(ctx, tx, x, request, result.Response)
 		}
-		for rows.Next() {
-		}
-		e = rows.Err()
-		rows.Close()
-		if e != nil {
-			return e
-		}
-		var status string
-		if e = tx.QueryRow(ctx, `SELECT state FROM proposed_actions WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID).Scan(&status); e != nil {
-			return e
-		}
-		if status != "pending" {
-			return nil
-		}
-		if request.Deadline != nil && !time.Now().Before(*request.Deadline) {
-			e = core.ErrDenied
-		} else {
-			e = s.gatewayAuthority(ctx, tx, x, a, p)
-		}
-		if e != nil {
-			if errors.Is(e, core.ErrDenied) || errors.Is(e, core.ErrConflict) {
-				_, e = tx.Exec(ctx, `UPDATE proposed_actions SET state='fenced',reason='gateway_result_quarantined' WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID)
-				return e
+		return s.deliverGateway(ctx, tx, x, request, result.Response, func(p program.Action) error {
+			if request.Deadline != nil && !time.Now().Before(*request.Deadline) {
+				return core.ErrDenied
 			}
-			return e
-		}
-		// Delivery is bounded by the recipient's version. The verified full
-		// response and paid usage above remain immutable in gateway_attempts;
-		// an inline mismatch never turns known work into unknown/recreated work.
-		response, reason := result.Response, ""
-		var recipientVersion string
-		if e = tx.QueryRow(ctx, `SELECT program_version FROM agent_states WHERE org=$1 AND run=$2 AND agent=$3`, a.Scope.OrganizationID, a.Scope.ExperimentID, p.Recipient).Scan(&recipientVersion); e != nil {
-			return dbError(e)
-		}
-		if recipientVersion == "oci-step/v2" && len(response) > program.MaxEventV2 {
-			reason = "observation_too_large"
-			response, _ = json.Marshal(struct {
-				Version        int    `json:"version"`
-				Status         string `json:"status"`
-				ResponseDigest string `json:"response_digest"`
-				ResponseBytes  int    `json:"response_bytes"`
-			}{2, reason, result.ResponseDigest, len(result.Response)})
-		}
-		sub := execution.Submission{Version: 1, EventID: p.ID, ExpectedRevision: x.Revision, Kind: "gateway_result", Data: response}
-		if _, e = s.appendInput(ctx, tx, a.Scope, p.Recipient, sub, x, true, ""); e != nil {
-			return e
-		}
-		_, e = tx.Exec(ctx, `UPDATE proposed_actions SET state='delivered',reason=CASE WHEN $5<>'' THEN $5 ELSE reason END WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID, reason)
-		return e
+			live := x
+			live.Paused = false // A pause stops new calls. It does not stop the result of a call that is over.
+			return s.gatewayAuthority(ctx, tx, live, a, p)
+		})
 	})
 	if e == nil {
 		_, e = s.pool.Exec(ctx, `DELETE FROM model_reconcile_schedule q USING model_operations o WHERE q.org=$1 AND q.run=$2 AND q.operation=$3 AND o.org=q.org AND o.run=q.run AND o.operation=q.operation AND o.state='terminal'`, a.Scope.OrganizationID, a.Scope.ExperimentID, request.Key)
@@ -354,4 +331,56 @@ func (s *Store) reserveGateway(ctx context.Context, a execution.Activation, p pr
 		return e
 	})
 	return request, resultBytes, state, e
+}
+
+// releaseUnsent ends each gateway call of a cancelled run that a crash left before its request, at no cost. A request needs
+// the step from reserved to dispatched, and a model call also needs its ledger row. A cancelled run refuses these two
+// writes. A restored database can have lost them, so a call with no authority stays held. It also ends each pending
+// action of an agent whose activation did not end: the activation is blocked, and no worker ends the action after the
+// cancel. The caller refuses the close of a run with no cancel, with a worker or with a call that has no known end, and that
+// also undoes these changes.
+func (s *Store) releaseUnsent(ctx context.Context, tx pgx.Tx, k core.Scope, x *core.Experiment) error {
+	rows, e := tx.Query(ctx, `SELECT g.request,g.state='reserved',COALESCE((SELECT t.configuration FROM execution_gateway_targets t WHERE t.target=convert_from(g.request,'UTF8')::jsonb->'Proposal'->>'target_id'),'{}') FROM gateway_attempts g WHERE g.org=$1 AND g.run=$2 AND (g.state='reserved' OR g.state='dispatched' AND NOT EXISTS(SELECT 1 FROM model_operations o WHERE o.org=g.org AND o.run=g.run AND o.operation='gateway-'||g.action))`, k.OrganizationID, k.ExperimentID)
+	if e != nil {
+		return e
+	}
+	type attempt struct {
+		Request       []byte
+		Reserved      bool
+		Configuration []byte
+	}
+	attempts, e := pgx.CollectRows(rows, pgx.RowToStructByPos[attempt])
+	if e != nil {
+		return e
+	}
+	for _, a := range attempts {
+		var q runtimewire.GatewayRequest
+		var cfg runtimewire.GatewayConfig
+		if json.Unmarshal(a.Request, &q) != nil || json.Unmarshal(a.Configuration, &cfg) != nil {
+			return core.ErrInvalid
+		}
+		if !a.Reserved && cfg.ConfigurationDigest == "" {
+			continue // A tool has no ledger, so nobody knows if the request left.
+		}
+		if e = s.actionAuthority(ctx, tx, k, q.Agent, q.Action); errors.Is(e, core.ErrDenied) {
+			continue
+		} else if e != nil {
+			return e
+		}
+		v, e := effectRow(tx.QueryRow(ctx, "SELECT "+effectFields+" FROM effects WHERE org=$1 AND run=$2 AND operation=$3", k.OrganizationID, k.ExperimentID, q.Key))
+		if e != nil {
+			return e
+		}
+		if e = releaseEffect(ctx, tx, k, q.Key, v); e != nil {
+			return e
+		}
+		x.Reserved.Tokens -= v.Request.Maximum.Tokens
+		x.Reserved.Micros -= v.Request.Maximum.Micros
+		result, _ := json.Marshal(integration.Terminal(q, "", "rejected", "cancelled", "", integration.Usage{}).Result)
+		if _, e = tx.Exec(ctx, `UPDATE gateway_attempts SET state='result',result=$5 WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, k.OrganizationID, k.ExperimentID, q.Agent, q.Action, result); e != nil {
+			return e
+		}
+	}
+	_, e = tx.Exec(ctx, `UPDATE proposed_actions p SET state='fenced',reason='cancelled' FROM agent_states a WHERE p.org=$1 AND p.run=$2 AND p.state='pending' AND a.org=p.org AND a.run=p.run AND a.agent=p.agent AND a.active_generation IS NOT NULL`, k.OrganizationID, k.ExperimentID)
+	return e
 }

@@ -8,6 +8,7 @@ import (
 	"github.com/eren23/runtime-orchestrator/internal/recovery"
 	"github.com/jackc/pgx/v5"
 	"math"
+	"math/rand/v2"
 	urlpkg "net/url"
 	"os"
 	"sync"
@@ -18,6 +19,9 @@ import (
 
 func database(t *testing.T) (*Store, string) { return databaseAtStage(t, nil) }
 
+// The schemas of all tests have more than 100,000 files. While a slow disk writes them, a CREATE or a DROP can take many seconds.
+const fixtureWait = 2 * time.Minute
+
 // The stage callback exists only in this test fixture to exercise abrupt setup exits.
 func databaseAtStage(t *testing.T, stage func(string, *pgx.Conn, string, *Store)) (*Store, string) {
 	t.Helper()
@@ -25,14 +29,14 @@ func databaseAtStage(t *testing.T, stage func(string, *pgx.Conn, string, *Store)
 	if url == "" {
 		t.Skip("ORCHESTRATOR_TEST_POSTGRES_URL absent: real PostgreSQL not verified")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), fixtureWait)
 	t.Cleanup(cancel)
 	conn, e := pgx.Connect(ctx, url)
 	if e != nil {
 		t.Fatal(e)
 	}
 	t.Cleanup(func() {
-		cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 5*time.Second)
+		cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), fixtureWait)
 		defer cleanupCancel()
 		if e := conn.Close(cleanupCtx); e != nil {
 			t.Error(e)
@@ -41,12 +45,12 @@ func databaseAtStage(t *testing.T, stage func(string, *pgx.Conn, string, *Store)
 	if stage != nil {
 		stage("connected", conn, "", nil)
 	}
-	schema := fmt.Sprintf("test_%d", time.Now().UnixNano())
+	schema := fmt.Sprintf("test_%d_%d", time.Now().UnixNano(), rand.Uint32()) // Parallel tests can read the same time.
 	if _, e = conn.Exec(ctx, "CREATE SCHEMA "+pgx.Identifier{schema}.Sanitize()); e != nil {
 		t.Fatal(e)
 	}
 	t.Cleanup(func() {
-		cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 5*time.Second)
+		cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), fixtureWait)
 		defer cleanupCancel()
 		if _, e := conn.Exec(cleanupCtx, "DROP SCHEMA "+pgx.Identifier{schema}.Sanitize()+" CASCADE"); e != nil {
 			t.Error(e)

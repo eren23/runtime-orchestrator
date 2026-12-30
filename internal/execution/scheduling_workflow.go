@@ -84,12 +84,13 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 			return workflow.NewContinueAsNewError(ctx, AgentActivationScheduled, a, cp)
 		}
 		var result ScheduledResult
+		asked := workflow.Now(ctx)
 		if err := workflow.ExecuteActivity(ctx, name, arg).Get(ctx, &result); err != nil {
 			return err
 		}
 		*observations++
 		if result.Busy != nil {
-			if err := waitForCapacity(ctx, cp, *result.Busy); err != nil {
+			if err := waitForCapacity(ctx, cp, *result.Busy, asked); err != nil {
 				return err
 			}
 			continue
@@ -116,7 +117,12 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 			}
 			if same {
 				if !p.Deadline.Equal(saved.Deadline) || !p.StartedAt.Equal(saved.StartedAt) {
-					return core.ErrConflict
+					// Only the next call of the decision has a different deadline. A history from before the marker ends
+					// here also for the next call.
+					if cp.Stage != "dispatch" || p.Operation == "" || p.Operation == saved.Operation || workflow.GetVersion(ctx, "scheduled-dispatch-next-call", workflow.DefaultVersion, 1) == workflow.DefaultVersion {
+						return core.ErrConflict
+					}
+					*saved = ProgressPoll{}
 				}
 			} else if saved.Phase != "provisioning" || p.Phase != "execution" || p.StartedAt.IsZero() || !p.StartedAt.Before(saved.Deadline) {
 				return core.ErrConflict
@@ -128,6 +134,7 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 		saved.Deadline = p.Deadline
 		saved.Phase = p.Phase
 		saved.StartedAt = p.StartedAt
+		saved.Operation = p.Operation
 		if p.State == runtimewire.Unknown {
 			saved.UnknownCount++
 			if saved.UnknownCount >= 8 {
@@ -136,6 +143,9 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 		}
 		remaining := saved.Deadline.Sub(workflow.Now(ctx))
 		if remaining <= 0 {
+			if lateResult(ctx, cp, asked, saved.Deadline) {
+				continue
+			}
 			return temporal.NewNonRetryableApplicationError("operation deadline; ownership held", "progress_deadline", nil)
 		}
 		// Old histories skipped this timer after a full wait for readiness.
@@ -167,7 +177,14 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 		}
 	}
 }
-func waitForCapacity(ctx workflow.Context, cp *ProgressCheckpoint, busy SchedulingWait) error {
+
+// lateResult says that the deadline passed after the question, so the result is old. This happens when a worker dies
+// after its activity: the next worker gets the workflow 10 s later. The store ends each call at its deadline, so one more
+// look finds the end of the call. A step in a sandbox has no such end. A history from before the marker ends here.
+func lateResult(ctx workflow.Context, cp *ProgressCheckpoint, asked, deadline time.Time) bool {
+	return cp.Stage == "dispatch" && asked.Before(deadline) && workflow.GetVersion(ctx, "scheduled-dispatch-next-call", workflow.DefaultVersion, 1) != workflow.DefaultVersion
+}
+func waitForCapacity(ctx workflow.Context, cp *ProgressCheckpoint, busy SchedulingWait, asked time.Time) error {
 	now := workflow.Now(ctx)
 	if busy.Deadline.IsZero() {
 		return core.ErrInvalid
@@ -182,6 +199,11 @@ func waitForCapacity(ctx workflow.Context, cp *ProgressCheckpoint, busy Scheduli
 	}
 	remaining := cp.Wait.Deadline.Sub(now)
 	if remaining <= 0 {
+		// The call of the last observation can be over. The store gives the deadline of the next action then.
+		if lateResult(ctx, cp, asked, busy.Deadline) {
+			cp.Wait, cp.Poll = nil, ProgressPoll{}
+			return nil
+		}
 		return temporal.NewNonRetryableApplicationError("scheduling grant expired; ownership held", "scheduling_deadline", nil)
 	}
 	delay := time.Second

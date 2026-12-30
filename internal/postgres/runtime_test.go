@@ -267,8 +267,14 @@ func TestRuntimeResultDurableBeforeDecisionAndNoFreshRetry(t *testing.T) {
 	if e = s.BlockActivation(ctx, a, "progression_failed"); e != nil {
 		t.Fatal(e)
 	}
-	if _, e = s.RetryAgent(ctx, k, "a", execution.Retry{Version: 1, OperationID: "retry", IdempotencyKey: "retry", ExpectedRevision: 1, ExpectedGeneration: 1}); !errors.Is(e, core.ErrDenied) {
-		t.Fatal("generic retry admitted fresh OCI", e)
+	// The decision of the step is in the journal, so the retry goes on after it and has no step to run.
+	if _, e = s.RetryAgent(ctx, k, "a", execution.Retry{Version: 1, OperationID: "retry", IdempotencyKey: "retry", ExpectedRevision: 1, ExpectedGeneration: 1}); e != nil {
+		t.Fatal(e)
+	}
+	a.Generation = 2
+	a.Seal()
+	if n, e := s.NextInput(ctx, a); e != nil || !n.Closed || p.creates != 1 || p.launch.calls != 1 {
+		t.Fatal("the retry ran the paid step again", n, e, p.creates, p.launch.calls)
 	}
 	p.live = false
 	if e = s.ReconcileRuntimeCleanup(ctx, k, "a", n.Input.DecisionID); e != nil {

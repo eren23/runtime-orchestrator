@@ -191,6 +191,6 @@ func holdActivation(ctx context.Context, tx pgx.Tx, a execution.Activation) erro
 	if _, e := tx.Exec(ctx, `INSERT INTO agent_wakeups(org,run,agent,activation,cell_id,routing_generation) VALUES($1,$2,$3,$4,$5,$6)`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, next.Generation, a.CellID, a.RoutingGeneration); e != nil {
 		return e
 	}
-	_, e := tx.Exec(ctx, `UPDATE agent_states SET active_generation=$4,activation_generation=$4,activation_counter=$4,status='held',reason='paused' WHERE org=$1 AND run=$2 AND agent=$3`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, next.Generation)
+	_, e := tx.Exec(ctx, `UPDATE agent_states SET active_generation=$4,activation_generation=$4,activation_counter=$4,status=CASE WHEN status='finished' THEN status ELSE 'held' END,reason=CASE WHEN status='finished' THEN reason ELSE 'paused' END WHERE org=$1 AND run=$2 AND agent=$3`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, next.Generation)
 	return e
 }

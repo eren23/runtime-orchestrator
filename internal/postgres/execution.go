@@ -181,7 +181,8 @@ func (s *Store) appendInput(ctx context.Context, tx pgx.Tx, k core.Scope, agent 
 	if x.Revision != r.ExpectedRevision {
 		return receipt, core.ErrConflict
 	}
-	if status == "finished" || status == "exhausted" || status == "blocked" {
+	// A blocked agent can get a retry, so the result of a gateway call waits in its inbox. The agent stays blocked.
+	if status == "finished" || status == "exhausted" || status == "blocked" && !(internal && r.Kind == "gateway_result") {
 		return receipt, core.ErrDenied
 	}
 	l, deadline, now, e := limits(ctx, tx, k)
@@ -217,6 +218,6 @@ func (s *Store) appendInput(ctx context.Context, tx pgx.Tx, k core.Scope, agent 
 	if _, e = tx.Exec(ctx, `INSERT INTO inbox_acceptance(org,run,agent,sequence,deadline) VALUES($1,$2,$3,$4,$5)`, k.OrganizationID, k.ExperimentID, agent, seq, deadline); e != nil {
 		return receipt, e
 	}
-	_, e = tx.Exec(ctx, `UPDATE agent_states SET next_sequence=next_sequence+1,activation_counter=$4,activation_generation=$4,active_generation=$4,status=CASE WHEN $5 THEN 'held' ELSE 'active' END,reason=CASE WHEN $5 THEN 'paused' ELSE '' END WHERE org=$1 AND run=$2 AND agent=$3`, k.OrganizationID, k.ExperimentID, agent, active, x.Paused)
+	_, e = tx.Exec(ctx, `UPDATE agent_states SET next_sequence=next_sequence+1,activation_counter=$4,activation_generation=$4,active_generation=$4,status=CASE WHEN status IN ('blocked','active') THEN status WHEN $5 THEN 'held' ELSE 'active' END,reason=CASE WHEN status IN ('blocked','active') THEN reason WHEN $5 THEN 'paused' ELSE '' END WHERE org=$1 AND run=$2 AND agent=$3`, k.OrganizationID, k.ExperimentID, agent, active, x.Paused)
 	return receipt, e
 }
