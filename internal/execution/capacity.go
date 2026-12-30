@@ -67,7 +67,7 @@ func (a *Activities) ExecutionDispatchScheduled(ctx context.Context, in Activati
 }
 
 // dispatchBusy ends a gateway call that is at its deadline. The workflow gives a wait for a place no time after the
-// deadline of a call, and the end of a call needs only the database. All other work waits for a place.
+// deadline of a call, and the end of a call needs only the database and one short lookup. All other work waits for a place.
 func (a *Activities) dispatchBusy(ctx context.Context, in Activation, busy *SchedulingWait) (ScheduledResult, error) {
 	s, ok := a.Store.(interface {
 		EndOverdueCall(context.Context, Activation) (runtimewire.Progress, bool, error)

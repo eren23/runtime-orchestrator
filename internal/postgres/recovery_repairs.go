@@ -157,5 +157,39 @@ func (s *Store) settleModelMaximum(ctx context.Context, tx pgx.Tx, x core.Experi
 	if e = settleEffect(ctx, tx, c.Scope, c.Attempt, v, core.Succeeded, terminal.Usage.Budget()); e != nil {
 		return e
 	}
-	return s.closeModelAccounting(ctx, tx, x, q, terminal.Result)
+	return s.closeAccounting(ctx, tx, x, q, terminal.Result)
+}
+
+// toolMaximum is the response of a tool call that an operator settled.
+var toolMaximum = []byte(`{"disposition":"gateway_reserved_maximum"}`)
+
+// settleToolMaximum ends a sent tool call that has no result 10 s after its deadline. An activity has 10 s, so the last
+// lookup is usually over by then. Nobody knows what the tool did, and a result that comes later is a conflict. The full
+// reservation is the recorded cost, never zero. A model call is refused: its ledger knows more. A call to a target that is
+// not in the catalog is refused also.
+func (s *Store) settleToolMaximum(ctx context.Context, tx pgx.Tx, x core.Experiment, c recovery.Command, proof recovery.Evidence, now time.Time) error {
+	if c.Allowance != 0 || c.ID != "" || !program.SafeID(c.Agent) {
+		return core.ErrInvalid
+	}
+	var raw []byte
+	var state string
+	var tool bool
+	if e := tx.QueryRow(ctx, `SELECT a.request,a.state,EXISTS(SELECT 1 FROM execution_gateway_targets t WHERE t.target=convert_from(a.request,'UTF8')::jsonb->'Proposal'->>'target_id' AND NOT convert_from(t.configuration,'UTF8')::jsonb ? 'ConfigurationDigest') FROM gateway_attempts a WHERE a.org=$1 AND a.run=$2 AND 'gateway-'||a.action=$3 FOR UPDATE OF a`, c.Scope.OrganizationID, c.Scope.ExperimentID, c.Attempt).Scan(&raw, &state, &tool); e != nil {
+		return dbError(e)
+	}
+	var q runtimewire.GatewayRequest
+	if json.Unmarshal(raw, &q) != nil || q.Agent != c.Agent || q.Key != c.Attempt || q.Scope != c.Scope || state == c.ExpectedState && program.Digest(raw) != proof.Digest {
+		return core.ErrConflict
+	}
+	if !tool || state != "dispatched" || state != c.ExpectedState || q.Deadline == nil || now.Before(q.Deadline.Add(10*time.Second)) {
+		return core.ErrDenied
+	}
+	v, e := effectRow(tx.QueryRow(ctx, "SELECT "+effectFields+" FROM effects WHERE org=$1 AND run=$2 AND operation=$3", c.Scope.OrganizationID, c.Scope.ExperimentID, c.Attempt))
+	if e != nil {
+		return e
+	}
+	if e = settleEffect(ctx, tx, c.Scope, c.Attempt, v, core.Succeeded, v.Request.Maximum); e != nil {
+		return e
+	}
+	return s.closeAccounting(ctx, tx, x, q, runtimewire.GatewayResult{Key: q.Key, Digest: q.Digest, Response: toolMaximum, ResponseDigest: program.Digest(toolMaximum), Usage: v.Request.Maximum})
 }

@@ -28,6 +28,7 @@ type configuredPool struct {
 type configuredGateway struct {
 	OpenRouter                    *openrouter.Config `json:",omitempty"`
 	ProgressVersion               int                `json:",omitempty"`
+	DeadlineSeconds               int                `json:",omitempty"` // The time limit of each call to a tool.
 	ID, Revision, URL, Credential string
 	Organizations                 []string
 	Maximum                       core.Budget

@@ -56,6 +56,30 @@ func TestProgressConfigurationNegotiatesGatewayTransport(t *testing.T) {
 	}
 }
 
+// Intent: a tool can have its own time limit in the runtime file, and a model has the time of its adapter only.
+// Fault: a time limit on a model gateway. Witness: the configuration that the store gets.
+// Verdict: the tool keeps its limit in the two roles, and the model gateway is refused.
+func TestTimeLimitOfATool(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "runtime.json")
+	if e := os.WriteFile(path, []byte(`{"Version":1,"Mode":"production","CatalogOnly":true,"Pools":[{}],"Gateways":[{"ID":"tool","Revision":"r1","ProgressVersion":1,"DeadlineSeconds":30}]}`), 0600); e != nil {
+		t.Fatal(e)
+	}
+	got, e := loadRuntime(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, transport := range []runtimewire.GatewayTransport{catalogGateway{}, runtimewire.GatewayHTTP{}} {
+		if cfg := gatewayConfiguration(got.Gateways[0], transport); cfg.DeadlineSeconds != 30 {
+			t.Fatal(cfg)
+		}
+	}
+	c := openrouter.Config{Model: "qwen/qwen3.8-27b", Revision: "prices-2026-11-13", Provider: "novita", Reasoning: "none", Limits: integration.Limits{Calls: 8, Input: 24000, Output: 12000, Micros: 320000}, Prices: openrouter.Prices{Input: 150000, Output: 1880000}, MaxOutputTokens: 2048, UsefulSeconds: 60}
+	g := configuredGateway{ID: "model-mid", Revision: "r1", ProgressVersion: 1, Reconcile: true, Maximum: core.Budget{Tokens: 36000, Micros: 50000}, OpenRouter: &c, DeadlineSeconds: 30}
+	if _, e = configuredModelGateway(g, nil, true); !errors.Is(e, core.ErrInvalid) {
+		t.Fatal("a model gateway got a second time limit", e)
+	}
+}
+
 func TestOpenRouterConfigurationCatalogAndCredentialSeparation(t *testing.T) {
 	c := openrouter.Config{Model: "qwen/qwen3.8-27b", Revision: "prices-2026-11-13", Provider: "novita", Reasoning: "none", Limits: integration.Limits{Calls: 8, Input: 24000, Output: 12000, Micros: 320000}, Prices: openrouter.Prices{Input: 150000, Output: 1880000}, MaxOutputTokens: 2048, UsefulSeconds: 60}
 	g := configuredGateway{ID: "model-mid", Revision: "r1", ProgressVersion: 1, Reconcile: true, Maximum: core.Budget{Tokens: 36000, Micros: 50000}, OpenRouter: &c}

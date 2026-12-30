@@ -2,32 +2,39 @@ package postgres
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"github.com/eren23/runtime-orchestrator/internal/core"
 	"github.com/eren23/runtime-orchestrator/internal/execution"
+	"github.com/eren23/runtime-orchestrator/internal/program"
 	"github.com/eren23/runtime-orchestrator/internal/runtimewire"
 	"github.com/jackc/pgx/v5"
 	"time"
 )
 
+// gatewayProgressCall makes one observation of a call before its deadline.
+func gatewayProgressCall(ctx context.Context, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest, invoke bool) (runtimewire.GatewayResult, error) {
+	if q.Deadline == nil {
+		return runtimewire.GatewayResult{}, core.ErrDenied
+	}
+	if !time.Now().Before(*q.Deadline) {
+		return runtimewire.GatewayResult{}, &runtimewire.ProgressError{Progress: runtimewire.Progress{Version: 1, State: runtimewire.Failed, Phase: "gateway", Deadline: *q.Deadline}}
+	}
+	ctx, cancel := context.WithDeadline(ctx, *q.Deadline)
+	defer cancel()
+	return observeGateway(ctx, cfg, q, invoke)
+}
+
 // Gateway transports receive at most five seconds per observation, including
 // custom operator transports. Only the original dispatch CAS can select Invoke.
-func gatewayProgressCall(ctx context.Context, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest, invoke bool) (runtimewire.GatewayResult, error) {
+func observeGateway(ctx context.Context, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest, invoke bool) (runtimewire.GatewayResult, error) {
 	var result runtimewire.GatewayResult
 	transport, ok := cfg.Transport.(runtimewire.GatewayProgressTransport)
-	if !ok || cfg.ProgressVersion != 1 || q.ProgressVersion != 1 || q.Deadline == nil {
+	if !ok || cfg.ProgressVersion != 1 || q.ProgressVersion != 1 {
 		return result, core.ErrDenied
 	}
 	progress := runtimewire.Progress{Version: 1, State: runtimewire.Unknown, Phase: "gateway", Deadline: *q.Deadline}
-	if !time.Now().Before(*q.Deadline) {
-		progress.State = runtimewire.Failed
-		return result, &runtimewire.ProgressError{Progress: progress}
-	}
-	deadline := time.Now().Add(5 * time.Second)
-	if q.Deadline.Before(deadline) {
-		deadline = *q.Deadline
-	}
-	ctx, cancel := context.WithDeadline(ctx, deadline)
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	var observed runtimewire.GatewayProgress
 	var err error
@@ -53,9 +60,18 @@ func gatewayProgressCall(ctx context.Context, cfg runtimewire.GatewayConfig, q r
 	if observed.Progress.State != runtimewire.Completed {
 		return result, &runtimewire.ProgressError{Progress: observed.Progress}
 	}
-	return observed.Result, nil
+	return observed.Result, validResult(q, observed.Result)
+}
+
+// validResult says that the result belongs to the request and stays in its limits.
+func validResult(q runtimewire.GatewayRequest, r runtimewire.GatewayResult) error {
+	if r.Key != q.Key || r.Digest != q.Digest || len(r.Response) > 16384 || !json.Valid(r.Response) || program.Digest(r.Response) != r.ResponseDigest || !validBudget(r.Usage) || r.Usage.Tokens > q.Proposal.Maximum.Tokens || r.Usage.Micros > q.Proposal.Maximum.Micros {
+		return core.ErrInvalid
+	}
+	return nil
 }
 func (s *Store) DispatchActionProgress(ctx context.Context, a execution.Activation) (runtimewire.Progress, error) {
+	start := time.Now()
 	done := runtimewire.Progress{Version: 1, State: runtimewire.Completed}
 	if a.ProgressVersion != 1 || a.Validate() != nil {
 		return done, core.ErrInvalid
@@ -67,6 +83,13 @@ func (s *Store) DispatchActionProgress(ctx context.Context, a execution.Activati
 		return done, err
 	}
 	for i := 0; i < 33; i++ {
+		if time.Since(start) > 4*time.Second {
+			// The activity has 10 s, and the next observation can need 5 s. After the time of the step, no request can
+			// leave, so the loop goes on and ends the actions.
+			if p, err := s.nextAction(ctx, a); err != nil || time.Now().Before(p.Deadline) {
+				return p, err
+			}
+		}
 		empty, err := s.DispatchAction(ctx, a)
 		var pending *runtimewire.ProgressError
 		if errors.As(err, &pending) {

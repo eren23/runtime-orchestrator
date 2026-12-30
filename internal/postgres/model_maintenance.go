@@ -59,19 +59,19 @@ func (s *Store) DrainModelAccounting(ctx context.Context) error {
 		return e
 	}
 	return s.mutate(ctx, q.Scope, func(tx pgx.Tx, x core.Experiment) error {
-		return s.closeModelAccounting(ctx, tx, x, q, result)
+		return s.closeAccounting(ctx, tx, x, q, result)
 	})
 }
 
-// closeModelAccounting keeps the accounting result of an operation, ends its action if it is still pending, and removes
+// closeAccounting keeps the accounting result of an operation, ends its action if it is still pending, and removes
 // its schedule, in the transaction of the caller. An action that the worker ended keeps its end.
-// The operator settlement of recovery_repairs.go uses it too.
-func (s *Store) closeModelAccounting(ctx context.Context, tx pgx.Tx, x core.Experiment, q runtimewire.GatewayRequest, result runtimewire.GatewayResult) error {
+// The two operator settlements of recovery_repairs.go use it too.
+func (s *Store) closeAccounting(ctx context.Context, tx pgx.Tx, x core.Experiment, q runtimewire.GatewayRequest, result runtimewire.GatewayResult) error {
 	b, _ := json.Marshal(result)
 	if _, e := tx.Exec(ctx, `UPDATE gateway_attempts SET state='result',result=$5 WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 AND result IS NULL`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Agent, q.Action, b); e != nil {
 		return e
 	}
-	if e := s.deliverModel(ctx, tx, x, q, result.Response); e != nil {
+	if e := s.deliverOutcome(ctx, tx, x, q, result.Response); e != nil {
 		return e
 	}
 	_, e := tx.Exec(ctx, `DELETE FROM model_reconcile_schedule WHERE org=$1 AND run=$2 AND operation=$3`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Key)

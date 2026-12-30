@@ -14,22 +14,39 @@ import (
 	"time"
 )
 
-// replyLost is the event of a model call that has no reply at its deadline. The code of the agent decides if it asks
-// again. A new question is a new decision with its own operation and its own reservation.
+// replyLost is the event of a call that has no reply at its deadline. Only a call with a time limit of its own gets it:
+// each model call, and a call to a tool with DeadlineSeconds. The code of the agent decides if it asks again. A new
+// question is a new decision with its own operation and its own reservation.
 var replyLost = []byte(`{"disposition":"reply_lost"}`)
+
+// neverSent is the event of a call whose time was over before its request. The ledger of a model has the same word.
+var neverSent = []byte(`{"disposition":"preflight_abandoned"}`)
 
 // deadlineWait keeps an observation that is close to the deadline in the worker until the deadline is over. The
 // workflow blocks an agent when its own clock is past the deadline of a running call.
 // ponytail: a fixed 2 s. A larger clock difference blocks the agent, and the automatic retry then delivers the event.
 const deadlineWait = 2 * time.Second
 
-var errReplyLost = errors.New("the model call has no reply at its deadline")
+var errReplyLost = errors.New("the call has no reply at its deadline")
 
-// modelOutcome gives the end of a model call that the last observation left open. The call runs until its deadline,
-// also when nothing is known about it. Then the ledger decides. No branch sends a request.
-func (s *Store) modelOutcome(ctx context.Context, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest, open *runtimewire.ProgressError) (runtimewire.GatewayResult, error) {
+// callOutcome gives the end of a call that the last observation e left open. The call runs until its deadline, also when
+// nothing is known about it. Then the ledger of a model decides. A tool has no ledger, so it gets one more lookup. No
+// branch sends a request.
+func (s *Store) callOutcome(ctx context.Context, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest, e error) (runtimewire.GatewayResult, error) {
 	var none runtimewire.GatewayResult
+	var open *runtimewire.ProgressError
+	transport, model := cfg.Transport.(integration.AccountingTransport)
+	if !errors.As(e, &open) {
+		if model || !errors.Is(e, core.ErrInvalid) && !errors.Is(e, core.ErrConflict) {
+			return none, e
+		}
+		// A reply of a tool that breaks the contract is no reply. A later one can be correct.
+		open = &runtimewire.ProgressError{Progress: runtimewire.Progress{Version: 1, Phase: "gateway", Deadline: *q.Deadline}}
+	}
 	left := time.Until(*q.Deadline)
+	if open.Progress.State == runtimewire.Failed && !model && left > 0 {
+		return none, errReplyLost // The tool says that no result comes.
+	}
 	if left > deadlineWait {
 		open.Progress.State = runtimewire.Running
 		return none, open
@@ -38,6 +55,16 @@ func (s *Store) modelOutcome(ctx context.Context, cfg runtimewire.GatewayConfig,
 	case <-ctx.Done():
 		return none, ctx.Err()
 	case <-time.After(left):
+	}
+	if !model {
+		// The workflow can have waited through the last seconds of the call, so nobody saw a result from that time.
+		look, stop := context.WithTimeout(ctx, deadlineWait)
+		defer stop()
+		result, e := observeGateway(look, cfg, q, false)
+		if e != nil {
+			e = errReplyLost
+		}
+		return result, e
 	}
 	op, e := readModel(ctx, s.pool, q, cfg.ConfigurationDigest)
 	if e == nil && op.State == "terminal" {
@@ -49,7 +76,7 @@ func (s *Store) modelOutcome(ctx context.Context, cfg runtimewire.GatewayConfig,
 		if e = s.checkActionFresh(ctx, q.Scope, q.Agent, q.Action); e != nil {
 			return none, e
 		}
-		result, e := cfg.Transport.(integration.AccountingTransport).ReconcileAccounting(ctx, q, false)
+		result, e := transport.ReconcileAccounting(ctx, q, false)
 		if e == nil {
 			return result, nil
 		}
@@ -63,7 +90,7 @@ func (s *Store) modelOutcome(ctx context.Context, cfg runtimewire.GatewayConfig,
 }
 
 // EndOverdueCall ends the first pending action of the agent if it is a gateway call at its deadline. It waits for the
-// deadline of a model call for deadlineWait at most. No call sends a request after its deadline.
+// deadline of a call with a time limit for deadlineWait at most. No call sends a request after its deadline.
 func (s *Store) EndOverdueCall(ctx context.Context, a execution.Activation) (p runtimewire.Progress, ended bool, e error) {
 	var payload, raw []byte
 	var q runtimewire.GatewayRequest
@@ -110,10 +137,10 @@ func (s *Store) nextAction(ctx context.Context, a execution.Activation) (runtime
 	return p, e
 }
 
-// overdue says that a call can only end. A tool can give its result until the deadline, so its call waits for a place.
+// overdue says that the next step of a call is its end.
 func (s *Store) overdue(q runtimewire.GatewayRequest) bool {
 	wait := time.Duration(0)
-	if _, model := s.gateways[q.Proposal.Target].Transport.(integration.AccountingTransport); model {
+	if s.gateways[q.Proposal.Target].DeadlineSeconds > 0 {
 		wait = deadlineWait
 	}
 	return q.Deadline != nil && time.Until(*q.Deadline) <= wait
@@ -131,23 +158,33 @@ func (s *Store) endCall(ctx context.Context, a execution.Activation, payload []b
 	return e
 }
 
-// deliverLostReply ends the action of a call that modelOutcome found without a reply. The money stays held until
+// deliverLostReply ends the action of a call that callOutcome found without a reply. The money stays held. For a model,
 // DrainModelAccounting settles the operation. It needs the ledger row for that, so a call with no row gets no event.
+// For a tool, digest is empty and an operator settles the operation.
 func (s *Store) deliverLostReply(ctx context.Context, q runtimewire.GatewayRequest, digest string) error {
 	return s.shared(ctx, q.Scope, func(tx pgx.Tx, x core.Experiment) error {
-		// No ledger write can come between this read and the commit: it needs the run row for itself.
+		// No result and no ledger write can come between this read and the commit: they need the run row for themselves.
+		if digest == "" {
+			var saved bool // Another worker can have saved the result. The next try of the activity delivers it.
+			if e := tx.QueryRow(ctx, `SELECT result IS NOT NULL FROM gateway_attempts WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Agent, q.Action).Scan(&saved); e != nil {
+				return e
+			} else if saved {
+				return errReplyLost
+			}
+			return s.deliverOutcome(ctx, tx, x, q, replyLost)
+		}
 		if op, e := readModel(ctx, tx, q, digest); errors.Is(e, core.ErrNotFound) || e == nil && op.State == "terminal" {
 			return errReplyLost // The ledger changed or it has no row yet. The next try of the activity reads it again.
 		} else if e != nil {
 			return e
 		}
-		return s.deliverModel(ctx, tx, x, q, replyLost)
+		return s.deliverOutcome(ctx, tx, x, q, replyLost)
 	})
 }
 
-// deliverModel gives the end of a model call to its recipient. The call is over and it can be paid, so a pause, the
-// deadline of the call and the state of the activation do not stop the event. A cancel and a revoked route do.
-func (s *Store) deliverModel(ctx context.Context, tx pgx.Tx, x core.Experiment, q runtimewire.GatewayRequest, response []byte) error {
+// deliverOutcome gives the end of a call with its own time limit to its recipient. The call is over and it can be paid, so
+// a pause, the deadline of the call and the state of the activation do not stop the event. A cancel and a revoked route do.
+func (s *Store) deliverOutcome(ctx context.Context, tx pgx.Tx, x core.Experiment, q runtimewire.GatewayRequest, response []byte) error {
 	return s.deliverGateway(ctx, tx, x, q, response, func(p program.Action) error {
 		if x.Fenced {
 			return core.ErrDenied

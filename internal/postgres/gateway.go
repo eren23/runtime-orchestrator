@@ -141,107 +141,34 @@ func (s *Store) dispatchGateway(ctx context.Context, a execution.Activation, p p
 	if e != nil {
 		return false, e
 	}
-	_, model := cfg.Transport.(integration.AccountingTransport)
 	won := false
-	if resultBytes == nil {
-		if state == "reserved" {
-			e = s.mutate(ctx, a.Scope, func(tx pgx.Tx, x core.Experiment) error {
-				if e := s.gatewayAuthority(ctx, tx, x, a, p); e != nil {
-					return e
-				}
-				// Reservation charged this use already. Recheck the current cumulative
-				// allowance without charging again; a positive cap reduction can revoke it.
-				policy, e := agentPolicy(ctx, tx, a.Scope, a.AgentID)
-				if e != nil {
-					return e
-				}
-				var used int64
-				if e = tx.QueryRow(ctx, `SELECT gateway_uses FROM agent_states WHERE org=$1 AND run=$2 AND agent=$3`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID).Scan(&used); e != nil {
-					return e
-				}
-				if used > policy.GatewayUses {
-					return core.ErrExhausted
-				}
-				tag, e := tx.Exec(ctx, `UPDATE gateway_attempts SET state='dispatched' WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 AND state='reserved'`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID)
-				if e != nil {
-					return e
-				}
-				won = tag.RowsAffected() == 1
-				if won {
-					_, e = tx.Exec(ctx, `UPDATE effects SET state='dispatched' WHERE org=$1 AND run=$2 AND operation=$3 AND state='reserved'`, a.Scope.OrganizationID, a.Scope.ExperimentID, request.Key)
-				}
-				return e
-			})
-			if e != nil {
-				return false, e
-			}
-		}
-		if won {
-			if e = s.checkActionFresh(ctx, a.Scope, a.AgentID, p.ID); e != nil {
-				return false, e
-			}
-		}
-		if !won {
-			raw, _ := json.Marshal(request)
-			if e = s.originalTransport(ctx, a.Scope, a.AgentID, request.Key, state, program.Digest(raw), "gateway_lookup_only"); e != nil {
-				return false, e
-			}
-		}
-		var result runtimewire.GatewayResult
-		if a.ProgressVersion == 1 {
-			result, e = gatewayProgressCall(ctx, cfg, request, won)
-			var open *runtimewire.ProgressError
-			if model && errors.As(e, &open) {
-				result, e = s.modelOutcome(ctx, cfg, request, open)
-			}
-			if errors.Is(e, errReplyLost) {
-				return false, s.deliverLostReply(ctx, request, cfg.ConfigurationDigest)
-			}
-			if errors.As(e, &open) {
-				open.Progress.Operation = request.Key
-			}
-		} else if won {
-			result, e = cfg.Transport.Invoke(ctx, request)
-		} else if cfg.Reconcile {
-			result, e = cfg.Transport.Lookup(ctx, request)
-		} else {
-			return false, runtimewire.ErrUnknown
-		}
-		if e != nil {
-			if a.ProgressVersion == 1 {
-				return false, e
-			}
-			_ = s.MarkUnknown(ctx, a.Scope, request.Key)
-			return false, runtimewire.ErrUnknown
-		}
-		if result.Key != request.Key || result.Digest != request.Digest || len(result.Response) > 16384 || !json.Valid(result.Response) || program.Digest(result.Response) != result.ResponseDigest || !validBudget(result.Usage) || result.Usage.Tokens > request.Proposal.Maximum.Tokens || result.Usage.Micros > request.Proposal.Maximum.Micros {
-			return false, core.ErrInvalid
-		}
-		resultBytes, _ = json.Marshal(result)
-		tag, e := s.pool.Exec(ctx, `UPDATE gateway_attempts SET result=$5,state='result' WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 AND result IS NULL`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID, resultBytes)
-		if e != nil {
+	if resultBytes == nil && state == "reserved" {
+		if won, resultBytes, e = s.claimGateway(ctx, a, p, cfg, request); e != nil {
 			return false, e
-		}
-		if tag.RowsAffected() == 0 {
-			var old []byte
-			if e = s.pool.QueryRow(ctx, `SELECT result FROM gateway_attempts WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID).Scan(&old); e != nil {
-				return false, e
-			}
-			if !bytes.Equal(old, resultBytes) {
-				return false, core.ErrConflict
-			}
 		}
 	}
 	var result runtimewire.GatewayResult
-	if e = json.Unmarshal(resultBytes, &result); e != nil {
-		return false, e
+	if resultBytes != nil {
+		if e = json.Unmarshal(resultBytes, &result); e != nil {
+			return false, e
+		}
+		// An older version saved a result before its cost. For all other results, this changes nothing.
+		e = s.Settle(ctx, a.Scope, request.Key, core.Succeeded, result.Usage)
+	} else {
+		result, e = s.gatewayResult(ctx, a, cfg, request, state, won)
+		if errors.Is(e, errReplyLost) {
+			return false, s.deliverLostReply(ctx, request, cfg.ConfigurationDigest)
+		}
+		if e == nil {
+			e = s.saveResult(ctx, request, result)
+		}
 	}
-	if e = s.Settle(ctx, a.Scope, request.Key, core.Succeeded, result.Usage); e != nil {
+	if e != nil {
 		return false, e
 	}
 	e = s.shared(ctx, a.Scope, func(tx pgx.Tx, x core.Experiment) error {
-		if model {
-			return s.deliverModel(ctx, tx, x, request, result.Response)
+		if cfg.DeadlineSeconds > 0 {
+			return s.deliverOutcome(ctx, tx, x, request, result.Response)
 		}
 		return s.deliverGateway(ctx, tx, x, request, result.Response, func(p program.Action) error {
 			if request.Deadline != nil && !time.Now().Before(*request.Deadline) {
@@ -256,6 +183,110 @@ func (s *Store) dispatchGateway(ctx context.Context, a execution.Activation, p p
 		_, e = s.pool.Exec(ctx, `DELETE FROM model_reconcile_schedule q USING model_operations o WHERE q.org=$1 AND q.run=$2 AND q.operation=$3 AND o.org=q.org AND o.run=q.run AND o.operation=q.operation AND o.state='terminal'`, a.Scope.OrganizationID, a.Scope.ExperimentID, request.Key)
 	}
 	return false, e
+}
+
+// gatewayResult sends the one request of the call, or looks for its result. Each model gateway has a time limit. A tool can
+// have one. At the time limit, callOutcome gives the end of the call.
+func (s *Store) gatewayResult(ctx context.Context, a execution.Activation, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest, state string, won bool) (result runtimewire.GatewayResult, e error) {
+	if won {
+		e = s.checkActionFresh(ctx, a.Scope, a.AgentID, q.Action)
+	} else {
+		raw, _ := json.Marshal(q)
+		e = s.originalTransport(ctx, a.Scope, a.AgentID, q.Key, state, program.Digest(raw), "gateway_lookup_only")
+	}
+	if e != nil {
+		return result, e
+	}
+	if a.ProgressVersion == 1 {
+		result, e = gatewayProgressCall(ctx, cfg, q, won)
+		if e != nil && cfg.DeadlineSeconds > 0 {
+			result, e = s.callOutcome(ctx, cfg, q, e)
+		}
+		var open *runtimewire.ProgressError
+		if errors.As(e, &open) {
+			open.Progress.Operation = q.Key
+		}
+		return result, e
+	}
+	switch {
+	case won:
+		result, e = cfg.Transport.Invoke(ctx, q)
+	case cfg.Reconcile:
+		result, e = cfg.Transport.Lookup(ctx, q)
+	default:
+		return result, runtimewire.ErrUnknown
+	}
+	if e != nil {
+		_ = s.MarkUnknown(ctx, a.Scope, q.Key)
+		return result, runtimewire.ErrUnknown
+	}
+	return result, nil
+}
+
+// saveResult records the result of a call with its cost. A saved result never changes. A tool can have no lookup, so the
+// result does not depend on the time that is left for the activity.
+func (s *Store) saveResult(ctx context.Context, q runtimewire.GatewayRequest, r runtimewire.GatewayResult) error {
+	if e := validResult(q, r); e != nil {
+		return e
+	}
+	raw, _ := json.Marshal(r)
+	ctx, stop := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer stop()
+	return s.effectMutation(ctx, q.Scope, q.Key, func(tx pgx.Tx, _ core.Experiment, v core.Effect) error {
+		var saved []byte
+		if e := tx.QueryRow(ctx, `UPDATE gateway_attempts SET result=COALESCE(result,$5),state='result' WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 RETURNING result`, q.Scope.OrganizationID, q.Scope.ExperimentID, q.Agent, q.Action, raw).Scan(&saved); e != nil {
+			return dbError(e)
+		}
+		if !bytes.Equal(saved, raw) {
+			return core.ErrConflict
+		}
+		return settleEffect(ctx, tx, q.Scope, q.Key, v, core.Succeeded, r.Usage)
+	})
+}
+
+// claimGateway is the commit just before the one request of a call. One worker wins it. If the time limit of the call is
+// over by then, no request can leave any more, so the call ends here at no cost.
+func (s *Store) claimGateway(ctx context.Context, a execution.Activation, p program.Action, cfg runtimewire.GatewayConfig, q runtimewire.GatewayRequest) (won bool, result []byte, e error) {
+	state := "dispatched"
+	if cfg.DeadlineSeconds > 0 && !time.Now().Before(*q.Deadline) {
+		state = "result"
+		result, _ = json.Marshal(runtimewire.GatewayResult{Key: q.Key, Digest: q.Digest, Response: neverSent, ResponseDigest: program.Digest(neverSent)})
+	}
+	e = s.mutate(ctx, a.Scope, func(tx pgx.Tx, x core.Experiment) error {
+		if e := s.gatewayAuthority(ctx, tx, x, a, p); e != nil {
+			return e
+		}
+		// Reservation charged this use already. Recheck the current cumulative
+		// allowance without charging again; a positive cap reduction can revoke it.
+		policy, e := agentPolicy(ctx, tx, a.Scope, a.AgentID)
+		if e != nil {
+			return e
+		}
+		var used int64
+		if e = tx.QueryRow(ctx, `SELECT gateway_uses FROM agent_states WHERE org=$1 AND run=$2 AND agent=$3`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID).Scan(&used); e != nil {
+			return e
+		}
+		if used > policy.GatewayUses {
+			return core.ErrExhausted
+		}
+		tag, e := tx.Exec(ctx, `UPDATE gateway_attempts SET state=$5,result=$6 WHERE org=$1 AND run=$2 AND agent=$3 AND action=$4 AND state='reserved'`, a.Scope.OrganizationID, a.Scope.ExperimentID, a.AgentID, p.ID, state, result)
+		if e != nil {
+			return e
+		}
+		if won = tag.RowsAffected() == 1; !won {
+			result = nil
+			return nil
+		}
+		if _, e = tx.Exec(ctx, `UPDATE effects SET state='dispatched' WHERE org=$1 AND run=$2 AND operation=$3 AND state='reserved'`, a.Scope.OrganizationID, a.Scope.ExperimentID, q.Key); e != nil || result == nil {
+			return e
+		}
+		v, e := effectRow(tx.QueryRow(ctx, "SELECT "+effectFields+" FROM effects WHERE org=$1 AND run=$2 AND operation=$3", a.Scope.OrganizationID, a.Scope.ExperimentID, q.Key))
+		if e != nil {
+			return e
+		}
+		return settleEffect(ctx, tx, a.Scope, q.Key, v, core.Succeeded, core.Budget{})
+	})
+	return won, result, e
 }
 
 // reserveGateway is the committed admission boundary used before external dispatch.

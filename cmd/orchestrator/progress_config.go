@@ -7,7 +7,7 @@ import (
 )
 
 func gatewayConfiguration(g configuredGateway, t runtimewire.GatewayTransport) runtimewire.GatewayConfig {
-	return runtimewire.GatewayConfig{ProgressVersion: g.ProgressVersion, ID: g.ID, Revision: g.Revision, Organizations: g.Organizations, Maximum: g.Maximum, Reconcile: g.Reconcile, Transport: t}
+	return runtimewire.GatewayConfig{ProgressVersion: g.ProgressVersion, DeadlineSeconds: g.DeadlineSeconds, ID: g.ID, Revision: g.Revision, Organizations: g.Organizations, Maximum: g.Maximum, Reconcile: g.Reconcile, Transport: t}
 }
 func (catalogGateway) InvokeProgress(context.Context, runtimewire.GatewayRequest) (runtimewire.GatewayProgress, error) {
 	return runtimewire.GatewayProgress{}, core.ErrDenied

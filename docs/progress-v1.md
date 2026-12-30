@@ -40,8 +40,8 @@ to the original phase deadline. In the execution phase, when the interval does n
 fit before the deadline, the workflow waits half of the remaining time while 200 ms
 or more remain. Errors still use the bounded activity error retry
 policy. Eight unknown observations block progression while preserving ownership
-and liability. A model gateway reports no unknown observation before the deadline,
-so this limit applies to steps and to the other gateways. Cancellation uses the
+and liability. A gateway with a time limit reports no unknown observation before the
+deadline, so this limit applies to steps and to the other gateways. Cancellation uses the
 existing disconnected block activity.
 
 A workflow run performs at most 128 progress observations or 16 decisions before
@@ -101,6 +101,14 @@ catalog-only and execution roles. The immutable gateway catalog persists this
 version. A registration and target must agree on their contract. Existing target
 IDs cannot silently change configuration; use a new immutable identity/revision.
 
+`Gateways[].DeadlineSeconds` is the optional time limit of each call to a tool, from 1
+to 600 seconds. It needs `ProgressVersion: 1`, and it has the same value for the two
+roles. A model gateway refuses the field, because its adapter sets the limit. The time
+starts at the reservation of the call. A version before this field refuses a
+configuration that contains it, so install the new version on the two roles first. A
+target keeps its limit. To add, change or remove the limit, use a new target ID, and keep
+the old target in the configuration until its open calls end.
+
 `GatewayProgressTransport` adds `InvokeProgress` and `LookupProgress`.
 `GatewayHTTP` uses `/v2/Invoke` and `/v2/Lookup`; the legacy `/Invoke` and `/Lookup`
 remain terminal-only. The progress request carries the exact original key, digest,
@@ -115,23 +123,41 @@ original deadline or unknown budget. OCI phases and execution-start witnesses ar
 invalid gateway responses. The compatibility rule applies only to dispatch
 progress, leaving OCI phase-transition checks intact.
 
-Transport calls have a five-second ceiling and also respect an earlier original
+Transport calls have a five-second ceiling. A request also ends at the original
 operation deadline. Only the original reservation/dispatch CAS selects Invoke;
 later observations select Lookup. A missing response, unknown observation, timeout
 or worker replacement never authorizes another Invoke. Cancellation fences late
 result delivery while retaining accounting. No provider SDK, arbitrary input
 materialization or credential exposure is added.
 
-The deadline has a different effect for the two types of gateway:
+The time limit decides what the end of a call does:
 
-- **Model gateway.** Its transport has an accounting lookup. The recipient gets one
-  event for each call, also for a call with no reply at its deadline
-  ([model-v1.md](model-v1.md#the-event-of-a-call)).
-- **Other gateways.** A result after the deadline is not delivered. If a worker stops
-  during a call and the lookup does not find the result, the agent becomes blocked.
+- **Model gateway.** The recipient gets one event for each call, also for a call with no
+  reply at its deadline ([model-v1.md](model-v1.md#the-event-of-a-call)).
+- **Tool with a time limit.** The recipient also gets one event for each call. This is the
+  result, or `{"disposition":"reply_lost"}` when no result is known at the deadline or
+  when the tool reports `failed`. A result can come between two observations, so the kernel
+  does one more lookup after the deadline. The tool must keep the result for that lookup. A
+  reply that breaks this contract counts as no reply. If the limit was over before the
+  request, the event is `{"disposition":"preflight_abandoned"}` and the call costs nothing.
+  A database failover that loses the last writes can give this event for a sent call, or a
+  second request with the same key before the deadline.
+  If the time of the step was over before the request, the agent becomes blocked and no
+  event comes. A pause, a cancel, a revoked route and a blocked or full recipient have the
+  same effect for a sent call as for a model.
+- **Tool with no time limit.** Its deadline is the end of the step grant. A result after the
+  deadline is not delivered. If a worker stops during a call and the lookup does not find
+  the result, the agent becomes blocked.
+
+After `reply_lost`, the tool can have done its work or not. The kernel does not send the
+call again. An agent must look at the state behind the tool before it asks again, or the
+tool must accept the same work two times. The reservation stays held until an operator
+settles it with `gateway_settle_maximum` ([recovery-control.md](recovery-control.md)).
 
 A worker with no free place also ends a call at its deadline, because the end needs only
-the database. The next call of the decision waits for a place.
+the database and one lookup. The next call of the decision waits for a place. The event at
+the deadline needs a worker clock and a Temporal clock that agree to approximately 2
+seconds.
 
 ## Evidence scope
 

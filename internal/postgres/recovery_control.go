@@ -125,7 +125,7 @@ func (s *Store) ChangeRecovery(ctx context.Context, actor string, c recovery.Com
 			kind = "never_dispatched"
 		case "runtime_settle":
 			kind = "adapter_result"
-		case "model_settle_maximum":
+		case "model_settle_maximum", "gateway_settle_maximum":
 			kind = "maximum_liability"
 		}
 		evidence, e = s.protectedEvidence(c.EvidenceReference, kind, c.Scope, c.Agent, c.Attempt, c.ExpectedState, now)
@@ -150,6 +150,8 @@ func (s *Store) ChangeRecovery(ctx context.Context, actor string, c recovery.Com
 		e = s.settleOriginalRuntime(ctx, tx, c, evidence)
 	case "model_settle_maximum":
 		e = s.settleModelMaximum(ctx, tx, x, c, evidence, now)
+	case "gateway_settle_maximum":
+		e = s.settleToolMaximum(ctx, tx, x, c, evidence, now)
 	default:
 		return out, core.ErrInvalid
 	}

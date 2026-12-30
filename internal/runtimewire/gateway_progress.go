@@ -36,8 +36,8 @@ func (g GatewayHTTP) callProgress(ctx context.Context, op string, q GatewayReque
 		return out, core.ErrInvalid
 	}
 	deadline := time.Now().Add(5 * time.Second)
-	if q.Deadline.Before(deadline) {
-		deadline = *q.Deadline
+	if op == "Invoke" && q.Deadline.Before(deadline) {
+		deadline = *q.Deadline // A lookup can also come after the deadline.
 	}
 	ctx, cancel := context.WithDeadline(ctx, deadline)
 	defer cancel()
