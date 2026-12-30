@@ -403,53 +403,77 @@ func TestMaintenanceRetriesProgressionFailedOnce(t *testing.T) {
 	}
 }
 
-// outageStore is a database that fails each read of the next input while down is set.
+// outageStore is a database that fails each read of the next input with fault while down is above zero. Each read takes one
+// from down.
 type outageStore struct {
 	*Store
-	down atomic.Bool
+	fault error
+	down  atomic.Int32
 }
 
 func (s *outageStore) NextInput(ctx context.Context, a execution.Activation) (execution.Next, error) {
-	if s.down.Load() {
-		return execution.Next{}, errors.New("database down")
+	if s.down.Add(-1) >= 0 {
+		return execution.Next{}, s.fault
 	}
 	return s.Store.NextInput(ctx, a)
 }
 
-// An outage that outlasts the attempts of a step blocks the agent as progression_failed. After the outage the
-// maintenance loop sends the retry, and the run completes with no call from an operator.
-func TestOutageBlocksThenRecoversWithoutOperator(t *testing.T) {
+// outageRun is the agent "a" with one event, a worker on the store with the fault, and the started workflow of the agent.
+func outageRun(t *testing.T, fault error, tries int32) (context.Context, client.Client, *outageStore, core.Scope, *execution.Dispatcher, execution.Activation) {
+	t.Helper()
 	s, _, ctx, tc := activationServices(t)
 	k := core.Scope{OrganizationID: "o", ExperimentID: "r"}
 	s.Create(ctx, k, core.Budget{})
 	registerScript(t, s, k, "a", program.Script{Version: "scripted/v1", CopyEvent: true})
 	s.AppendEvent(ctx, k, "a", execution.Submission{Version: 1, EventID: "e", Kind: "input", ExpectedRevision: 1, Data: json.RawMessage(`{"x":1}`)})
-	outage := &outageStore{Store: s}
-	outage.down.Store(true)
+	outage := &outageStore{Store: s, fault: fault}
+	outage.down.Store(tries)
 	w := newSchedulingTestWorker(tc, s.cell, worker.Options{})
 	execution.Register(w, &execution.Activities{Store: outage})
 	if e := w.Start(); e != nil {
 		t.Fatal(e)
 	}
-	defer w.Stop()
+	t.Cleanup(w.Stop)
 	d := &execution.Dispatcher{Store: s, Client: tc, CellID: s.cell, RoutingGeneration: 1, Owner: "worker", Lease: 3 * time.Second}
 	if e := d.Once(ctx); e != nil {
 		t.Fatal(e)
 	}
 	a := execution.Activation{SchedulingVersion: 1, Scope: k, AgentID: "a", Generation: 1, CellID: s.cell, RoutingGeneration: 1}
 	a.Seal()
-	// The real workflow uses the five attempts of the step and then blocks the agent.
+	return ctx, tc, outage, k, d, a
+}
+
+// Intent: a short outage of the database does not stop an agent. Fault: six reads in a row fail, which takes 17 s or more.
+// Witness: the real workflow, the agent and the rows of its retries. Verdict: the workflow completes the step with no block
+// and no retry.
+func TestAgentOutlastsAShortOutage(t *testing.T) {
+	ctx, tc, s, k, _, a := outageRun(t, errors.New("database down"), 6)
+	if e := tc.GetWorkflow(ctx, a.ID(), "").Get(ctx, nil); e != nil {
+		t.Fatal("the outage blocked the agent", e)
+	}
+	var decisions, retries int
+	if e := s.pool.QueryRow(ctx, `SELECT (SELECT count(*) FROM agent_decisions),(SELECT count(*) FROM execution_retries)`).Scan(&decisions, &retries); e != nil || decisions != 1 || retries != 0 {
+		t.Fatal(decisions, retries, e)
+	}
+	if g, e := s.Agent(ctx, k, "a"); e != nil || g.Cursor != 1 || g.Status != "idle" {
+		t.Fatal(g.Cursor, g.Status, e)
+	}
+}
+
+// An agent that its workflow blocked as progression_failed gets one retry from the maintenance loop, and the run completes
+// with no call from an operator. An outage does this after five minutes. The test uses an error that ends the step at once.
+func TestBlockedAgentRecoversWithoutOperator(t *testing.T) {
+	ctx, tc, s, k, d, a := outageRun(t, core.ErrConflict, 1)
 	if e := tc.GetWorkflow(ctx, a.ID(), "").Get(ctx, nil); e == nil {
-		t.Fatal("the workflow completed in the outage")
+		t.Fatal("the workflow completed with the fault")
 	}
 	g, e := s.Agent(ctx, k, "a")
 	if e != nil || g.Status != "blocked" || g.Reason != "progression_failed" {
-		t.Fatal("precondition: the outage blocks the agent", g.Status, g.Reason, e)
+		t.Fatal("precondition: the fault blocks the agent", g.Status, g.Reason, e)
 	}
-	outage.down.Store(false)
-	maintainBlockedRetries(t, ctx, s, d)
+	maintainBlockedRetries(t, ctx, s.Store, d)
 	if g, e = s.Agent(ctx, k, "a"); e != nil || g.Status != "active" || g.ActiveGeneration != 2 {
-		t.Fatalf("the agent stays blocked after the outage: status=%s reason=%s generation=%d error=%v", g.Status, g.Reason, g.ActiveGeneration, e)
+		t.Fatalf("the agent stays blocked after the fault: status=%s reason=%s generation=%d error=%v", g.Status, g.Reason, g.ActiveGeneration, e)
 	}
 	if e = d.Once(ctx); e != nil {
 		t.Fatal(e)

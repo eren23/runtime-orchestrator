@@ -56,9 +56,9 @@ func TestSecondCallInAnOldHistoryStaysAConflict(t *testing.T) {
 // Intent: a result that waited too long for the workflow does not stop the agent. The end of the call is in the database.
 // Fault: the worker process dies after its activity gave the result. The next worker gets the workflow 10 s later, and the
 // deadline of the call was at 8 s. Witness: the clock at the start of each look, and the error of the workflow.
-// Verdict: the workflow looks one more time, at once. An open call in that look, a step in a sandbox and a history with no
-// marker end as before.
-func TestLateResultOfACallGetsOneMoreLook(t *testing.T) {
+// Verdict: the workflow looks one more time, at once. An open call or an open step in that look, and a history with no
+// marker, end as before.
+func TestLateResultGetsOneMoreLook(t *testing.T) {
 	deadline := mergeOrigin.Add(8 * time.Second)
 	running, busy := callAt("one", deadline), ScheduledResult{Busy: &SchedulingWait{Deadline: deadline}}
 	other := ScheduledResult{Busy: &SchedulingWait{Deadline: deadline.Add(time.Minute)}}
@@ -73,12 +73,16 @@ func TestLateResultOfACallGetsOneMoreLook(t *testing.T) {
 		{"the call ran", "dispatch", false, []ScheduledResult{running, mergeCompleted}, ""},
 		{"no place was free", "dispatch", false, []ScheduledResult{busy, mergeCompleted}, ""},
 		{"no place was free for the next action", "dispatch", false, []ScheduledResult{running, other, mergeCompleted}, ""},
+		{"the next action waits for a place", "dispatch", false, []ScheduledResult{running, other, other, mergeCompleted}, ""},
 		{"the call still runs", "dispatch", false, []ScheduledResult{running, running}, "progress_deadline"},
 		{"still no place", "dispatch", false, []ScheduledResult{busy, busy}, "scheduling_deadline"},
 		{"a call in an old history", "dispatch", true, []ScheduledResult{running}, "progress_deadline"},
 		{"no place in an old history", "dispatch", true, []ScheduledResult{busy}, "scheduling_deadline"},
-		{"a step in a sandbox", "decide", false, []ScheduledResult{step}, "progress_deadline"},
-		{"no place for a step", "decide", false, []ScheduledResult{busy}, "scheduling_deadline"},
+		{"a step in a sandbox ran", "decide", false, []ScheduledResult{step, mergeCompleted}, ""},
+		{"no place was free for a step", "decide", false, []ScheduledResult{busy, mergeCompleted}, ""},
+		{"no place was free after the step", "decide", false, []ScheduledResult{step, other, mergeCompleted}, ""},
+		{"a step still runs", "decide", false, []ScheduledResult{step, step}, "progress_deadline"},
+		{"a step in an old history", "decide", true, []ScheduledResult{step}, "progress_deadline"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			var suite testsuite.WorkflowTestSuite
@@ -87,6 +91,8 @@ func TestLateResultOfACallGetsOneMoreLook(t *testing.T) {
 			e.RegisterActivity(&Activities{})
 			if c.old {
 				e.OnGetVersion("scheduled-dispatch-next-call", workflow.DefaultVersion, workflow.Version(1)).Return(workflow.DefaultVersion)
+				e.OnGetVersion("scheduled-step-late-look", workflow.DefaultVersion, workflow.Version(1)).Return(workflow.DefaultVersion)
+				e.OnGetVersion(mock.Anything, workflow.DefaultVersion, workflow.Version(1)).Return(workflow.Version(1))
 			}
 			var looks []time.Duration
 			late := func() time.Duration {
@@ -113,7 +119,7 @@ func TestLateResultOfACallGetsOneMoreLook(t *testing.T) {
 			if errors.As(e.GetWorkflowError(), &app) {
 				reason = app.Type()
 			}
-			want := []time.Duration{0, 10 * time.Second, 10 * time.Second}[:len(c.results)]
+			want := []time.Duration{0, 10 * time.Second, 10 * time.Second, 11 * time.Second}[:len(c.results)]
 			if reason != c.reason || !reflect.DeepEqual(looks, want) {
 				t.Fatal("end", reason, e.GetWorkflowError(), "looks", looks)
 			}
@@ -138,5 +144,48 @@ func TestLateResultAtTheEndOfARunLeavesAValidCheckpoint(t *testing.T) {
 	var next *workflow.ContinueAsNewError
 	if e := e.GetWorkflowError(); !errors.As(e, &next) || cp.Validate(progressActivation()) != nil {
 		t.Fatal(e, cp.Wait, cp.Validate(progressActivation()))
+	}
+}
+
+// Intent: an outage of the database does not stop an agent. Fault: each try of an activity fails until the end of the outage,
+// at once or after 9 s. Witness: the error of the workflow and the block step. Verdict: the workflow goes on after the outage.
+// The test environment gives an activity 10 tries at most. The two outages end before that.
+func TestActivitiesOutlastAnOutage(t *testing.T) {
+	for _, c := range []struct{ outage, try time.Duration }{{30 * time.Second, 0}, {100 * time.Second, 9 * time.Second}} {
+		var suite testsuite.WorkflowTestSuite
+		e := suite.NewTestWorkflowEnvironment()
+		e.SetStartTime(mergeOrigin)
+		e.RegisterActivity(&Activities{})
+		down := func() error {
+			if e.Now().Sub(mergeOrigin) < c.outage {
+				return errors.New("database down")
+			}
+			return nil
+		}
+		blocked := false
+		e.OnActivity("ExecutionDispatchScheduled", mock.Anything, mock.Anything).Return(func(context.Context, Activation) (ScheduledResult, error) { return mergeCompleted, down() }).After(c.try)
+		e.OnActivity("ExecutionNext", mock.Anything, mock.Anything).Return(Next{Closed: true}, nil)
+		e.OnActivity("ExecutionBlock", mock.Anything, mock.Anything).Return(func(context.Context, Activation) error { blocked = true; return nil })
+		a := progressActivation()
+		a.SchedulingVersion = 1
+		a.Seal()
+		e.ExecuteWorkflow(AgentActivationScheduled, a, (*ProgressCheckpoint)(nil))
+		if e.GetWorkflowError() != nil || blocked {
+			t.Error("an outage of", c.outage, "with tries of", c.try, "blocked", blocked, e.GetWorkflowError())
+		}
+	}
+}
+
+// Intent: only an error that can go away uses the five minutes. Witness: the retry flag of the error. Verdict: each refusal of
+// the store ends the activity at once, also a changed policy. An error of the connection does not.
+func TestRefusalsEndAnActivityAtOnce(t *testing.T) {
+	var app *temporal.ApplicationError
+	for _, e := range []error{core.ErrPolicyChanged, core.ErrNotFound, core.ErrConflict, core.ErrDenied, core.ErrInvalid, core.ErrExhausted, core.ErrExpired, core.ErrContentUnavailable} {
+		if !errors.As(permanent(e), &app) || !app.NonRetryable() {
+			t.Error("the activity tries again after", e)
+		}
+	}
+	if e := errors.New("database down"); permanent(e) != e || permanent(nil) != nil {
+		t.Error("an outage ends the activity")
 	}
 }

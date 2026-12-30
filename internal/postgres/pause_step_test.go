@@ -19,11 +19,12 @@ import (
 const pausePatch, resumePatch = patchHead + `"pause_new_admission":true}`, patchHead + `"pause_new_admission":false}`
 
 // sandboxAgent is the agent "a" with its own code and one event. Its step ends with the action finish.
-func sandboxAgent(t *testing.T, s *Store, startup, delay time.Duration) (core.Scope, execution.Activation, *progressProvider) {
+func sandboxAgent(t *testing.T, s *Store, seconds int64, startup, delay time.Duration) (core.Scope, execution.Activation, *progressProvider) {
 	t.Helper()
 	ctx := context.Background()
 	p := &progressProvider{t: t, startup: startup, launch: progressLauncher{started: make(chan struct{}), delay: delay}}
 	cfg := progressConfig(p)
+	cfg.Pool.Seconds = seconds
 	if e := s.ConfigureRuntime(ctx, []runtimewire.PoolConfig{cfg}, bytes.Repeat([]byte("k"), 32), true); e != nil {
 		t.Fatal(e)
 	}
@@ -77,7 +78,7 @@ func TestPauseDuringAStepKeepsTheStep(t *testing.T) {
 				s, _ := database(t)
 				ctx, stop := context.WithTimeout(context.Background(), 20*time.Second)
 				defer stop()
-				k, a, p := sandboxAgent(t, s, 300*time.Millisecond, 300*time.Millisecond)
+				k, a, p := sandboxAgent(t, s, 15, 300*time.Millisecond, 300*time.Millisecond)
 				n, e := s.NextInput(ctx, a)
 				if e != nil {
 					t.Fatal(e)
@@ -150,7 +151,7 @@ func (s *pauseBeforeTheStep) NextInput(ctx context.Context, a execution.Activati
 // reservation, and the agent is held. After the resume, the step runs one time, with no retry.
 func TestRealPauseBeforeAStepHoldsTheAgent(t *testing.T) {
 	s, _, ctx, tc := activationServices(t)
-	k, a, p := sandboxAgent(t, s, 0, 0)
+	k, a, p := sandboxAgent(t, s, 15, 0, 0)
 	w := newSchedulingTestWorker(tc, s.cell, worker.Options{WorkerStopTimeout: time.Second})
 	var input program.Input
 	execution.Register(w, &execution.Activities{Store: &pauseBeforeTheStep{Store: s, pause: func(in program.Input) { input = in; pauseRun(t, s, k, pausePatch) }}})

@@ -1,20 +1,20 @@
 {
  "date": "2026-12-30",
- "reason": "A pause does not stop a started step, and a step with no reservation waits for the resume",
+ "reason": "An agent continues after an outage of five minutes, and a finished step gets one read after its deadline",
  "rules": "2552f7f687986f7d",
  "groups": {
   "tests [tests]": {
-   "files": 173,
-   "lines": 30716,
-   "branches": 7609,
-   "bytes": 1126772,
+   "files": 174,
+   "lines": 30963,
+   "branches": 7655,
+   "bytes": 1135199,
    "suppressions": 0
   },
   "code": {
    "files": 128,
-   "lines": 16417,
-   "branches": 4842,
-   "bytes": 553514,
+   "lines": 16437,
+   "branches": 4855,
+   "bytes": 554231,
    "suppressions": 0
   }
  }

@@ -27,7 +27,7 @@ type Activities struct {
 }
 
 func permanent(e error) error {
-	if errors.Is(e, core.ErrExpired) || errors.Is(e, core.ErrContentUnavailable) || errors.Is(e, core.ErrDenied) || errors.Is(e, core.ErrConflict) || errors.Is(e, core.ErrInvalid) || errors.Is(e, core.ErrExhausted) || errors.Is(e, core.ErrNotFound) {
+	if errors.Is(e, core.ErrExpired) || errors.Is(e, core.ErrContentUnavailable) || errors.Is(e, core.ErrDenied) || errors.Is(e, core.ErrConflict) || errors.Is(e, core.ErrInvalid) || errors.Is(e, core.ErrExhausted) || errors.Is(e, core.ErrNotFound) || errors.Is(e, core.ErrPolicyChanged) {
 		return temporal.NewNonRetryableApplicationError("execution admission rejected", "admission", e)
 	}
 	return e

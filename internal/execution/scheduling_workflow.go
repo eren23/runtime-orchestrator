@@ -26,7 +26,8 @@ func AgentActivationScheduled(ctx workflow.Context, in Activation, cp *ProgressC
 	if err := cp.Validate(in); err != nil {
 		return err
 	}
-	options := workflow.ActivityOptions{StartToCloseTimeout: 10 * time.Second, ScheduleToCloseTimeout: time.Minute, RetryPolicy: &temporal.RetryPolicy{InitialInterval: time.Second, MaximumInterval: 5 * time.Second, MaximumAttempts: 5}}
+	// Each activity outlasts an outage of the database or of all workers for five minutes. A refusal ends it at once.
+	options := workflow.ActivityOptions{StartToCloseTimeout: 10 * time.Second, ScheduleToCloseTimeout: 5 * time.Minute, RetryPolicy: &temporal.RetryPolicy{InitialInterval: time.Second, MaximumInterval: 5 * time.Second}}
 	control := workflow.WithActivityOptions(ctx, options)
 	options.TaskQueue = capacity.ExecutionQueue(in.CellID)
 	execution := workflow.WithActivityOptions(ctx, options)
@@ -164,8 +165,8 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 		if (waitForProgress && p.State == runtimewire.Running && p.Phase == "execution") || (waitForReady && p.State == runtimewire.Provisioning && p.Phase == "provisioning") {
 			delay = 250 * time.Millisecond
 		}
-		// A wait that ends on the deadline gives an observation that the store refuses. In the
-		// execution phase, look again at half of the remaining time while 200 ms or more remain.
+		// A wait that ends on the deadline leaves only one look. In the execution phase, look again at half of the
+		// remaining time while 200 ms or more remain.
 		if delay >= remaining {
 			delay = remaining
 			if saved.Phase == "execution" && remaining >= 200*time.Millisecond {
@@ -179,10 +180,14 @@ func pollScheduled(ctx workflow.Context, name string, arg any, a Activation, cp 
 }
 
 // lateResult says that the deadline passed after the question, so the result is old. This happens when a worker dies
-// after its activity: the next worker gets the workflow 10 s later. The store ends each call at its deadline, so one more
-// look finds the end of the call. A step in a sandbox has no such end. A history from before the marker ends here.
+// after its activity: the next worker gets the workflow 10 s later. The store ends each call at its deadline, and the
+// sandbox of a step keeps the result of its code. One more look thus finds the end. A history from before the marker ends here.
 func lateResult(ctx workflow.Context, cp *ProgressCheckpoint, asked, deadline time.Time) bool {
-	return cp.Stage == "dispatch" && asked.Before(deadline) && workflow.GetVersion(ctx, "scheduled-dispatch-next-call", workflow.DefaultVersion, 1) != workflow.DefaultVersion
+	marker := "scheduled-dispatch-next-call"
+	if cp.Stage != "dispatch" {
+		marker = "scheduled-step-late-look"
+	}
+	return asked.Before(deadline) && workflow.GetVersion(ctx, marker, workflow.DefaultVersion, 1) != workflow.DefaultVersion
 }
 func waitForCapacity(ctx workflow.Context, cp *ProgressCheckpoint, busy SchedulingWait, asked time.Time) error {
 	now := workflow.Now(ctx)
