@@ -63,6 +63,12 @@ func runtimeProgress(p runtimewire.Placement, o runtimewire.Object, state runtim
 // in the original Create and Execute CAS; no polling outcome resets either CAS.
 func (s *Store) RemoteStepProgress(ctx context.Context, a execution.Activation, in program.Input) (program.Output, runtimewire.Progress, error) {
 	out, progress, err := s.remoteStepProgress(ctx, a, in)
+	// A look at the deadline can be the last look of a workflow, because its clock differs from the clock of this worker.
+	// An open step thus gets its late read in the same look.
+	if left := time.Until(progress.Deadline); err == nil && progress.Phase == "execution" && progress.State != runtimewire.Completed && progress.State != runtimewire.Failed && left < execution.DeadlineMargin {
+		time.Sleep(left)
+		out, progress, err = s.remoteStepProgress(ctx, a, in)
+	}
 	if progress.State == runtimewire.Completed {
 		return out, progress, err
 	}
@@ -123,13 +129,23 @@ func (s *Store) remoteStepProgress(ctx context.Context, a execution.Activation, 
 	if attemptState(r.State) == attemptResult {
 		return out, progress, core.ErrConflict
 	}
-	if !time.Now().Before(progress.Deadline) {
+	// The code can end in time when no worker is there to read its result. The sandbox keeps the result until its cleanup.
+	// A step in execution thus gets a read after its deadline. This read starts nothing, and with no result the step failed.
+	late := !time.Now().Before(progress.Deadline)
+	var noAnswer error
+	if late {
 		progress.State = runtimewire.Failed
-		return out, progress, nil
+		if attemptState(r.State) != attemptExecuting {
+			return out, progress, nil
+		}
+		// While the sandbox is there, a late read with no answer is an error, so the activity tries again.
+		if time.Now().Before(p.Deadline.Add(30 * time.Second)) {
+			noAnswer = runtimewire.ErrUnknown
+		}
 	}
 	p.Credential = s.placementKey(p)
 	deadline := time.Now().Add(5 * time.Second)
-	if progress.Deadline.Before(deadline) {
+	if !late && progress.Deadline.Before(deadline) {
 		deadline = progress.Deadline
 	}
 	ctx, cancel := context.WithDeadline(ctx, deadline)
@@ -202,13 +218,13 @@ func (s *Store) remoteStepProgress(ctx context.Context, a execution.Activation, 
 	}
 	observed, err := runtimewire.InspectOriginal(ctx, cfg.Provider, p, o)
 	if err != nil {
-		return out, progress, nil
+		return out, progress, noAnswer
 	}
 	if !pendingObjectMatches(p, o, observed) || observed.Binding != o.Binding || observed.ExecutionIdentity != o.ExecutionIdentity {
 		return out, progress, core.ErrConflict
 	}
 	if observed.Pending {
-		return out, progress, nil
+		return out, progress, noAnswer
 	}
 	won := false
 	if attemptState(r.State) == attemptReady {
@@ -220,10 +236,11 @@ func (s *Store) remoteStepProgress(ctx context.Context, a execution.Activation, 
 	if o.ExecutionDeadline == nil {
 		return out, progress, core.ErrConflict
 	}
-	progress = runtimeProgress(p, o, runtimewire.Unknown)
-	if !time.Now().Before(progress.Deadline) {
-		progress.State = runtimewire.Failed
-		return out, progress, nil
+	if !late {
+		progress = runtimeProgress(p, o, runtimewire.Unknown)
+		if !time.Now().Before(progress.Deadline) {
+			return out, progress, nil // The next look is the late read.
+		}
 	}
 	op := "GetResult"
 	if won {
@@ -239,19 +256,19 @@ func (s *Store) remoteStepProgress(ctx context.Context, a execution.Activation, 
 	// and GetResult says unknown. A later read sends the same request again if the claim is still valid. The runner keeps the
 	// first admitted request on disk and never starts the program two times. A read that lost the claim just now does not
 	// send it, because the Execute of the winner can still be on its way.
-	if err == nil && attemptState(r.State) == attemptExecuting && resultState(result.State) == resultUnknown && s.resendAuthority(ctx, in, r.Object) == nil {
+	if err == nil && !late && attemptState(r.State) == attemptExecuting && resultState(result.State) == resultUnknown && s.resendAuthority(ctx, in, r.Object) == nil {
 		result, err = client.Call(ctx, "Execute", req)
 	}
 	if err != nil {
 		if errors.Is(err, core.ErrConflict) || errors.Is(err, core.ErrInvalid) || errors.Is(err, core.ErrDenied) {
 			return out, progress, err
 		}
-		return out, progress, nil
+		return out, progress, noAnswer
 	}
 	switch resultState(result.State) {
 	case resultRunning:
 		progress.State = runtimewire.Running
-		return out, progress, nil
+		return out, progress, noAnswer
 	case resultCompleted, resultInvalid:
 	default:
 		return out, progress, nil

@@ -81,8 +81,16 @@ func (a *Activities) dispatchBusy(ctx context.Context, in Activation, busy *Sche
 	}
 	return ScheduledResult{Progress: p}, permanent(err)
 }
+
+// DeadlineMargin is the difference that the clocks of the workflow and of a worker can have at the deadline of a step.
+const DeadlineMargin = 500 * time.Millisecond
+
 func (a *Activities) ExecutionDecideScheduled(ctx context.Context, in ProgressStepInput) (ScheduledResult, error) {
 	release, busy, err := a.permit(ctx, in.Activation.Scope, in.Activation.AgentID, in.Step.Input.DecisionID)
+	if busy != nil && time.Until(busy.Deadline) < DeadlineMargin {
+		// The workflow gives a wait for a place no time after the deadline. The tries of the activity give it, for the late read.
+		return ScheduledResult{}, capacity.ErrBusy
+	}
 	if err != nil || busy != nil {
 		return ScheduledResult{Busy: busy}, err
 	}

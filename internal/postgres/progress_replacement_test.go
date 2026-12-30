@@ -21,7 +21,6 @@ import (
 	"go.temporal.io/api/history/v1"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/converter"
-	"go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/worker"
 	"google.golang.org/protobuf/encoding/protojson"
 )
@@ -280,10 +279,11 @@ func captureProgressEvidence(t *testing.T, s *Store, tc client.Client, a executi
 	}
 }
 
-// A completed runner-local output is not permission to publish after the original
-// useful grant. Delay collection with a held real observation, not a changed
-// persisted deadline or a replacement attempt.
-func TestProgressRealOCIExpiredObservationRetainsOwnership(t *testing.T) {
+// Intent: a result that the code gave in time reaches the agent, also when no worker read it before the deadline of the step.
+// Fault: a real observation is held until the deadline is over. The persisted deadline does not change, and there is no
+// second attempt. Witness: the result on the disk of the runner before the deadline, the provider, the attempt and the agent.
+// Verdict: the workflow reads the result of the one attempt, and the agent goes on.
+func TestProgressRealOCIExpiredObservationGetsTheResult(t *testing.T) {
 	s, _, ctx, tc := activationServices(t)
 	p := &progressProvider{t: t, launch: progressLauncher{started: make(chan struct{}), delay: 100 * time.Millisecond}}
 	cfg := progressConfig(p)
@@ -323,8 +323,7 @@ func TestProgressRealOCIExpiredObservationRetainsOwnership(t *testing.T) {
 	if err := s.pool.QueryRow(ctx, `SELECT placement,object,input FROM runtime_attempts WHERE org=$1 AND run=$2 AND agent='a'`, k.OrganizationID, k.ExperimentID).Scan(&placement, &object, &input); err != nil {
 		t.Fatal(err)
 	}
-	// Independently witness persisted output before expiry; it must remain private
-	// if useful authority expires while the control-plane observation is held.
+	// Independently witness persisted output before expiry.
 	ticker := time.NewTicker(10 * time.Millisecond)
 	defer ticker.Stop()
 	for {
@@ -352,45 +351,34 @@ func TestProgressRealOCIExpiredObservationRetainsOwnership(t *testing.T) {
 	case <-ctx.Done():
 		t.Fatal(ctx.Err())
 	}
-	in, err := runtimewire.DecodeInput(input)
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, expired, err := s.RemoteStepProgress(ctx, a, in)
-	if err != nil || expired.State != runtimewire.Failed || expired.Phase != "execution" || !expired.Deadline.Equal(observed.Deadline) || !expired.StartedAt.Equal(observed.StartedAt) {
-		t.Fatal("store must report original expired grant as Failed", expired, err)
-	}
 	held.unblock()
-	err = tc.GetWorkflow(ctx, a.ID(), "").Get(ctx, nil)
-	var app *temporal.ApplicationError
-	if !errors.As(err, &app) || app.Type() != "progress_deadline" {
-		t.Fatal("expired original attempt must fail while holding ownership", err)
+	if err := tc.GetWorkflow(ctx, a.ID(), "").Get(ctx, nil); err != nil {
+		t.Fatal("the workflow lost the result", err)
 	}
 	var afterPlacement, afterObject, afterInput []byte
 	var state, cleanup string
-	var resultAbsent bool
-	if err = s.pool.QueryRow(ctx, `SELECT placement,object,input,state,cleanup,result IS NULL FROM runtime_attempts WHERE org=$1 AND run=$2 AND agent='a'`, k.OrganizationID, k.ExperimentID).Scan(&afterPlacement, &afterObject, &afterInput, &state, &cleanup, &resultAbsent); err != nil {
+	if err := s.pool.QueryRow(ctx, `SELECT placement,object,input,state,cleanup FROM runtime_attempts WHERE org=$1 AND run=$2 AND agent='a'`, k.OrganizationID, k.ExperimentID).Scan(&afterPlacement, &afterObject, &afterInput, &state, &cleanup); err != nil {
 		t.Fatal(err)
 	}
-	if !bytes.Equal(placement, afterPlacement) || !bytes.Equal(object, afterObject) || !bytes.Equal(input, afterInput) || state != "executing" || cleanup != "pending" || !resultAbsent {
-		t.Fatal("expired attempt identity/ownership/result changed", state, cleanup, resultAbsent)
+	if !bytes.Equal(placement, afterPlacement) || !bytes.Equal(object, afterObject) || !bytes.Equal(input, afterInput) || state != "result" || cleanup != "pending" {
+		t.Fatal("the late read changed the attempt", state, cleanup)
 	}
-	if p.creates.Load() != 1 || p.executes.Load() != 1 || p.launch.calls.Load() != 1 || p.getResults.Load() != 0 {
-		t.Fatal("expiry dispatched or collected an external effect", p.creates.Load(), p.executes.Load(), p.launch.calls.Load(), p.getResults.Load())
+	if p.creates.Load() != 1 || p.executes.Load() != 1 || p.launch.calls.Load() != 1 || p.getResults.Load() != 1 {
+		t.Fatal("the late read is not one read", p.creates.Load(), p.executes.Load(), p.launch.calls.Load(), p.getResults.Load())
 	}
 	agent, err := s.Agent(ctx, k, "a")
-	if err != nil || agent.Status != "blocked" || !bytes.Equal(agent.State, []byte(`{}`)) {
-		t.Fatal("late output became useful", agent.Status, err)
+	if err != nil || agent.Status != "finished" || !bytes.Equal(agent.State, exact) {
+		t.Fatal("the agent did not get the result", agent.Status, string(agent.State), err)
 	}
-	var decisions, actions int
-	if err = s.pool.QueryRow(ctx, `SELECT (SELECT count(*) FROM agent_decisions WHERE org=$1 AND run=$2),(SELECT count(*) FROM proposed_actions WHERE org=$1 AND run=$2)`, k.OrganizationID, k.ExperimentID).Scan(&decisions, &actions); err != nil || decisions != 0 || actions != 0 {
-		t.Fatal("late decision/actions published", decisions, actions, err)
+	var decisions int
+	if err = s.pool.QueryRow(ctx, `SELECT count(*) FROM agent_decisions WHERE org=$1 AND run=$2`, k.OrganizationID, k.ExperimentID).Scan(&decisions); err != nil || decisions != 1 {
+		t.Fatal("decisions", decisions, err)
 	}
 	x, err := s.Get(ctx, k)
 	if err != nil || x.Reserved.Micros != 10 || x.Used.Micros != 0 {
-		t.Fatal("expiry released original financial hold", x, err)
+		t.Fatal("the late read released the money before the cleanup", x, err)
 	}
-	captureProgressEvidence(t, s, tc, a, p) // Preserve the blocked/held witness before cleanup.
+	captureProgressEvidence(t, s, tc, a, p) // Preserve the witness before the cleanup.
 	if err = s.ReconcileRuntimeCleanup(ctx, k, "a", program.DecisionID(a.ID(), 0)); err != nil {
 		t.Fatal(err)
 	}

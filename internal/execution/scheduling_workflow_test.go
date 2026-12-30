@@ -179,8 +179,9 @@ func TestBlockOutlastsProgressionBudget(t *testing.T) {
 			})
 			c.run(e)
 			err := e.GetWorkflowError()
-			if dispatches != 5 {
-				t.Fatal("the budget of the other steps changed", dispatches)
+			// With no limit of tries, the test environment ends the activity after 10.
+			if dispatches != 10 {
+				t.Fatal("the other steps have a limit of tries", dispatches)
 			}
 			if blocks != 8 || err == nil || !strings.Contains(err.Error(), outage.Error()) {
 				t.Fatalf("the block did not outlast the outage: block calls=%d workflow error=%v", blocks, err)

@@ -80,6 +80,14 @@ lifetime uses this allowance. The existing maximum reservation remains held unti
 termination/accounting evidence, including after useful work expires; this is not
 a guarantee that provider cleanup or final billing ends within that allowance.
 
+A step in execution also gets a read after its deadline. The code can end in time when
+no worker is there to read its result, for example in an outage. The runner keeps the
+result until the cleanup of the sandbox. That cleanup is due 30 seconds after the useful
+deadline in the placement. The read starts nothing. If the cluster or the runner gives no answer, the service tries
+again until the cleanup is due. If no worker place is free, it tries for five minutes. A result that the code
+gave in time becomes the decision, and a step with no result has failed. A late decision
+still needs the current policy and the time of the run.
+
 Runner requests carry `ProgressVersion: 1` on the existing signed operation
 endpoints. Execute persists its admission and returns `running` promptly. Only
 the current server's live child for the exact admitted request can report running.
